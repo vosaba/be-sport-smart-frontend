@@ -1,0 +1,105 @@
+/* Varsity Heritage tokens. Copied from redesign/03-varsity-heritage-individual-layouts/assets/vh-kit.css (which
+   copies the brand book's _src/tokens.css), plus the six athlete colours from the page designs (_src/d_g4.py COLORS).
+   Values must stay in step with tokens.ts (tokens.test.ts checks it). Nothing here styles existing pages: the
+   variables are inert until a component or the .vh-root scope uses them. */
+:root {
+  /* Colour: brand */
+  --navy-950: #0C1528;  --navy-900: #14213D;  --navy-800: #1C2E57;  --navy-700: #27407A;
+  --blue-600: #2F5CA8;  --navy-300: #9FB0D0;  --navy-200: #C5D1E6;  --sky-200: #CFE0F5;  --navy-50: #E6EEF9;
+  --red-700: #8F231D;   --red-600: #B8322A;   --red-100: #F7DDD8;
+  --gold-700: #7A4E00;  --gold-600: #D99A1B;  --gold-400: #F2B632;  --gold-100: #FCEFC9;
+  --green-600: #2C6E49; --green-100: #E3F1E5;
+  --cream-50: #FFFCF5;  --cream-100: #FAF4E6; --cream-200: #F1E7D0; --cream-300: #E3D6B8; --cream-400: #CDBE9C;
+  --stone-100: #EFEBE4; --slate-600: #4B5670; --slate-500: #5E6883;
+
+  /* Colour: roles (light, "Home game") */
+  --page: var(--cream-100);        --surface: var(--cream-50);      --surface-sunken: var(--cream-200);
+  --ink: var(--navy-900);          --ink-2: var(--slate-600);       --line: var(--cream-300);
+  --line-strong: var(--cream-400); --field-border: var(--slate-500);
+  --primary: var(--navy-800);      --on-primary: var(--cream-50);
+  --accent: var(--red-600);        --on-accent: #FFFFFF;
+  --highlight: var(--gold-400);    --on-highlight: var(--navy-900);
+  --link: var(--blue-600);         --focus: var(--blue-600);
+
+  /* Colour: semantic */
+  --success: var(--green-600);  --success-bg: var(--green-100);
+  --warning: var(--gold-700);   --warning-bg: var(--gold-100);
+  --error: var(--red-700);      --error-bg: var(--red-100);
+  --info: var(--blue-600);      --info-bg: var(--navy-50);
+
+  /* Ranking scale: background / text (the glyph carries the order too) */
+  --rank-1-bg: #F2B632;  --rank-1-fg: #14213D;   /* The Best Choice      star   */
+  --rank-2-bg: #1C2E57;  --rank-2-fg: #FFFCF5;   /* Excellent Choice     3 bars */
+  --rank-3-bg: #2F5CA8;  --rank-3-fg: #FFFFFF;   /* Highly Recommended   2 bars */
+  --rank-4-bg: #CFE0F5;  --rank-4-fg: #14213D;   /* Recommended          1 bar  */
+  --rank-5-bg: #E6EEF9;  --rank-5-fg: #1C2E57;   /* Good Option          dot    */
+  --rank-6-bg: #F1E7D0;  --rank-6-fg: #4B4634;   /* Considerable Choice  ring   */
+  --rank-7-bg: #EFEBE4;  --rank-7-fg: #55524C;   /* Not Recommended      dashed ring */
+  --rank-unknown-bg: #FFFCF5;  --rank-unknown-fg: #4B5670;  /* Unknown   ? + dashed edge */
+
+  /* Status of a scorecard box */
+  --status-home-bg: #F1E7D0;      --status-home-fg: #14213D;
+  --status-facility-bg: #E6EEF9;  --status-facility-fg: #1C2E57;
+  --status-booked-bg: #FCEFC9;    --status-booked-fg: #7A4E00;
+  --status-measured-bg: #E3F1E5;  --status-measured-fg: #2C6E49;
+  --status-skipped-bg: #EFEBE4;   --status-skipped-fg: #4B5670;
+
+  /* Type */
+  --font-display: 'Graduate', 'Rockwell', 'Roboto Slab', Georgia, serif;
+  --font-script: 'Yellowtail', 'Brush Script MT', cursive;
+  --font-body: 'Barlow', 'Helvetica Neue', Arial, sans-serif;
+  --font-label: 'Barlow Condensed', 'Arial Narrow', 'Helvetica Neue', Arial, sans-serif;
+  --font-num: 'Courier Prime', 'Courier New', Courier, monospace;
+  --text-xs: 0.75rem;  --text-sm: 0.875rem;  --text-md: 1rem;  --text-lg: 1.125rem;
+  --text-xl: 1.375rem; --text-2xl: 1.75rem;  --text-3xl: 2.25rem; --text-4xl: 3rem; --text-5xl: 4rem;
+
+  /* Shape, space, depth */
+  --radius-xs: 4px;  --radius-sm: 6px;  --radius-md: 10px;  --radius-lg: 16px;  --radius-pill: 999px;
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;  --space-4: 16px;  --space-5: 24px;  --space-6: 32px;
+  --space-7: 48px; --space-8: 64px; --space-9: 96px;
+  --border: 2px;
+  --shadow-1: 0 1px 0 rgba(20, 33, 61, .08), 0 2px 8px rgba(20, 33, 61, .06);
+  --shadow-2: 0 2px 0 rgba(20, 33, 61, .10), 0 10px 24px rgba(20, 33, 61, .12);
+  --shadow-twill: 0 3px 0 var(--navy-950);   /* the hard "second layer of felt" under buttons and patches */
+}
+
+/* Dark scheme, "Night game" */
+.night {
+  --page: var(--navy-950);         --surface: var(--navy-900);      --surface-sunken: #0F1A30;
+  --ink: var(--cream-50);          --ink-2: #B9C3D9;                --line: #2A3A5E;
+  --line-strong: #3D4F78;          --field-border: #8D9BBA;
+  --primary: var(--gold-400);      --on-primary: var(--navy-900);
+  --accent: #E0655C;               --on-accent: var(--navy-950);
+  --link: #9CC0F5;                 --focus: #9CC0F5;
+  --success: #8FD0A8;  --success-bg: #173426;
+  --warning: #F2C866;  --warning-bg: #3A2C0A;
+  --error: #F2A199;    --error-bg: #3F1714;
+  --info: #9CC0F5;     --info-bg: #17284A;
+  --rank-4-bg: #33466F;  --rank-4-fg: #FFFCF5;
+  --rank-5-bg: #223256;  --rank-5-fg: #E6EEF9;
+  --rank-6-bg: #3A3524;  --rank-6-fg: #F1E7D0;
+  --rank-7-bg: #2B2E36;  --rank-7-fg: #D5D2CC;
+  --rank-unknown-bg: #14213D;  --rank-unknown-fg: #B9C3D9;
+  --rank-2-bg: #FFFCF5;  --rank-2-fg: #14213D;
+  --shadow-twill: 0 3px 0 #000;
+}
+
+/* Athlete colours (one per athlete, chosen on the athlete form). White text sits on every one of them (raised
+   tab, avatar, slip header), so each passes WCAG AA 4.5:1 against #FFFFFF. Orange is darkened from the design's
+   #B5630A (4.42:1) to #AD5F0A (4.75:1); the other five pass as drawn. */
+:root {
+  --athlete-blue: #2F5CA8;  --athlete-red: #B8322A;     --athlete-green: #2C6E49;
+  --athlete-purple: #7A3E9D; --athlete-orange: #AD5F0A; --athlete-teal: #0E7C86;
+}
+
+/* The Varsity Heritage scope. Pages built on the new design sit inside .vh-root (VhThemeProvider adds it), so
+   today's pages keep their look until the group chunks move them over. */
+.vh-root {
+  background: var(--page); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+  background-image: radial-gradient(rgba(20, 33, 61, .045) 1px, transparent 1.2px); background-size: 7px 7px;
+  -webkit-font-smoothing: antialiased;
+}
+.vh-root *, .vh-root *::before, .vh-root *::after { box-sizing: border-box; }
+.vh-root a { color: var(--link); text-underline-offset: 3px; }
+.vh-root :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.vh-root h1, .vh-root h2, .vh-root h3, .vh-root h4 { margin: 0; font-weight: 400; line-height: 1.12; }

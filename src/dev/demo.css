@@ -1,0 +1,38 @@
+/* The development-only component demo (/dev/components). Not part of production builds. */
+.demo { min-height: 100vh; padding: 28px 32px 64px; }
+.demo__in { max-width: 1240px; margin: 0 auto; display: grid; gap: 22px; }
+.demo__top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 20px; }
+.demo__top h1 { font-family: var(--font-display); font-size: 32px; }
+.demo__top p { margin: 4px 0 0; color: var(--ink-2); max-width: 720px; }
+.demo__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px 22px; }
+.demo__grid--wide { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
+.demo__cell { display: grid; gap: 8px; align-content: start; min-width: 0; }
+.demo__cap { font-family: var(--font-label); font-weight: 700; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); }
+.demo__row { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; min-width: 0; }
+.demo__navy { background: var(--navy-900); color: var(--cream-50); padding: 12px 14px; border-radius: 10px; }
+.demo__box { position: relative; width: 150px; height: 80px; border: 2px solid var(--ink); border-radius: 8px; background: var(--surface); padding: 7px 9px; }
+.demo__box--ns { background: var(--stone-100); border-style: dashed; border-color: var(--slate-500); }
+.demo__box .demo__l { font-family: var(--font-label); font-weight: 700; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.demo__box .demo__v { position: absolute; left: 9px; bottom: 9px; font-family: var(--font-num); font-weight: 700; font-size: 23px; line-height: 1; }
+.demo__box .demo__v small { font-family: var(--font-label); font-size: 13px; color: var(--ink-2); margin-left: 3px; }
+.demo__box .demo__n { position: absolute; left: 9px; bottom: 9px; }
+.demo__box .vh-stamp { position: absolute; right: 6px; bottom: 6px; }
+.demo__sw { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.demo__swatch { border: 2px solid var(--ink); border-radius: 10px; overflow: hidden; background: var(--surface); }
+.demo__swatch div { height: 54px; display: grid; place-items: center; color: #fff; font-family: var(--font-display); font-size: 20px; }
+.demo__swatch p { margin: 0; padding: 6px 10px; font-size: 13.5px; line-height: 1.35; }
+.demo__swatch code { font-family: var(--font-num); font-weight: 700; }
+.demo__type { display: grid; gap: 6px; }
+.demo__type > span { display: block; line-height: 1.2; overflow-wrap: anywhere; }
+.demo__icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.demo__icon { display: grid; justify-items: center; gap: 4px; padding: 8px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: 12px; color: var(--ink-2); text-align: center; overflow-wrap: anywhere; }
+.demo__icon .vh-ico { color: var(--ink); }
+.demo__toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.demo__toggle span { font-size: 15.5px; }
+.demo__toggle small { display: block; color: var(--ink-2); font-size: 13px; }
+.demo .vh-atabs { padding-left: 12px; padding-right: 12px; margin: 0 -18px; }
+@media (max-width: 600px) {
+  .demo { padding: 18px 12px 48px; }
+  .demo__top h1 { font-size: 24px; }
+  .demo__grid, .demo__grid--wide { grid-template-columns: minmax(0, 1fr); }
+}
