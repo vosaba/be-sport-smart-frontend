@@ -1,5 +1,6 @@
 import { create } from "zustand";
 
+import { notifyEvaluationFailed } from "../helpers/evaluationErrorHelpers";
 import { CoreService } from "../services/core-service/CoreService";
 import { ComputationResult } from "../services/core-service/interfaces";
 
@@ -31,10 +32,15 @@ export const useSportStore = create<SportStore>()(
     rankSports: async (measureValues: MeasureValue[]): Promise<void> => {
       set({ loading: true });
 
-      const sports = await coreService
-        .evaluateSports(measureValues);
+      try {
+        const sports = await coreService.evaluateSports(measureValues);
 
-      set({ sports, loading: false, initialized: true });
+        set({ sports, loading: false, initialized: true });
+      } catch (error) {
+        // Keep the last results; stop loading so the table does not spin forever.
+        set({ loading: false, initialized: true });
+        notifyEvaluationFailed(error);
+      }
     }
   })
 );

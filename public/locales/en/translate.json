@@ -7,7 +7,8 @@
         "nonValidMeasure": "Please provide a valid value for the measure",
         "measureAccepted": "Measure accepted. Keep entering to update rankings!",
         "measureBelowMin": "Unfortuately, we doesn't support this measure less than {{min}}.",
-        "measureAboveMax": "Unfortuately, we doesn't support this measure more than {{max}}."
+        "measureAboveMax": "Unfortuately, we doesn't support this measure more than {{max}}.",
+        "evaluationFailed": "Could not update your results. Please try again."
       }
     },
     "table": {

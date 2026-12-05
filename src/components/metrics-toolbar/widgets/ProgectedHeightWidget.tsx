@@ -2,8 +2,10 @@ import { Ruler as RulerIcon } from "@phosphor-icons/react/dist/ssr/Ruler";
 import * as React from "react";
 import { useState } from "react";
 
+import { notifyEvaluationFailed } from "../../../helpers/evaluationErrorHelpers";
 import withMeasureValueChanges from "../../../hooks/WithMeasureValues";
 import { CoreService } from "../../../services/core-service/CoreService";
+import { ComputationResult } from "../../../services/core-service/interfaces";
 import { MeasureValue } from "../../../stores/interfaces/MeasureValue";
 
 import { MeasureValuesChangeHandler } from "./interfaces/MeasureValuesChangeHandler";
@@ -27,8 +29,17 @@ const ProgectedHeightWidget = React.forwardRef<MeasureValuesChangeHandler>((_, r
     async onMeasureValuesChange(coreService: CoreService, measureValues: MeasureValue[]) {
       setTrendWidgetProps({...trendWidgetProps, loading: true});
 
-      const metrics = await coreService.evaluateMetrics(measureValues, ["height_at_18"]);
-      const metricValue = metrics[0].result;
+      let metrics: ComputationResult[];
+      try {
+        metrics = await coreService.evaluateMetrics(measureValues, ["height_at_18"]);
+      } catch (error) {
+        // Keep the last value and stop loading.
+        setTrendWidgetProps({...trendWidgetProps, loading: false});
+        notifyEvaluationFailed(error);
+        return;
+      }
+
+      const metricValue = (metrics[0]?.result ?? NaN);
       const height = measureValues.find(x => x.name === "height")?.value;
       const newTrendWidgetProps = {... trendWidgetProps, ... {
         loading: false,

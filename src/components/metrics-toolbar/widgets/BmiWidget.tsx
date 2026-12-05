@@ -1,8 +1,10 @@
 import { Heart as HeartIcon } from "@phosphor-icons/react/dist/ssr/Heart";
 import { forwardRef, useImperativeHandle, useState } from "react";
 
+import { notifyEvaluationFailed } from "../../../helpers/evaluationErrorHelpers";
 import withMeasureValueChanges from "../../../hooks/WithMeasureValues";
 import { CoreService } from "../../../services/core-service/CoreService";
+import { ComputationResult } from "../../../services/core-service/interfaces";
 import { MeasureValue } from "../../../stores/interfaces/MeasureValue";
 
 import { MeasureValuesChangeHandler } from "./interfaces/MeasureValuesChangeHandler";
@@ -27,8 +29,17 @@ const BmiWidget = forwardRef<MeasureValuesChangeHandler>((_, ref) => {
     async onMeasureValuesChange(coreService: CoreService, measureValues: MeasureValue[]) {
       setTrendWidgetProps({...trendWidgetProps, loading: true});
 
-      const metrics = await coreService.evaluateMetrics(measureValues, ["bmi"]);
-      const metricValue = metrics[0].result;
+      let metrics: ComputationResult[];
+      try {
+        metrics = await coreService.evaluateMetrics(measureValues, ["bmi"]);
+      } catch (error) {
+        // Keep the last value and stop loading.
+        setTrendWidgetProps({...trendWidgetProps, loading: false});
+        notifyEvaluationFailed(error);
+        return;
+      }
+
+      const metricValue = (metrics[0]?.result ?? NaN);
       const newTrendWidgetProps = {... trendWidgetProps, ... {
         loading: false,
         value: isNaN(metricValue) ? undefined : metricValue.toFixed(2)
