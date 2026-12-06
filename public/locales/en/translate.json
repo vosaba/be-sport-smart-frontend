@@ -1,7 +1,7 @@
 {
   "sport": {
     "rank": {
-      "title":"Your sports",
+      "title": "Your sports",
       "alerts": {
         "topSportUpdate": "#1 sport updated! Keep measuring for accuracy!",
         "nonValidMeasure": "Please provide a valid value for the measure",
@@ -52,7 +52,6 @@
       "title": "Measure form",
       "help": "Measure",
       "howToMeasure": "How to measure {{measureName}}"
-
     }
   },
   "common": {
@@ -98,6 +97,104 @@
     "guest": {
       "title": "See more details",
       "description": "Create free account to see your projected BMI, height at 18, etc."
+    }
+  },
+  "states": {
+    "loading": "Loading",
+    "notFound": {
+      "title": "This page didn't make the cut",
+      "text": "The address may be old or mistyped. Head back to the start.",
+      "action": "Back to the start"
+    },
+    "athletesFailed": {
+      "title": "Couldn't load your athletes",
+      "text": "Check your connection and try again. Nothing on their cards is lost.",
+      "action": "Try again"
+    }
+  },
+  "devPlaceholder": {
+    "title": "Coming soon: {{page}}",
+    "text": "Built in {{chunk}}. This placeholder shows in development builds only.",
+    "textInline": "The new page comes with {{chunk}}. Until then this is today's page. This note shows in development builds only.",
+    "showing": "Current athlete: {{name}}",
+    "noAthlete": "No athlete selected.",
+    "pages": {
+      "Scorecard": "Scorecard",
+      "Standings": "Standings",
+      "StandingsSport": "Standings, one sport",
+      "SportPage": "Sport page",
+      "Growth": "Growth",
+      "CombineDay": "Combine Day",
+      "Family": "Family",
+      "SharedCard": "Shared card",
+      "ForgotPassword": "Forgot password",
+      "Terms": "Terms",
+      "Privacy": "Privacy",
+      "Unsubscribe": "Unsubscribe",
+      "CombineDayAdmin": "Combine Day admin"
+    }
+  },
+  "routeTitles": {
+    "Home": "",
+    "Scorecard": "Scorecard",
+    "Standings": "Standings",
+    "StandingsSport": "Standings",
+    "SportPage": "Sport",
+    "Growth": "Growth",
+    "CombineDay": "Combine Day",
+    "Family": "Family",
+    "SharedCard": "Shared card",
+    "SignIn": "Sign in",
+    "SignUp": "Create account",
+    "ForgotPassword": "Forgot password",
+    "Terms": "Terms",
+    "Privacy": "Privacy",
+    "Unsubscribe": "Unsubscribe",
+    "SportScoreData": "Sport score data",
+    "CombineDayAdmin": "Combine Day admin",
+    "Evaluation": "Scorecard",
+    "Dev": "Development",
+    "NotFound": "Page not found"
+  },
+  "measures": {
+    "age": {
+      "label": "Age"
+    },
+    "gender": {
+      "label": "Gender"
+    },
+    "height": {
+      "label": "Height"
+    },
+    "weight": {
+      "label": "Weight"
+    },
+    "wing_span": {
+      "label": "Wing span"
+    },
+    "somatotype": {
+      "label": "Body type"
+    },
+    "jawline": {
+      "label": "Face type"
+    },
+    "blood_type": {
+      "label": "Blood type"
+    },
+    "resting_hr": {
+      "label": "Resting pulse"
+    },
+    "long_jump": {
+      "label": "Long jump"
+    },
+    "shuttle_run": {
+      "label": "Shuttle run"
+    },
+    "throw": {
+      "label": "Throw speed"
+    },
+    "kick": {
+      "label": "Kick speed"
     }
   }
 }

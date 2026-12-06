@@ -1,0 +1,263 @@
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { I18nextProvider } from 'react-i18next';
+import { MemoryRouter, useLocation } from 'react-router-dom';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import MainRoutes from '../components/MainRoutes';
+import { resetClock, setClock } from '../domain/clock';
+import { useAthleteStore } from '../stores/AthleteStore';
+import { type CommandHandler, httpError, mockCommands } from '../test/apiMock';
+import { athletesResponse, evaluationResponse, valuesResponse } from '../test/athleteFixtures';
+import i18nForTests from '../test/i18nForTests';
+import { setAccount, type TestAccount } from '../test/sessions';
+
+import { usePreselectedAthleteId } from './linkParam';
+
+// Today's pages are heavy and covered elsewhere; here they only need to show which one rendered.
+vi.mock('../pages/EvaluationDashboard', () => ({ default: () => <div data-testid="page">EvaluationDashboard</div> }));
+vi.mock('../pages/SportManager', () => ({ default: () => <div data-testid="page">SportScoreData</div> }));
+vi.mock('../components/account/SignInForm', () => ({ SignInForm: () => <div data-testid="page">SignIn</div> }));
+vi.mock('../components/account/SignUpForm', () => ({ SignUpForm: () => <div data-testid="page">SignUp</div> }));
+vi.mock('../pages/SignPage', () => ({ SignPage: ({ children }: { children: unknown }) => <>{children}</> }));
+
+function Probe() {
+  const location = useLocation();
+  const preselected = usePreselectedAthleteId();
+  return (
+    <output data-testid="location" data-path={location.pathname} data-search={location.search} data-preselected={preselected ?? ''} />
+  );
+}
+
+const api = (overrides: Record<string, CommandHandler> = {}) => mockCommands({
+  'athletes/getAthletes': () => athletesResponse(),
+  'athletes/getAthleteValues': (b) => valuesResponse(b.athleteId as string),
+  'athletes/evaluateAthlete': (b) => evaluationResponse(b.athleteId as string),
+  ...overrides,
+});
+
+function renderAt(path: string, account: TestAccount, state?: unknown) {
+  setAccount(account);
+  return render(
+    <I18nextProvider i18n={i18nForTests}>
+      <MemoryRouter initialEntries={[{ pathname: path.split('?')[0], search: path.includes('?') ? `?${path.split('?')[1]}` : '', state }]}>
+        <MainRoutes />
+        <Probe />
+      </MemoryRouter>
+    </I18nextProvider>,
+  );
+}
+
+const location = () => screen.getByTestId('location');
+const pathIs = (path: string) => waitFor(() => expect(location()).toHaveAttribute('data-path', path));
+const placeholder = (page: string) => waitFor(() => expect(screen.getByTestId('coming-soon')).toHaveAttribute('data-page', page));
+const store = () => useAthleteStore.getState();
+
+beforeEach(() => {
+  localStorage.clear();
+  setClock(() => new Date(2026, 11, 5, 12));
+});
+afterEach(() => resetClock());
+
+describe('who lands where on /', () => {
+  it('a parent with athletes goes to the current athlete\'s scorecard', async () => {
+    api();
+    renderAt('/', 'parent');
+    await pathIs('/scorecard');
+    expect(screen.getByTestId('page')).toHaveTextContent('EvaluationDashboard');
+    expect(store().selectedAthleteId).toBe('leo-id');
+  });
+
+  it('a parent without athletes goes to Family', async () => {
+    api({ 'athletes/getAthletes': () => athletesResponse([]) });
+    renderAt('/', 'parent');
+    await pathIs('/family');
+    await placeholder('Family');
+  });
+
+  it('an Admin-only account goes to /sport-score-data and loads no athletes', async () => {
+    const spy = api();
+    renderAt('/', 'staff');
+    await pathIs('/sport-score-data');
+    expect(spy).not.toHaveBeenCalled();
+  });
+
+  it('a parent who is also Admin lands like a parent', async () => {
+    api();
+    renderAt('/', 'parentAdmin');
+    await pathIs('/scorecard');
+  });
+
+  it('a guest goes to the scorecard (today\'s page until G6\'s landing)', async () => {
+    renderAt('/', 'guest');
+    await pathIs('/scorecard');
+    expect(screen.getByTestId('page')).toHaveTextContent('EvaluationDashboard');
+  });
+
+  it('nothing redirects before the user check answers', () => {
+    renderAt('/', 'loading');
+    expect(location()).toHaveAttribute('data-path', '/');
+    expect(screen.getByRole('status', { name: 'Loading' })).toBeInTheDocument();
+  });
+
+  it('GetAthletes failing shows Retry, never the no-athlete page; Try again recovers', async () => {
+    let fail = true;
+    api({ 'athletes/getAthletes': () => { if (fail) throw httpError(500); return athletesResponse(); } });
+    renderAt('/', 'parent');
+    expect(await screen.findByRole('heading', { name: 'Couldn\'t load your athletes' })).toBeInTheDocument();
+    expect(location()).toHaveAttribute('data-path', '/');
+    fail = false;
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+    await pathIs('/scorecard');
+  });
+
+  it('while athletes load, the page waits without redirecting', async () => {
+    api({ 'athletes/getAthletes': () => new Promise(() => undefined) });
+    renderAt('/standings', 'parent');
+    await waitFor(() => expect(store().status).toBe('loading'));
+    expect(screen.getByRole('status', { name: 'Loading' })).toBeInTheDocument();
+    expect(location()).toHaveAttribute('data-path', '/standings');
+  });
+});
+
+describe('routes and redirects', () => {
+  it('/evaluation redirects to /scorecard, keeping the query', async () => {
+    renderAt('/evaluation?x=1', 'guest');
+    await pathIs('/scorecard');
+    expect(location()).toHaveAttribute('data-search', '?x=1');
+  });
+
+  it.each([
+    ['/standings', 'Standings'], ['/standings/volleyball', 'StandingsSport'], ['/growth', 'Growth'],
+    ['/family', 'Family'], ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'],
+    ['/shared/AbC123', 'SharedCard'], ['/forgot-password', 'ForgotPassword'], ['/terms', 'Terms'], ['/privacy', 'Privacy'],
+    ['/unsubscribe', 'Unsubscribe'], ['/admin/combine-day', 'CombineDayAdmin'],
+  ])('%s shows its development placeholder (%s)', async (path, page) => {
+    api();
+    renderAt(path, 'parent');
+    await placeholder(page);
+    expect(location()).toHaveAttribute('data-path', path);
+  });
+
+  it.each([
+    ['/scorecard', 'EvaluationDashboard'], ['/sign-in', 'SignIn'], ['/sign-up', 'SignUp'], ['/sport-score-data', 'SportScoreData'],
+  ])('%s keeps today\'s page', async (path, page) => {
+    api();
+    renderAt(path, path === '/sport-score-data' ? 'staff' : 'guest');
+    expect(await screen.findByTestId('page')).toHaveTextContent(page);
+  });
+
+  it('an unknown address shows the 404', async () => {
+    renderAt('/no-such-page', 'guest');
+    expect(await screen.findByRole('heading', { name: 'This page didn\'t make the cut' })).toBeInTheDocument();
+  });
+
+  it.each(['/scorecard', '/standings', '/standings/volleyball', '/growth'])(
+    'a parent without athletes is sent from %s to /family', async (path) => {
+      api({ 'athletes/getAthletes': () => athletesResponse([]) });
+      renderAt(path, 'parent');
+      await pathIs('/family');
+    },
+  );
+
+  it('/combine-day keeps a parent without athletes (G5 draws "No athlete yet")', async () => {
+    api({ 'athletes/getAthletes': () => athletesResponse([]) });
+    renderAt('/combine-day', 'parent');
+    await placeholder('CombineDay');
+    await waitFor(() => expect(store().status).toBe('ready'));
+    expect(location()).toHaveAttribute('data-path', '/combine-day');
+  });
+
+  it.each(['/scorecard', '/standings', '/growth', '/family', '/combine-day'])(
+    'Admin-only accounts are sent from %s to /sport-score-data', async (path) => {
+      renderAt(path, 'staff');
+      await pathIs('/sport-score-data');
+    },
+  );
+
+  it('/family shows Retry when GetAthletes failed', async () => {
+    api({ 'athletes/getAthletes': () => { throw httpError(503); } });
+    renderAt('/family', 'parent');
+    expect(await screen.findByRole('button', { name: 'Try again' })).toBeInTheDocument();
+    expect(screen.queryByTestId('coming-soon')).toBeNull();
+  });
+});
+
+describe('?a= on athlete pages', () => {
+  it.each(['/scorecard', '/standings', '/standings/volleyball', '/growth'])(
+    '%s?a=<id> selects that athlete (source link), then the parameter disappears', async (path) => {
+      api();
+      renderAt(`${path}?a=mia-id`, 'parent');
+      await waitFor(() => expect(location()).toHaveAttribute('data-search', ''));
+      expect(location()).toHaveAttribute('data-path', path);
+      expect(store().selectedAthleteId).toBe('mia-id');
+      expect(store().lastSwitch).toMatchObject({ source: 'link', athleteId: 'mia-id', changed: true });
+    },
+  );
+
+  it('keeps the other query parameters', async () => {
+    api();
+    renderAt('/standings?a=mia-id&x=1', 'parent');
+    await waitFor(() => expect(location()).toHaveAttribute('data-search', '?x=1'));
+  });
+
+  it('an unknown id is removed and ignored: current athlete kept, no switch recorded', async () => {
+    api();
+    renderAt('/standings?a=someone-else', 'parent');
+    await waitFor(() => expect(location()).toHaveAttribute('data-search', ''));
+    expect(store().selectedAthleteId).toBe('leo-id');
+    expect(store().lastSwitch).toBeNull();
+    await placeholder('Standings');
+  });
+
+  it('the placeholder then shows the selected athlete', async () => {
+    api();
+    renderAt('/growth?a=ava-id', 'parent');
+    await waitFor(() => expect(screen.getByTestId('current-athlete')).toHaveAttribute('data-athlete-id', 'ava-id'));
+  });
+
+  it('a guest\'s ?a= is removed', async () => {
+    renderAt('/scorecard?a=mia-id', 'guest');
+    await waitFor(() => expect(location()).toHaveAttribute('data-search', ''));
+    expect(location()).toHaveAttribute('data-path', '/scorecard');
+  });
+});
+
+describe('?a= on family-wide pages', () => {
+  it.each(['/combine-day', '/family'])('%s?a=<id> only preselects: removed, handed over as requestFor, no switch', async (path) => {
+    api();
+    renderAt(`${path}?a=mia-id`, 'parent');
+    await waitFor(() => expect(location()).toHaveAttribute('data-search', ''));
+    expect(location()).toHaveAttribute('data-path', path);
+    expect(location()).toHaveAttribute('data-preselected', 'mia-id');
+    expect(store().selectedAthleteId).toBe('leo-id');
+    expect(store().lastSwitch).toBeNull();
+  });
+
+  it('an unknown id is removed and not handed over', async () => {
+    api();
+    renderAt('/combine-day?a=someone-else', 'parent');
+    await waitFor(() => expect(location()).toHaveAttribute('data-search', ''));
+    expect(location()).toHaveAttribute('data-preselected', '');
+  });
+
+  it('router state requestFor from a link reaches the page as is', async () => {
+    api();
+    renderAt('/combine-day', 'parent', { requestFor: 'ava-id' });
+    await placeholder('CombineDay');
+    expect(location()).toHaveAttribute('data-preselected', 'ava-id');
+  });
+});
+
+describe('document.title', () => {
+  it.each([
+    ['/scorecard?a=mia-id', 'Scorecard · Be Sport Smart'], ['/standings/volleyball', 'Standings · Be Sport Smart'],
+    ['/growth', 'Growth · Be Sport Smart'], ['/family', 'Family · Be Sport Smart'], ['/shared/AbC123', 'Shared card · Be Sport Smart'],
+    ['/nope', 'Page not found · Be Sport Smart'],
+  ])('%s is titled "%s", never with an athlete\'s name', async (path, title) => {
+    api();
+    renderAt(path, 'parent');
+    await waitFor(() => expect(document.title).toBe(title));
+    await act(async () => { await Promise.resolve(); });
+    expect(document.title).not.toMatch(/Leo|Mia|Ava/);
+  });
+});

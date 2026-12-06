@@ -11,7 +11,8 @@
     "e2e": "playwright test",
     "lint": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 25",
     "lint:fix": "eslint . --ext ts,tsx --report-unused-disable-directives --max-warnings 25 --fix",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "api:types": "openapi-typescript ${API_SWAGGER_URL:-http://localhost:8080/swagger/v1/swagger.json} -o src/api/schema.ts"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -75,6 +76,7 @@
     "eslint-plugin-react-hooks": "^4.6.2",
     "eslint-plugin-react-refresh": "^0.4.7",
     "jsdom": "^25.0.1",
+    "openapi-typescript": "^7.13.0",
     "typescript": "^5.4.5",
     "vite": "^5.2.13",
     "vitest": "^2.1.9"

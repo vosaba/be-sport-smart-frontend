@@ -1,0 +1,8 @@
+/* Shared page states (B3b): loading, not found, athletes failed to load, development placeholders. */
+.vh-state { display: grid; place-items: center; min-height: 50vh; padding: 24px 16px; box-sizing: border-box; width: 100%; max-width: 100%; }
+.vh-state__in { max-width: 520px; width: 100%; }
+.vh-state--loading { min-height: 30vh; }
+.vh-soon { border: 2px dashed var(--navy-300, #9aa6bf); border-radius: 10px; padding: 16px 18px; background: var(--surface, #fffcf5); max-width: 640px; margin: 24px auto; box-sizing: border-box; }
+.vh-soon h1 { font-family: var(--font-display); font-size: 22px; font-weight: 400; margin: 0 0 6px; overflow-wrap: anywhere; }
+.vh-soon p { margin: 4px 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.vh-soon--inline { margin: 12px auto 0; }
