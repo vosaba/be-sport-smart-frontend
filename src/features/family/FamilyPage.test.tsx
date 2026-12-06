@@ -273,6 +273,48 @@ describe('Family layout (three athletes)', () => {
   });
 });
 
+// G4-C6: the shared-sport hints sit under the cards. Ava gets the design's top 5 (_src/d_g2.py TOP5: acrobatics in,
+// swimming out), which shares nothing with Leo's or Mia's.
+describe('shared-sport hints', () => {
+  const avaDesign = rankedFor({ ...AVA_SCORES, swimming: 6, acrobatics_and_tumbling: 3 }, AVA.plays);
+  const designFamily = (athletes = PARKERS) => familyOf(athletes, {}, { 'ava-id': avaDesign });
+  const hintsOnPage = () => screen.queryAllByRole('complementary', { name: 'A sport they share' });
+
+  it('Family: one hint for Leo and Mia under the cards, with the links; none for Ava', () => {
+    renderFamily(designFamily());
+    const [hint] = hintsOnPage();
+    expect(hintsOnPage()).toHaveLength(1);
+    expect(hint).toHaveTextContent('Leo and Mia both have volleyball and rowing in their top 3.');
+    expect(within(hint).getByText('Train together?')).toBeInTheDocument();
+    expect(within(hint).getAllByRole('link').map((l) => l.textContent)).toEqual(['Leo’s volleyball', 'Mia’s volleyball']);
+    const list = screen.getByRole('list', { name: 'Athlete cards' });
+    expect(list.compareDocumentPosition(hint) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(list.contains(hint)).toBe(false);
+    expect(hint).not.toHaveTextContent(/Ava/);
+  });
+
+  it('Mia and Ava (nothing shared): no hint and nothing said', () => {
+    renderFamily(designFamily([MIA, AVA]));
+    expect(hintsOnPage()).toHaveLength(0);
+    expect(document.body.textContent).not.toMatch(/both have|top 3|top 5|Train/);
+  });
+
+  it('one athlete: no hint', () => {
+    renderFamily(designFamily([MIA]));
+    expect(hintsOnPage()).toHaveLength(0);
+  });
+
+  it('phone: the hint under the compact cards, without links', () => {
+    setPhone(true);
+    renderFamily(designFamily());
+    const [hint] = hintsOnPage();
+    expect(hint).toHaveTextContent('Leo and Mia both have volleyball and rowing in their top 3.');
+    expect(within(hint).queryAllByRole('link')).toHaveLength(0);
+    const list = screen.getByRole('list', { name: 'Athlete cards' });
+    expect(list.compareDocumentPosition(hint) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
 describe('states', () => {
   it('GetAthletes failed → the Retry state, never the no-athlete page', () => {
     renderFamily(familyOf([], { listStatus: 'error', status: 'error' }));
@@ -280,12 +322,17 @@ describe('states', () => {
     expect(screen.queryByRole('heading', { name: 'Name your first athlete' })).toBeNull();
   });
 
-  it('no athlete → “Name your first athlete”; its Add opens the athlete form', async () => {
+  it('no athlete → G4-C4’s first-athlete page: the form inline with the empty preview, no dialog', () => {
+    mockCommands({}); // the form loads the sport catalogue (the default handler answers it)
     renderFamily(familyOf([]));
     expect(screen.getByRole('heading', { level: 1, name: 'Name your first athlete' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'My athletes' })).toBeNull();
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Add athlete' }));
-    expect(editor.add).toHaveBeenCalledTimes(1);
+    const form = screen.getByRole('form', { name: 'Your first athlete' });
+    expect(within(form).getByRole('textbox', { name: 'Name' })).toBeInTheDocument();
+    expect(within(form).getByRole('button', { name: 'Save athlete' })).toBeDisabled();
+    expect(within(form).getByTestId('athlete-card-preview')).toHaveTextContent('Your athlete');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(editor.add).not.toHaveBeenCalled();
   });
 });
 
@@ -448,12 +495,16 @@ describe('the account (G4-C7)', () => {
     scorecards[scorecards.length - 1].focus();
     const user = userEvent.setup();
     const names: string[] = [];
-    for (let i = 0; i < 11; i++) {
+    for (let i = 0; i < 24 && names[names.length - 1] !== 'Sign out'; i++) {
       await user.tab();
       const el = document.activeElement as HTMLElement;
       names.push(el.getAttribute('aria-label') ?? el.textContent?.trim() ?? '');
     }
-    expect(names).toEqual(['Edit profile', 'Change password',
+    // G4-C6's shared-sport hint links sit between the cards and the account; then the account, in order (G5-C4's
+    // four switches after the profile).
+    const start = names.indexOf('Edit profile');
+    expect(names.slice(0, start).every((name) => /’s /.test(name))).toBe(true);
+    expect(names.slice(start)).toEqual(['Edit profile', 'Change password',
       'Combine Day, in the app', 'Combine Day, by email', 'Time to measure again, in the app', 'Time to measure again, by email',
       'Download my data', 'Privacy notice', 'Terms', 'Delete account and all cards', 'Sign out']);
   });
