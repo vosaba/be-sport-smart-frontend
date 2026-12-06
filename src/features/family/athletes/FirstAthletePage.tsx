@@ -60,7 +60,7 @@ export function FirstAthletePage() {
 
   return (
     <div className={phone ? 'fa-page fa-page--phone' : 'fa-page'}>
-      <header className="fa-intro">
+      <div className="fa-intro">
         {!phone && <img className="fa-art" src={emptyScorecard} alt="" />}
         <h1>{k('title')}</h1>
         <p>{k('text')}</p>
@@ -71,7 +71,7 @@ export function FirstAthletePage() {
             ))}
           </ul>
         )}
-      </header>
+      </div>
       {/* A newer openAdd (G6's prefilled values) starts the form again with its values. */}
       <FirstAthleteForm key={request?.id ?? 'page'} requestId={request?.id ?? null} initialValues={request?.initialValues} inputs={inputs} savingState={savingState} />
       <FamilyAccountSlot layout="none" />
