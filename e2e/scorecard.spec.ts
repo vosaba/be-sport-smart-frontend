@@ -68,6 +68,17 @@ test.describe('seed parent, real API (read only)', () => {
     await shot(page, 'app-desk-1440-mia')
   })
 
+  test('the facility slip\'s Combine Day button keeps its own colours (base link rule)', async ({ page }) => {
+    await open(page, 'Mia')
+    await page.getByRole('button', { name: 'Shuttle run, measured at a facility' }).click()
+    const slip = page.getByRole('group', { name: 'Entry slip: Mia, Shuttle run' })
+    const go = slip.getByRole('link', { name: 'Combine Day' })
+    await expect(go).toHaveCSS('color', 'rgb(255, 252, 245)')
+    await expect(go).toHaveCSS('text-decoration-line', 'none')
+    const dir = process.env.NOTIFICATION_SHOTS
+    if (dir) await slip.screenshot({ path: `${dir}/base-slip-facility-button.png` })
+  })
+
   test('Leo and Ava render with their values; Leo plays volleyball', async ({ page }) => {
     await open(page, 'Leo')
     await expect(page.getByLabel('Age, 14, from Leo’s profile')).toBeVisible()

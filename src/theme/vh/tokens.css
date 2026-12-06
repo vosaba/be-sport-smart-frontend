@@ -100,6 +100,9 @@
   -webkit-font-smoothing: antialiased;
 }
 .vh-root *, .vh-root *::before, .vh-root *::after { box-sizing: border-box; }
-.vh-root a { color: var(--link); text-underline-offset: 3px; }
+/* Text links only. MUI controls rendered as links (<Button component={Link}>, MenuItem, Tab: all ButtonBase) keep
+   their own colours. :where() adds no specificity, so the rule stays at (0,1,1) and page rules such as
+   ".vh-root a.sc-tile" still win as before. */
+.vh-root a:where(:not(.MuiButtonBase-root)) { color: var(--link); text-underline-offset: 3px; }
 .vh-root :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 .vh-root h1, .vh-root h2, .vh-root h3, .vh-root h4 { margin: 0; font-weight: 400; line-height: 1.12; }
