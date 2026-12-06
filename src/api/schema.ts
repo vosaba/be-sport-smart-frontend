@@ -415,6 +415,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
+        /** @deprecated */
         post: {
             parameters: {
                 query?: never;
@@ -1800,6 +1801,64 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/identity/updateProfile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["UpdateProfileRequest"];
+                    "application/json": components["schemas"]["UpdateProfileRequest"];
+                    "text/json": components["schemas"]["UpdateProfileRequest"];
+                    "application/*+json": components["schemas"]["UpdateProfileRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AccountDto"];
+                        "application/json": components["schemas"]["AccountDto"];
+                        "text/json": components["schemas"]["AccountDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/identity/signUp": {
         parameters: {
             query?: never;
@@ -2019,6 +2078,86 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/identity/resetPassword": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["ResetPasswordRequest"];
+                    "application/json": components["schemas"]["ResetPasswordRequest"];
+                    "text/json": components["schemas"]["ResetPasswordRequest"];
+                    "application/*+json": components["schemas"]["ResetPasswordRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/requestPasswordReset": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["RequestPasswordResetRequest"];
+                    "application/json": components["schemas"]["RequestPasswordResetRequest"];
+                    "text/json": components["schemas"]["RequestPasswordResetRequest"];
+                    "application/*+json": components["schemas"]["RequestPasswordResetRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/identity/getUserInfo": {
         parameters: {
             query?: never;
@@ -2077,6 +2216,176 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/identity/getAccount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": unknown;
+                    "application/json": unknown;
+                    "text/json": unknown;
+                    "application/*+json": unknown;
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AccountDto"];
+                        "application/json": components["schemas"]["AccountDto"];
+                        "text/json": components["schemas"]["AccountDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/exportMyData": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": unknown;
+                    "application/json": unknown;
+                    "text/json": unknown;
+                    "application/*+json": unknown;
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AccountDataExport"];
+                        "application/json": components["schemas"]["AccountDataExport"];
+                        "text/json": components["schemas"]["AccountDataExport"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/deleteAccount": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["DeleteAccountRequest"];
+                    "application/json": components["schemas"]["DeleteAccountRequest"];
+                    "text/json": components["schemas"]["DeleteAccountRequest"];
+                    "application/*+json": components["schemas"]["DeleteAccountRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/identity/createUser": {
         parameters: {
             query?: never;
@@ -2108,6 +2417,332 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content?: never;
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/identity/changePassword": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["ChangePasswordRequest"];
+                    "application/json": components["schemas"]["ChangePasswordRequest"];
+                    "text/json": components["schemas"]["ChangePasswordRequest"];
+                    "application/*+json": components["schemas"]["ChangePasswordRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/updateNotificationPreferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["UpdateNotificationPreferencesRequest"];
+                    "application/json": components["schemas"]["UpdateNotificationPreferencesRequest"];
+                    "text/json": components["schemas"]["UpdateNotificationPreferencesRequest"];
+                    "application/*+json": components["schemas"]["UpdateNotificationPreferencesRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["NotificationPreferencesDto"];
+                        "application/json": components["schemas"]["NotificationPreferencesDto"];
+                        "text/json": components["schemas"]["NotificationPreferencesDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/unsubscribeEmail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["UnsubscribeEmailRequest"];
+                    "application/json": components["schemas"]["UnsubscribeEmailRequest"];
+                    "text/json": components["schemas"]["UnsubscribeEmailRequest"];
+                    "application/*+json": components["schemas"]["UnsubscribeEmailRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["UnsubscribeEmailResponse"];
+                        "application/json": components["schemas"]["UnsubscribeEmailResponse"];
+                        "text/json": components["schemas"]["UnsubscribeEmailResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/markNotificationsRead": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["MarkNotificationsReadRequest"];
+                    "application/json": components["schemas"]["MarkNotificationsReadRequest"];
+                    "text/json": components["schemas"]["MarkNotificationsReadRequest"];
+                    "application/*+json": components["schemas"]["MarkNotificationsReadRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/getNotifications": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["GetNotificationsRequest"];
+                    "application/json": components["schemas"]["GetNotificationsRequest"];
+                    "text/json": components["schemas"]["GetNotificationsRequest"];
+                    "application/*+json": components["schemas"]["GetNotificationsRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["GetNotificationsResponse"];
+                        "application/json": components["schemas"]["GetNotificationsResponse"];
+                        "text/json": components["schemas"]["GetNotificationsResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/notifications/getNotificationPreferences": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["GetNotificationPreferencesRequest"];
+                    "application/json": components["schemas"]["GetNotificationPreferencesRequest"];
+                    "text/json": components["schemas"]["GetNotificationPreferencesRequest"];
+                    "application/*+json": components["schemas"]["GetNotificationPreferencesRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["NotificationPreferencesDto"];
+                        "application/json": components["schemas"]["NotificationPreferencesDto"];
+                        "text/json": components["schemas"]["NotificationPreferencesDto"];
+                    };
                 };
                 /** @description Unauthorized */
                 401: {
@@ -2307,6 +2942,25 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AccountDataExport: {
+            /** Format: date-time */
+            exportedAt?: string;
+            account: components["schemas"]["AccountDataExportAccount"] | null;
+            sections: {
+                [key: string]: unknown;
+            } | null;
+        };
+        AccountDataExportAccount: {
+            email?: string | null;
+            displayName?: string | null;
+            hasPassword?: boolean;
+        };
+        AccountDto: {
+            email?: string | null;
+            displayName?: string | null;
+            hasPassword?: boolean;
+            isAdmin?: boolean;
+        };
         AthleteDto: {
             /** Format: uuid */
             id: string;
@@ -2370,6 +3024,18 @@ export interface components {
             atFacility?: boolean;
             /** Format: int32 */
             points?: number;
+        };
+        ChangePasswordRequest: {
+            currentPassword?: string | null;
+            newPassword?: string | null;
+        };
+        ChannelPreferencesDto: {
+            inApp: boolean;
+            email: boolean;
+        };
+        ChannelPreferencesUpdate: {
+            inApp?: boolean | null;
+            email?: boolean | null;
         };
         ClearUserMeasureValuesRequest: {
             names?: string[] | null;
@@ -2470,6 +3136,10 @@ export interface components {
             role?: string | null;
             password: string;
         };
+        DeleteAccountRequest: {
+            password?: string | null;
+            confirmEmail?: string | null;
+        };
         DeleteAthleteRequest: {
             /** Format: uuid */
             athleteId?: string;
@@ -2555,6 +3225,13 @@ export interface components {
             availability?: components["schemas"]["MeasureAvailability"] | null;
             disabled?: boolean | null;
         };
+        GetNotificationPreferencesRequest: Record<string, never>;
+        GetNotificationsRequest: Record<string, never>;
+        GetNotificationsResponse: {
+            /** Format: int32 */
+            unreadCount: number;
+            items: components["schemas"]["NotificationDto"][] | null;
+        };
         GetSportCatalogRequest: Record<string, never>;
         GetSportTemplateRequest: {
             engine?: components["schemas"]["ComputationEngine"];
@@ -2583,6 +3260,10 @@ export interface components {
         };
         /** @enum {string} */
         LatestValueSource: "Home" | "Coach" | "Profile";
+        MarkNotificationsReadRequest: {
+            ids?: string[] | null;
+            keys?: string[] | null;
+        };
         /** @enum {string} */
         MeasureAvailability: "NoRestriction" | "User" | "UserReadonly" | "Facility";
         MeasureDto: {
@@ -2602,6 +3283,26 @@ export interface components {
         };
         /** @enum {string} */
         MeasureType: "Boolean" | "Number" | "String";
+        NotificationDto: {
+            /** Format: uuid */
+            id: string;
+            key: string | null;
+            type: string | null;
+            kind: string | null;
+            category: string | null;
+            /** Format: uuid */
+            athleteId: string;
+            /** Format: date-time */
+            createdAt: string;
+            read: boolean;
+            data: {
+                [key: string]: string;
+            } | null;
+        };
+        NotificationPreferencesDto: {
+            combineDay: components["schemas"]["ChannelPreferencesDto"] | null;
+            measureAgain: components["schemas"]["ChannelPreferencesDto"] | null;
+        };
         RequestAssessmentRequest: {
             phone?: string | null;
             zip: string;
@@ -2609,6 +3310,10 @@ export interface components {
             measureValues?: {
                 [key: string]: string;
             } | null;
+        };
+        RequestPasswordResetRequest: {
+            /** Format: email */
+            email: string;
         };
         ReseedRequest: Record<string, never>;
         ReseedResponse: {
@@ -2623,6 +3328,11 @@ export interface components {
             athletes: {
                 [key: string]: string;
             } | null;
+        };
+        ResetPasswordRequest: {
+            userId: string;
+            token: string;
+            newPassword: string;
         };
         SaveAthleteValueDto: {
             measure?: string | null;
@@ -2711,6 +3421,12 @@ export interface components {
         SyncSportsRequest: {
             names: string[];
         };
+        UnsubscribeEmailRequest: {
+            token?: string | null;
+        };
+        UnsubscribeEmailResponse: {
+            category: string | null;
+        };
         UpdateAthleteRequest: {
             /** Format: uuid */
             athleteId?: string;
@@ -2760,6 +3476,13 @@ export interface components {
             availability?: components["schemas"]["MeasureAvailability"];
             options: string[];
             disabled: boolean;
+        };
+        UpdateNotificationPreferencesRequest: {
+            combineDay?: components["schemas"]["ChannelPreferencesUpdate"] | null;
+            measureAgain?: components["schemas"]["ChannelPreferencesUpdate"] | null;
+        };
+        UpdateProfileRequest: {
+            displayName?: string | null;
         };
         UpdateSportsRequest: {
             sports: components["schemas"]["Sport"][];
