@@ -33,13 +33,28 @@ export const COMPACT_TABLE_QUERY = '(max-width: 899.95px)';
 /** From this width C4's panel sits beside the list, in a 452 px column (README architect decision 3). */
 export const PANEL_BESIDE_QUERY = '(min-width: 1360px)';
 
+/**
+ * Where the sport detail sits (README architect decision 3): beside the list from 1360 px, over the list from 600 px,
+ * and on phones a full page in place of the list (only while a sport is in the address).
+ */
+export type StandingsPanelMode = 'beside' | 'over' | 'page';
+
+export interface StandingsPanelContext {
+  data: StandingsData;
+  /** The sport in the address; null on /standings. */
+  entry: CatalogueEntry | null;
+  /** mode === 'beside'. */
+  beside: boolean;
+  mode: StandingsPanelMode;
+}
+
 /** What C4 and C5 plug into the page. */
 export interface StandingsSlots {
   /**
    * C4: the sport detail for the sport in the address (or, beside the list, the No. 1 sport). Drawn in the right column
    * from 1360 px; below that C4 decides (over the list, or a full page on phones). Null: the list takes the width.
    */
-  panel?: (ctx: { data: StandingsData; entry: CatalogueEntry | null; beside: boolean }) => ReactNode;
+  panel?: (ctx: StandingsPanelContext) => ReactNode;
   /** C5: the compare tick box per sport row. */
   lead?: StandingsRowLead;
   /** C5: the note at the end of the chip row ("Tick 2 or 3 sports to compare them."). */
@@ -181,13 +196,16 @@ export function StandingsView({ data, entry, onSportPage, panel, lead, filtersEx
   }, [failedWithRows, copy.toast, copy.toastRetry, enqueueSnackbar, closeSnackbar]);
 
   // Opening /standings/<slug> brings its row into view.
-  const selectedSlug = entry?.sport.slug ?? null;
+  const addressSlug = entry?.sport.slug ?? null;
   const listRef = useRef<HTMLDivElement>(null);
   const hasRows = views.length > 0;
   useEffect(() => {
-    if (!selectedSlug || !hasRows) return;
-    listRef.current?.querySelector(`[data-slug="${selectedSlug}"]`)?.scrollIntoView?.({ block: 'nearest' });
-  }, [selectedSlug, hasRows]);
+    if (!addressSlug || !hasRows) return;
+    listRef.current?.querySelector(`[data-slug="${addressSlug}"]`)?.scrollIntoView?.({ block: 'nearest' });
+  }, [addressSlug, hasRows]);
+  // Beside the list, /standings shows the No. 1 sport in the panel (C4): its row is drawn as the open one.
+  const mode: StandingsPanelMode = phone ? 'page' : beside ? 'beside' : 'over';
+  const selectedSlug = addressSlug ?? (panel && mode === 'beside' && ranking === 'ranked' ? rows[0]?.slug ?? null : null);
 
   const editProfile = source.kind === 'signedIn' && source.athleteId ? () => { void openEdit(source.athleteId as string); } : undefined;
 
@@ -232,7 +250,11 @@ export function StandingsView({ data, entry, onSportPage, panel, lead, filtersEx
     );
   }
 
-  const aside = panel?.({ data, entry, beside }) ?? null;
+  // Phones: a sport in the address is a full page in place of the list (C4), with its own way back.
+  if (mode === 'page' && entry && panel) {
+    return <div className="st-pad st-pad--phone">{panel({ data, entry, beside: false, mode })}</div>;
+  }
+  const aside = panel?.({ data, entry, beside, mode }) ?? null;
   return (
     <div className={phone ? 'st-pad st-pad--phone' : 'st-pad'}>
       <StandingsHeader name={name} total={total} sharpness={data.sharpness} boxes={boxes} phone={phone} t={t} />
