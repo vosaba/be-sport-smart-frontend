@@ -5,7 +5,7 @@ export {
   groupByAthlete, MAX_READ_IDS, notificationReadStorageKey, selectUnreadCount, useNotificationsStore,
 } from './notificationsStore';
 export type { NotificationGroup, NotificationsStatus, NotificationsStore } from './notificationsStore';
-export { NOTIFICATION_ICONS } from './NotificationsContent';
+export { NOTIFICATION_ICONS } from './icons';
 export { DEFAULT_NOTIFICATION_SOURCES, NOTIFICATION_SETTINGS_READY } from './sources';
 export { itemDay, timeLabel } from './timeLabel';
 export type {

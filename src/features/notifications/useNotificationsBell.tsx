@@ -11,9 +11,9 @@ import { openEntrySlip } from '../scorecard/entrySlipStore';
 import type { BellNotifications } from '../shell/Bell';
 import { PHONE_QUERY } from '../shell/useShell';
 
-import { selectUnreadCount, useNotificationsStore } from './notificationsStore';
 import { NotificationsPanel } from './NotificationsPanel';
 import { NotificationsSheet } from './NotificationsSheet';
+import { selectUnreadCount, useNotificationsStore } from './notificationsStore';
 import type { NotificationItem } from './types';
 
 import './notifications.css';

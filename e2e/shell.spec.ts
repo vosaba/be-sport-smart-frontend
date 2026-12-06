@@ -180,17 +180,21 @@ test.describe('desktop, 1440', () => {
     await expect(page.getByText('Now showing Ava')).toBeVisible()
   })
 
-  test('the bell with a badge (dev preview; the panel is G1-C7)', async ({ page }) => {
+  test('the bell with a badge (dev preview, wired to the notifications panel)', async ({ page }) => {
     await open(page, three, '/dev/shell')
-    const bell = page.getByRole('button', { name: 'Notifications, 2 new' })
+    const bell = page.getByRole('button', { name: /^Notifications/ })
     await expect(bell).toBeVisible()
     await expectHit(bell, 'bell')
     await shot(page, 'desk-1440-bell-badge')
   })
 
-  test('the bell is not in the app before G1-C7', async ({ page }) => {
+  test('the bell is in the app for parents (G1-C7), not for guests', async ({ page }) => {
     await open(page, three, '/scorecard')
     await expect(tabRow(page)).toBeVisible()
+    await expect(page.getByRole('button', { name: /^Notifications/ })).toHaveCount(1)
+    await page.unrouteAll({ behavior: 'ignoreErrors' })
+    await open(page, { kind: 'guest' }, '/scorecard')
+    await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible()
     await expect(page.getByRole('button', { name: /Notifications/ })).toHaveCount(0)
   })
 })
@@ -275,7 +279,7 @@ test.describe('phone, 375', () => {
 
   test('the bell keeps its 44 px hit area (dev preview)', async ({ page }) => {
     await open(page, three, '/dev/shell', PHONE)
-    await expectHit(page.getByRole('button', { name: 'Notifications, 2 new' }), 'bell')
+    await expectHit(page.getByRole('button', { name: /^Notifications/ }), 'bell')
     await shot(page, 'phone-375-bell-badge')
   })
 })

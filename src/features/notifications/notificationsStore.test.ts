@@ -101,7 +101,7 @@ describe('notifications store, with G1\'s measure-again source', () => {
     const ids = JSON.parse(localStorage.getItem(notificationReadStorageKey('parent-a'))!) as string[];
     expect(ids).toHaveLength(MAX_READ_IDS);
     expect(ids[0]).toBe('old-1');
-    expect(ids.at(-1)).toBe('measure-again:ava-id:2026-09-05');
+    expect(ids[ids.length - 1]).toBe('measure-again:ava-id:2026-09-05');
   });
 
   it('nothing due: ready with no items (the empty state)', async () => {

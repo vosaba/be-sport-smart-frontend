@@ -500,7 +500,7 @@ describe('phone', () => {
 });
 
 describe('bell and keyboard', () => {
-  it('the bell is absent until G1-C7 wires the panel', async () => {
+  it('without the notifications prop the shell draws no bell (G1-C7 passes it from MainLayout)', async () => {
     api();
     renderAt('/scorecard');
     await findTabRow();

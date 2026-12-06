@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { toAthlete } from '../../api/athletes';
-import { StaticNamespace } from '../../constants/LocalizationConstants';
 import type { AthleteDto } from '../../api/types';
+import { StaticNamespace } from '../../constants/LocalizationConstants';
 import type { Athlete } from '../../domain/athlete';
 import { ava, leo, mia } from '../../test/athleteFixtures';
 import i18nForTests from '../../test/i18nForTests';

@@ -1,26 +1,16 @@
 import { Trans } from 'react-i18next';
 import { Link as RouterLink } from 'react-router-dom';
 
-import { AthleteAvatar, athleteColourStyle, VhIcon, type VhIconName } from '../../components/vh';
+import { AthleteAvatar, athleteColourStyle, VhIcon } from '../../components/vh';
 import type { Athlete } from '../../domain/athlete';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { routes } from '../../routes';
 
+import { NOTIFICATION_ICONS } from './icons';
 import { groupByAthlete, type NotificationsStatus } from './notificationsStore';
 import { NOTIFICATION_SETTINGS_READY } from './sources';
 import { itemDay, timeLabel } from './timeLabel';
-import type { NotificationItem, NotificationKind } from './types';
-
-/** The icon per kind (design: _src/d_shell.py, e_g5.py). The Combine Day kinds are G5's items. */
-export const NOTIFICATION_ICONS: Record<NotificationKind, VhIconName> = {
-  measureAgain: 'height',
-  combineDayRequested: 'ticket',
-  combineDayConfirmed: 'ticket',
-  combineDayMoved: 'reschedule',
-  combineDayCancelled: 'cancel',
-  combineDayReminder: 'calendar',
-  combineDayResultsIn: 'assessment',
-};
+import type { NotificationItem } from './types';
 
 export interface NotificationsContentProps {
   /** Phone: the full-screen sheet's head (display title, close button) and the short note. */
