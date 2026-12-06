@@ -107,7 +107,8 @@
 .shell-mtop .shell-end { gap: 2px; }
 .shell-mtop .shell-email { font-size: 14px; max-width: 16ch; }
 .shell-mtop .shell-end { min-width: 0; }
-.shell-iconlink { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); flex: none; border: 0; background: none; cursor: pointer; padding: 0; }
+.shell-iconlink, .vh-root a.shell-iconlink { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); flex: none; border: 0; background: none; cursor: pointer; padding: 0; }
+.vh-root .shell-iconlink[aria-current="page"] { background: var(--navy-800); color: var(--cream-50); }
 
 /* ---------- phone bottom tabs (.tabbar.t5) ---------- */
 .shell-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-top: 3px solid var(--ink);

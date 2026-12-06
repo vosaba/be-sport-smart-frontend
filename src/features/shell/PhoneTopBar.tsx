@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 
 import UserActionButton from '../../components/account/UserActionButton';
-import { AthleteAvatar, AthleteAvatarButton, athleteColourStyle } from '../../components/vh';
+import { AthleteAvatar, AthleteAvatarButton, athleteColourStyle, VhIcon } from '../../components/vh';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { routes } from '../../routes';
 
@@ -66,6 +66,19 @@ function Chips({ shell }: { shell: ShellModel }) {
   );
 }
 
+/** Staff on a phone: the admin pages as icon links (the desktop bar spells them out). */
+function StaffLinks({ pathname }: { pathname: string }) {
+  const { t } = useStaticTranslation();
+  const on = pathname === routes.sportScoreData;
+  return (
+    <nav className="shell-chips" aria-label={t('shell.productNav')}>
+      <RouterLink to={routes.sportScoreData} className="shell-iconlink" aria-label={t('shell.admin.sportScoreData')} aria-current={on ? 'page' : undefined}>
+        <VhIcon name="assessment" size={22} />
+      </RouterLink>
+    </nav>
+  );
+}
+
 export interface PhoneTopBarProps {
   shell: ShellModel;
   notifications?: BellNotifications;
@@ -79,6 +92,7 @@ export function PhoneTopBar({ shell, notifications }: PhoneTopBarProps) {
     <header className="shell-mtop">
       <ShellLogo to={home.to} title={home.title} mark />
       {(variant === 'loading' || variant === 'one' || variant === 'many') && <Chips shell={shell} />}
+      {variant === 'staff' && <StaffLinks pathname={shell.pathname} />}
       <span className="shell-sp" />
       <div className="shell-end">
         {variant === 'guest' && <GuestActions />}

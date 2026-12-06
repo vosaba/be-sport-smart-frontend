@@ -181,12 +181,15 @@ describe('staff and admin', () => {
     expect(spy).not.toHaveBeenCalled();
   });
 
-  it('staff on a phone: no bottom tabs', async () => {
+  it('staff on a phone: the admin link, Sign out, no bottom tabs', async () => {
     api();
     setPhone(true);
     renderAt('/sport-score-data', 'staff');
     expect(await screen.findByRole('button', { name: 'Sign out' })).toBeInTheDocument();
-    expect(screen.queryByRole('navigation')).toBeNull();
+    const nav = screen.getByRole('navigation', { name: 'Product' });
+    expect(within(nav).getAllByRole('link')).toHaveLength(1);
+    expect(within(nav).getByRole('link', { name: 'Sport score data' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.queryByRole('link', { name: 'Scorecard' })).toBeNull();
   });
 
   it('a parent who is also Admin gets the Admin menu', async () => {

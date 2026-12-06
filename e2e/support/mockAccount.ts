@@ -1,0 +1,58 @@
+import type { Page } from '@playwright/test'
+
+import type { ApiAthleteWithLatest } from '../../src/api/athletes.types'
+import { athletesResponse, ava, evaluationResponse, leo, mia, valuesResponse } from '../../src/test/athleteFixtures'
+
+// Signed-in states without the dev seed: the account and athlete commands are answered in the browser
+// (page.route) from the made-up Parker fixtures of the unit tests. Nothing reaches the backend for them; the
+// seed-based runs come after B2 (see the G1-C3 report). Other calls (today's dashboard, translations) go through.
+
+export const parker = { leo, mia, ava }
+export const PARENT_ID = 'parent-a'
+export const EMAIL = 'dana@parker.test'
+
+export type MockAccount =
+  | { kind: 'guest' }
+  | { kind: 'parent'; athletes: ApiAthleteWithLatest[]; selected?: string; admin?: boolean; failAthletes?: boolean; holdAthletes?: boolean }
+  | { kind: 'staff' }
+
+/** More made-up athletes after the Parker three, for the pill and sheet. */
+export const extraAthletes = (n: number): ApiAthleteWithLatest[] =>
+  ['Noah', 'Zoe', 'Sam', 'Ivy'].slice(0, n).map((name, i) => ({
+    ...ava, id: `${name.toLowerCase()}-id`, name, colour: (['purple', 'orange', 'teal', 'blue'] as const)[i],
+    createdAt: `2026-03-0${i + 1}T09:00:00Z`, plays: [],
+  }))
+
+const json = (body: unknown) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+
+export async function mockAccount(page: Page, account: MockAccount): Promise<void> {
+  if (account.kind === 'parent' && account.selected) {
+    const selected = account.selected
+    await page.addInitScript(([key, id]) => { if (!localStorage.getItem(key)) localStorage.setItem(key, id) },
+      [`bss.selectedAthlete.${PARENT_ID}`, selected])
+  }
+  await page.route('**/api/v1/identity/getUserInfo', (route) => {
+    if (account.kind === 'guest') return route.fulfill({ status: 401, body: '' })
+    const roles = account.kind === 'staff' ? ['Admin'] : account.admin ? ['User', 'Admin'] : ['User']
+    return route.fulfill(json({ userId: PARENT_ID, email: EMAIL, userName: EMAIL, roles }))
+  })
+  await page.route('**/api/v1/identity/signOut', (route) => route.fulfill(json({})))
+  if (account.kind !== 'parent') {
+    await page.route('**/api/v1/athletes/**', (route) => route.fulfill({ status: 403, body: '' }))
+    // Sport score data (today's admin page) lists no sports here: the page only needs to open.
+    if (account.kind === 'staff') await page.route('**/api/v1/core/admin/sportManager/getSports', (route) => route.fulfill(json([])))
+    return
+  }
+  await page.route('**/api/v1/athletes/getAthletes', (route) => {
+    if (account.holdAthletes) return new Promise<void>(() => undefined) // never answers: the loading state
+    return account.failAthletes ? route.fulfill({ status: 500, body: '' }) : route.fulfill(json(athletesResponse(account.athletes)))
+  })
+  await page.route('**/api/v1/athletes/getAthleteValues', (route) =>
+    route.fulfill(json(valuesResponse(route.request().postDataJSON()?.athleteId))))
+  await page.route('**/api/v1/athletes/evaluateAthlete', (route) =>
+    route.fulfill(json(evaluationResponse(route.request().postDataJSON()?.athleteId))))
+}
+
+/** Pixels the page scrolls sideways (0 when nothing does). */
+export const sidewaysScroll = (page: Page) =>
+  page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
