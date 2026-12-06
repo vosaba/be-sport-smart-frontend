@@ -8,11 +8,13 @@ import type { AthleteDto, AthleteSummaryDto } from '../../../api/types';
 import type { Athlete } from '../../../domain/athlete';
 import { resetClock, setClock } from '../../../domain/clock';
 import { useAthleteStore } from '../../../stores/AthleteStore';
+import { useMeasuresStore } from '../../../stores/MeasuresStore';
 import { useSportCatalogStore } from '../../../stores/SportCatalogStore';
 import { bodiesFor, type CommandHandler, httpError, mockCommands } from '../../../test/apiMock';
 import { athleteDto, athletesResponse, ava, evaluationResponse, leo, mia, valuesResponse } from '../../../test/athleteFixtures';
 import i18nForTests from '../../../test/i18nForTests';
 import { setAccount, startParentSession } from '../../../test/sessions';
+import { DESIGN_MEASURES } from '../../scorecard/__fixtures__/designStates';
 import { AppShell } from '../../shell/AppShell';
 
 import { AthleteEditorHost } from './AthleteEditorHost';
@@ -122,6 +124,7 @@ async function fillNoah(user: User, { consent = true } = {}) {
 
 beforeEach(() => {
   localStorage.clear();
+  useMeasuresStore.setState({ status: 'ready', measures: DESIGN_MEASURES, error: null });
   setClock(() => new Date(2026, 11, 5, 12));
   setPhone(false);
   resetAthleteEditor();
@@ -146,10 +149,11 @@ describe('the add form', () => {
 
     expect(save('Save athlete')).toBeDisabled();
     expect(screen.getByText('Month and year are enough; no day needed.')).toBeInTheDocument();
-    expect(dialog()).toHaveTextContent('Saving fills Event S (age and gender) and earns the athlete the S patch.');
+    // C4: the preview note replaces C3's form note (points from the mocked measure list: age 10 + gender 6).
+    expect(dialog()).toHaveTextContent('Saving fills Event S. Age and gender are worth 16 of the 100 sharpness points, and the S patch is earned.');
+    expect(dialog()).not.toHaveTextContent('(age and gender)');
 
     await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Noah');
-    expect(dialog()).toHaveTextContent('Saving fills Event S (age and gender) and earns Noah the S patch.');
     expect(save('Save athlete')).toBeDisabled();
     await user.selectOptions(screen.getByRole('combobox', { name: 'Birth month' }), '3');
     expect(screen.getByText('Month and year are enough; no day needed.')).toBeInTheDocument();
@@ -162,8 +166,8 @@ describe('the add form', () => {
     await user.click(screen.getByRole('checkbox', { name: /parent or guardian/ }));
     await waitFor(() => expect(save('Save athlete')).toBeEnabled());
 
-    // Option A's one-column form shows the name hint at every size (design B's preview, C4, drops it on desktop).
-    expect(screen.getByText('A first name or a nickname. It shows on the cards and never in a web address.')).toBeInTheDocument();
+    // Design B's desktop dialog drops the name hint (C4); the phone keeps it.
+    expect(screen.queryByText('A first name or a nickname. It shows on the cards and never in a web address.')).toBeNull();
     // Consent links open in a new tab, so the form is kept.
     expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('target', '_blank');
     expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms');
@@ -358,7 +362,9 @@ describe('saving', () => {
     expect(screen.getByRole('combobox', { name: 'Birth year' })).toHaveValue('2015');
     expect(screen.getByRole('button', { name: 'Girl' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByText('Volleyball')).toBeInTheDocument();
-    expect(screen.getByText('Age 11 today. Changing the birth date or gender re-ranks all 33 sports.')).toBeInTheDocument();
+    // C4 moves the re-rank sentence from the birth hint into the preview note.
+    expect(screen.getByText('Age 11 today. Fills the Age box in Event S.')).toBeInTheDocument();
+    expect(dialog()).toHaveTextContent('Changing the birth date or gender re-ranks all 33 sports. The name and the colour change only how the card looks.');
     expect(screen.getByText('Consent given on 10 Jan 2026.')).toBeInTheDocument();
     expect(screen.queryByRole('checkbox')).toBeNull();
     expect(screen.queryByText(/Saving fills Event S/)).toBeNull();
@@ -627,7 +633,7 @@ describe('delete', () => {
 });
 
 describe('phone (375)', () => {
-  it('add is a full-screen sheet: Cancel at the top, the name hint, Save pinned at the foot', async () => {
+  it('add is a full-screen sheet with C4’s steps: Cancel at the top, step 1 “Who” with the name hint, Next pinned at the foot', async () => {
     setPhone(true);
     api();
     await startWith([leo]);
@@ -641,8 +647,8 @@ describe('phone (375)', () => {
     expect(within(top).getByRole('heading', { name: 'Add athlete' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Close' })).toBeNull();
     expect(screen.getByText('A first name or a nickname. It shows on the cards and never in a web address.')).toBeInTheDocument();
-    const foot = sheet.querySelector('.af-foot--phone') as HTMLElement;
-    expect(within(foot).getByRole('button', { name: 'Save athlete' })).toBeInTheDocument();
+    const foot = sheet.querySelector('.af-steps__nav') as HTMLElement;
+    expect(within(foot).getByRole('button', { name: 'Next: plays and colour' })).toBeDisabled();
     await user.click(within(top).getByRole('button', { name: 'Cancel' }));
     expect(await promise).toBeNull();
   });

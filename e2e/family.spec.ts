@@ -305,22 +305,18 @@ test.describe('second seed parent (new.parent): no athlete, one, two', () => {
     await clearAthletes(context)
   })
 
-  test('no athlete: “Name your first athlete” at 1440 and 375; Add opens the athlete form; Cancel adds nothing', async ({ page, context }) => {
+  test('no athlete: G4-C4’s “Name your first athlete” page at 1440 and 375 (the form inline, no dialog); nothing is added until Save', async ({ page, context }) => {
     for (const [size, suffix] of [[DESK, '1440'], [PHONE, '375']] as const) {
       await openFamily(page, size)
       await expect(page.getByRole('heading', { level: 1, name: 'Name your first athlete' })).toBeVisible()
       await expect(page.getByRole('heading', { name: 'My athletes' })).toHaveCount(0)
+      const form = page.getByRole('form', { name: 'Your first athlete' })
+      await expect(form.getByRole('textbox', { name: 'Name' })).toBeVisible()
+      await expect(page.getByRole('dialog')).toHaveCount(0)
+      if (size === PHONE) await expect(form.getByRole('button', { name: 'Next: plays and colour' })).toBeDisabled()
+      else await expect(form.getByRole('button', { name: 'Save athlete' })).toBeDisabled()
       expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
       await shot(page, `app-${suffix}-family-empty`)
-      const add = page.getByRole('button', { name: 'Add athlete', exact: true })
-      await expectHitArea(add, 'Add athlete')
-      await add.click()
-      const dialog = page.getByRole('dialog', { name: 'Add athlete' })
-      await expect(dialog).toBeVisible()
-      await expect(dialog.getByRole('textbox', { name: 'Name' })).toBeVisible()
-      await shot(page, `app-${suffix}-family-empty-add`)
-      await dialog.getByRole('button', { name: 'Cancel' }).first().click()
-      await expect(dialog).toBeHidden()
     }
     expect(await athletesOf(context.request)).toHaveLength(0)
   })
