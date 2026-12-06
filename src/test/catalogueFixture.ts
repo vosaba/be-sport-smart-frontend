@@ -1,7 +1,7 @@
 // The sport catalogue as the local backend serves it (GetSportCatalog, 2026-12-05): 33 rows covering the 48 sport
 // entries. Names only (public), no formulas. Tests use it through mockCommands (a default handler) or directly.
 import { toSportCatalogue } from '../api/core';
-import type { SportCatalogDto } from '../api/types';
+import type { SportCatalogDto, SportUseDto } from '../api/types';
 import type { AthleteResults, Play } from '../domain/athlete';
 import type { SportCatalogue } from '../domain/sports/catalogue';
 import { rankSports } from '../domain/sports/ranking';
@@ -30,16 +30,35 @@ export const SPORT_GROUPS: Record<string, { computation: string | null; position
 
 const slug = (key: string) => key.replace(/_/g, '-');
 
-/** GetSportCatalog's body: rows sorted by key, `requires` empty everywhere (README decision 14). */
-export function sportCatalogDto(): SportCatalogDto {
+/** Made-up sport profiles (G2-C2) for tests: what a sport or position not listed in `uses` gets. */
+export const DEFAULT_TEST_USES: SportUseDto[] = [
+  { measure: 'height', level: 3 }, { measure: 'wing_span', level: 2 }, { measure: 'age', level: 1 },
+];
+
+export interface CatalogueFixtureOptions {
+  /** False: the server hasn't worked out the profiles yet (every `uses` and `countsMost` null). Default true. */
+  profilesReady?: boolean;
+  /** Made-up `uses` per sport or position key (server order: level, then measure order); null = not profiled. */
+  uses?: Record<string, SportUseDto[] | null>;
+}
+
+/** GetSportCatalog's body: rows sorted by key, `requires` empty everywhere (README decision 14), made-up profiles. */
+export function sportCatalogDto({ profilesReady = true, uses = {} }: CatalogueFixtureOptions = {}): SportCatalogDto {
+  const profile = (key: string) => {
+    const list = profilesReady ? (key in uses ? uses[key] : DEFAULT_TEST_USES) : null;
+    return { uses: list, countsMost: list ? list.slice(0, 2).map((u) => u.measure as string) : null };
+  };
   const rows = [
-    ...STANDALONE_SPORTS.map((key) => ({ key, slug: slug(key), computation: key as string | null, requires: [], positions: [] as { key: string; slug: string; requires: string[] }[] })),
+    ...STANDALONE_SPORTS.map((key) => ({
+      key, slug: slug(key), computation: key as string | null, requires: [] as string[], ...profile(key),
+      positions: [] as NonNullable<SportCatalogDto['sports']>[number]['positions'],
+    })),
     ...Object.entries(SPORT_GROUPS).map(([key, g]) => ({
-      key, slug: slug(key), computation: g.computation, requires: [],
-      positions: g.positions.map((p) => ({ key: p, slug: slug(p), requires: [] as string[] })),
+      key, slug: slug(key), computation: g.computation, requires: [] as string[], ...profile(key),
+      positions: g.positions.map((p) => ({ key: p, slug: slug(p), requires: [] as string[], ...profile(p) })),
     })),
   ].sort((a, b) => (a.key < b.key ? -1 : 1));
-  return { total: rows.length, sports: rows };
+  return { total: rows.length, sports: rows, profilesReady };
 }
 
 export const testCatalogue = (): SportCatalogue => toSportCatalogue(sportCatalogDto());
