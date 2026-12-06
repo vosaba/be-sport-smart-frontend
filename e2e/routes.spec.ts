@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test'
 
-// B3b: every route of the redesign in a real browser, as a guest (signed-in flows need B2's dev seed: phase 2).
+// B3b: every route of the redesign in a real browser, as a guest (signed-in flows with the dev seed: seed.spec.ts).
 // Vite's dev server is a development build, so routes for pages not built yet show their "Coming soon" placeholder.
 
 const PLACEHOLDERS: [string, string][] = [

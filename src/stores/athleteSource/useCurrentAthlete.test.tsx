@@ -73,7 +73,7 @@ describe('useCurrentAthlete: signedIn', () => {
     expect(outcome?.latest.weight.value).toBe('39');
     expect(outcome?.results.sharpness).toBe(61);
     expect(result.current.latest.weight.value).toBe('39');
-    expect(bodiesFor(spy, 'athletes/saveAthleteValues')[0]).toEqual({ athleteId: 'leo-id', values: [{ measure: 'weight', value: '39', measuredOn: '2026-12-05' }] });
+    expect(bodiesFor(spy, 'athletes/saveAthleteValues')[0]).toEqual({ athleteId: 'leo-id', values: [{ measure: 'weight', value: '39', notation: null, measuredOn: '2026-12-05' }] });
     // After a save the list's `latest` (sharpness, lastHeightOn) is fetched again too.
     expect(bodiesFor(spy, 'athletes/getAthletes')).toHaveLength(2);
   });

@@ -9,6 +9,8 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/setupTests.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
+    // Runs against the real local API with the dev seed: `npm run test:integration` (vitest.integration.config.ts).
+    exclude: ['src/**/*.integration.test.{ts,tsx}', 'node_modules/**'],
     restoreMocks: true,
     // CSS is skipped in tests except the token sheet, which tokens.test.ts reads (as ?raw) to check its values.
     css: { include: [/tokens\.css/] },

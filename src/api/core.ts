@@ -1,8 +1,8 @@
 // Core commands used by new code, typed from the generated schema.
-import type { AvailableMeasureWithPoints, GetAvailableMeasuresRequest } from './athletes.types';
 import { command } from './client';
 import { toSaveError } from './errors';
 import type { components } from './schema';
+import type { AvailableMeasureDto, GetAvailableMeasuresRequest } from './types';
 
 type Schemas = components['schemas'];
 export type MeasureType = Schemas['MeasureType'];
@@ -19,11 +19,11 @@ export interface Measure {
   options: string[];
   /** Measured by a coach at a facility (shuttle run, throw, kick); never saved from home. */
   atFacility: boolean;
-  /** Share of sharpness, whole numbers adding up to 100 over all measures. Null until B2 serves it. */
+  /** Share of sharpness, whole numbers adding up to 100 over all measures (null if the server leaves it out). */
   points: number | null;
 }
 
-export function toMeasure(m: AvailableMeasureWithPoints): Measure {
+export function toMeasure(m: AvailableMeasureDto): Measure {
   return {
     name: m.name ?? '',
     type: m.type,
@@ -40,7 +40,7 @@ export function toMeasure(m: AvailableMeasureWithPoints): Measure {
 export const coreApi = {
   async getAvailableMeasures(request: GetAvailableMeasuresRequest = { includeFacility: true }): Promise<Measure[]> {
     try {
-      const measures = await command<AvailableMeasureWithPoints[]>('core/getAvailableMeasures', request);
+      const measures = await command<AvailableMeasureDto[]>('core/getAvailableMeasures', request);
       return measures.filter((m) => !!m.name).map(toMeasure);
     } catch (error) {
       throw toSaveError(error);

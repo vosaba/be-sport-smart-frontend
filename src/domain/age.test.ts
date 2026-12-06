@@ -1,22 +1,45 @@
 import { describe, expect, it } from 'vitest';
 
-import { ageInMonths, ageOn, halfYearAgeOn } from './age';
+import ageCases from '../../tests/fixtures/age-cases.json';
 
-const dec5 = new Date(2026, 11, 5, 12);
+import { ageInMonths, ageOn, DEFAULT_AGE_OPTIONS, formulaAgeOn, halfYearAgeOn, isAgeOutOfRange, profileAllowedOn } from './age';
 
-describe('age from birth month and year', () => {
-  it('counts from the first day of the birth month', () => {
-    expect(ageInMonths(2017, 1, new Date(2026, 1, 7))).toBe(109); // G3: born Jan 2017, 7 Feb 2026 → 9 y 1 m
-    expect(ageOn(2012, 3, dec5)).toBe(14); // Leo
-    expect(ageOn(2015, 8, dec5)).toBe(11); // Mia
-    expect(ageOn(2017, 1, dec5)).toBe(9); // Ava
-    expect(ageOn(2015, 12, dec5)).toBe(11); // birthday month counts
-    expect(ageOn(2016, 1, dec5)).toBe(10);
+/** "2026-12-05" as the browser's local date. */
+const localDate = (iso: string): Date => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, m - 1, d, 12);
+};
+
+// tests/fixtures/age-cases.json is the same file as the backend's (B2): server and browser agree on age.
+describe('the shared age rule (tests/fixtures/age-cases.json)', () => {
+  it.each(ageCases.cases.map((c) => [`${c.birthYear}-${c.birthMonth} on ${c.today}: ${c.note}`, c] as const))('%s', (_name, c) => {
+    const today = localDate(c.today);
+    expect(ageInMonths(c.birthYear, c.birthMonth, today)).toBe(c.ageInMonths);
+    expect(ageOn(c.birthYear, c.birthMonth, today)).toBe(c.ageYears);
+    expect(formulaAgeOn(c.birthYear, c.birthMonth, today)).toBe(c.ageForFormulas);
+    expect(isAgeOutOfRange(c.birthYear, c.birthMonth, today)).toBe(c.ageForFormulas === null);
+    expect(profileAllowedOn(c.birthYear, c.birthMonth, today)).toBe(c.profileAllowed);
+  });
+
+  it('has cases on both sides of every boundary', () => {
+    expect(ageCases.cases.length).toBeGreaterThanOrEqual(20);
+    expect(ageCases.cases.some((c) => c.ageForFormulas === null && c.profileAllowed)).toBe(true);
+    expect(ageCases.cases.some((c) => !c.profileAllowed)).toBe(true);
+  });
+});
+
+describe('age helpers', () => {
+  it('the default options are the age measure\'s: 8 to 18 in half years', () => {
+    expect(DEFAULT_AGE_OPTIONS[0]).toBe('8');
+    expect(DEFAULT_AGE_OPTIONS[1]).toBe('8.5');
+    expect(DEFAULT_AGE_OPTIONS[DEFAULT_AGE_OPTIONS.length - 1]).toBe('18');
+    expect(DEFAULT_AGE_OPTIONS).toHaveLength(21);
   });
 
   it('floors the formula age to the half year', () => {
+    const dec5 = localDate('2026-12-05');
     expect(halfYearAgeOn(2015, 5, dec5)).toBe(11.5); // 11 years 7 months → 11.5
-    expect(halfYearAgeOn(2015, 8, dec5)).toBe(11); // 11 years 4 months
-    expect(halfYearAgeOn(2012, 3, dec5)).toBe(14.5);
+    expect(formulaAgeOn(2015, 5, dec5, ['11', '11.5'])).toBe('11.5');
+    expect(formulaAgeOn(2015, 5, dec5, ['11'])).toBeNull();
   });
 });

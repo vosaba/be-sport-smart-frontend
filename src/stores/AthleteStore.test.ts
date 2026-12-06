@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { resetClock, setClock } from '../domain/clock';
 import { bodiesFor, type CommandHandler, httpError, mockCommands, networkError } from '../test/apiMock';
-import { athletesResponse, ava, evaluationResponse, leo, mia, valuesResponse } from '../test/athleteFixtures';
+import { athleteDto, athletesResponse, ava, evaluationResponse, leo, mia, valuesResponse } from '../test/athleteFixtures';
 
 import { selectionStorageKey, useAthleteStore } from './AthleteStore';
 
@@ -224,7 +224,7 @@ describe('AthleteStore: add, edit, delete', () => {
   });
 
   it('a changed birth date or gender drops the cached values and results; a name change keeps them', async () => {
-    api({ 'athletes/updateAthlete': (b) => ({ ...mia, ...b, id: b.athleteId }) });
+    api({ 'athletes/updateAthlete': (b) => athleteDto(mia, { ...b, id: b.athleteId as string }) });
     await signIn();
     await Promise.all([store().ensureValues('mia-id'), store().ensureResults('mia-id')]);
     const base = { birthYear: 2015, birthMonth: 8, gender: 'Female' as const, colour: 'red' as const, plays: [] };

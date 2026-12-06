@@ -4,7 +4,7 @@ import { isAxiosError } from 'axios';
 
 import type { SaveError, SaveErrorKind } from '../domain/athlete';
 
-import type { ApiErrorBody } from './athletes.types';
+import type { ApiErrorBody } from './types';
 
 const SAVE_ERROR = Symbol.for('bss.saveError');
 

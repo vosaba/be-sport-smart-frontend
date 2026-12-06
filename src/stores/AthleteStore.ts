@@ -24,7 +24,7 @@ type State = {
   /** GetAthletes. 'error' is a state with Retry, never "no athletes". */
   status: AthleteListStatus;
   error: SaveError | null;
-  /** Family order: createdAt, then id. */
+  /** Family order: createdAt (ties keep GetAthletes' order). */
   athletes: Athlete[];
   remeasureAfterDays: number;
   selectedAthleteId: string | null;

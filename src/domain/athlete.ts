@@ -18,7 +18,7 @@ export interface Play {
   position: string | null;
 }
 
-/** The parent's athlete as the store holds it (GetAthletes). Family order = createdAt, then id. */
+/** The parent's athlete as the store holds it (GetAthletes). Family order = createdAt (ties keep the server's order). */
 export interface Athlete {
   id: string;
   name: string;
@@ -28,6 +28,8 @@ export interface Athlete {
   colour: AthleteColour;
   plays: Play[];
   consentGivenAt: string | null;
+  /** The consent text version accepted ("placeholder" until the real text). */
+  consentVersion: string | null;
   createdAt: string;
   updatedAt: string | null;
   latest: AthleteLatestSummary;
@@ -36,6 +38,8 @@ export interface Athlete {
 /** GetAthletes' per-athlete `latest`. Dates are YYYY-MM-DD. */
 export interface AthleteLatestSummary {
   valuesCount: number;
+  /** Measures marked Not sure or Didn't test. */
+  notationsCount: number;
   sharpness: number;
   /** Newest dated height; Not sure and Didn't test rows are ignored. */
   lastHeightOn: string | null;
@@ -174,10 +178,12 @@ export const DEFAULT_REMEASURE_AFTER_DAYS = 90;
 
 export const EMPTY_METRICS: Record<MetricName, number | null> = { bmi: null, bmi_at_18: null, height_at_18: null };
 
-/** Family order: createdAt ascending, then id. */
-export function byFamilyOrder(a: Pick<Athlete, 'createdAt' | 'id'>, b: Pick<Athlete, 'createdAt' | 'id'>): number {
+/**
+ * Family order: createdAt ascending. Use with a stable sort: athletes created at the same instant keep the order
+ * GetAthletes answered (the server sorts by createdAt too), so the client never reorders what the server sent.
+ */
+export function byFamilyOrder(a: Pick<Athlete, 'createdAt'>, b: Pick<Athlete, 'createdAt'>): number {
   const ta = Date.parse(a.createdAt);
   const tb = Date.parse(b.createdAt);
-  if (ta !== tb && !Number.isNaN(ta) && !Number.isNaN(tb)) return ta - tb;
-  return a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+  return Number.isNaN(ta) || Number.isNaN(tb) ? 0 : ta - tb;
 }

@@ -1,0 +1,40 @@
+// Short names for the generated API types (src/api/schema.ts, `npm run api:types`). Only src/api uses them; the rest
+// of the app uses its own types (src/domain/athlete.ts), mapped in the adapters.
+import type { components } from './schema';
+
+type S = components['schemas'];
+
+export type AthleteDto = S['AthleteDto'];
+export type AthletePlayDto = S['AthletePlayDto'];
+export type AthleteSummaryDto = S['AthleteSummaryDto'];
+export type AthleteLatestSummaryDto = S['AthleteLatestSummaryDto'];
+export type GetAthletesResponse = S['GetAthletesResponse'];
+export type CreateAthleteRequest = S['CreateAthleteRequest'];
+export type UpdateAthleteRequest = S['UpdateAthleteRequest'];
+export type DeleteAthleteRequest = S['DeleteAthleteRequest'];
+export type GetAthleteValuesRequest = S['GetAthleteValuesRequest'];
+export type AthleteValuesResponse = S['AthleteValuesResponse'];
+export type LatestValueDto = S['LatestValueDto'];
+export type HistoryValueDto = S['HistoryValueDto'];
+export type SaveAthleteValuesRequest = S['SaveAthleteValuesRequest'];
+export type EvaluateAthleteRequest = S['EvaluateAthleteRequest'];
+export type EvaluateAthleteResponse = S['EvaluateAthleteResponse'];
+export type ComputationResultDto = S['ComputationResultDto'];
+export type AvailableMeasureDto = S['AvailableMeasureDto'];
+export type GetAvailableMeasuresRequest = S['GetAvailableMeasuresRequest'];
+export type UserInfoDto = S['UserInfo'];
+export type ReseedResponse = S['ReseedResponse'];
+
+/**
+ * The body of a refused command (400). Not in the Swagger document: the exception middleware writes it.
+ * `code` repeats `errorCode`; `errorData` holds machine-readable details (dates as YYYY-MM-DD). A missing or
+ * foreign athlete is a 404 ProblemDetails instead ({ type, title, status, detail }).
+ */
+export interface ApiErrorBody {
+  errorCode?: string;
+  code?: string;
+  errorMessage?: string;
+  errorDetails?: string[];
+  detail?: string;
+  errorData?: Record<string, string> | null;
+}

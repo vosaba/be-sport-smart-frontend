@@ -4,6 +4,408 @@
  */
 
 export interface paths {
+    "/api/v1/athletes/updateAthlete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["UpdateAthleteRequest"];
+                    "application/json": components["schemas"]["UpdateAthleteRequest"];
+                    "text/json": components["schemas"]["UpdateAthleteRequest"];
+                    "application/*+json": components["schemas"]["UpdateAthleteRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AthleteDto"];
+                        "application/json": components["schemas"]["AthleteDto"];
+                        "text/json": components["schemas"]["AthleteDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/athletes/saveAthleteValues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["SaveAthleteValuesRequest"];
+                    "application/json": components["schemas"]["SaveAthleteValuesRequest"];
+                    "text/json": components["schemas"]["SaveAthleteValuesRequest"];
+                    "application/*+json": components["schemas"]["SaveAthleteValuesRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AthleteValuesResponse"];
+                        "application/json": components["schemas"]["AthleteValuesResponse"];
+                        "text/json": components["schemas"]["AthleteValuesResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/athletes/getAthleteValues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["GetAthleteValuesRequest"];
+                    "application/json": components["schemas"]["GetAthleteValuesRequest"];
+                    "text/json": components["schemas"]["GetAthleteValuesRequest"];
+                    "application/*+json": components["schemas"]["GetAthleteValuesRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AthleteValuesResponse"];
+                        "application/json": components["schemas"]["AthleteValuesResponse"];
+                        "text/json": components["schemas"]["AthleteValuesResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/athletes/getAthletes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["GetAthletesRequest"];
+                    "application/json": components["schemas"]["GetAthletesRequest"];
+                    "text/json": components["schemas"]["GetAthletesRequest"];
+                    "application/*+json": components["schemas"]["GetAthletesRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["GetAthletesResponse"];
+                        "application/json": components["schemas"]["GetAthletesResponse"];
+                        "text/json": components["schemas"]["GetAthletesResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/athletes/evaluateAthlete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["EvaluateAthleteRequest"];
+                    "application/json": components["schemas"]["EvaluateAthleteRequest"];
+                    "text/json": components["schemas"]["EvaluateAthleteRequest"];
+                    "application/*+json": components["schemas"]["EvaluateAthleteRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["EvaluateAthleteResponse"];
+                        "application/json": components["schemas"]["EvaluateAthleteResponse"];
+                        "text/json": components["schemas"]["EvaluateAthleteResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/athletes/deleteAthlete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["DeleteAthleteRequest"];
+                    "application/json": components["schemas"]["DeleteAthleteRequest"];
+                    "text/json": components["schemas"]["DeleteAthleteRequest"];
+                    "application/*+json": components["schemas"]["DeleteAthleteRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/athletes/createAthlete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["CreateAthleteRequest"];
+                    "application/json": components["schemas"]["CreateAthleteRequest"];
+                    "text/json": components["schemas"]["CreateAthleteRequest"];
+                    "application/*+json": components["schemas"]["CreateAthleteRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AthleteDto"];
+                        "application/json": components["schemas"]["AthleteDto"];
+                        "text/json": components["schemas"]["AthleteDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/core/requestAssessment": {
         parameters: {
             query?: never;
@@ -1296,6 +1698,64 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/devSeed/reseed": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["ReseedRequest"];
+                    "application/json": components["schemas"]["ReseedRequest"];
+                    "text/json": components["schemas"]["ReseedRequest"];
+                    "application/*+json": components["schemas"]["ReseedRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["ReseedResponse"];
+                        "application/json": components["schemas"]["ReseedResponse"];
+                        "text/json": components["schemas"]["ReseedResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/identity/signUp": {
         parameters: {
             query?: never;
@@ -1803,6 +2263,51 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AthleteDto: {
+            /** Format: uuid */
+            id: string;
+            name: string | null;
+            /** Format: int32 */
+            birthYear: number;
+            /** Format: int32 */
+            birthMonth: number;
+            gender: string | null;
+            colour: string | null;
+            plays: components["schemas"]["AthletePlayDto"][] | null;
+            /** Format: date-time */
+            consentGivenAt: string;
+            consentVersion: string | null;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            updatedAt: string;
+        };
+        AthleteLatestSummaryDto: {
+            /** Format: int32 */
+            valuesCount: number;
+            /** Format: int32 */
+            notationsCount: number;
+            /** Format: int32 */
+            sharpness: number;
+            /** Format: date */
+            lastHeightOn?: string | null;
+            /** Format: date */
+            openCombineDayRequestOn?: string | null;
+        };
+        AthletePlayDto: {
+            sport?: string | null;
+            position?: string | null;
+        };
+        AthleteSummaryDto: {
+            athlete: components["schemas"]["AthleteDto"] | null;
+            latest: components["schemas"]["AthleteLatestSummaryDto"] | null;
+        };
+        AthleteValuesResponse: {
+            /** Format: uuid */
+            athleteId: string;
+            latest: components["schemas"]["LatestValueDto"][] | null;
+            history?: components["schemas"]["HistoryValueDto"][] | null;
+        };
         AvailableComputationDto: {
             type: components["schemas"]["ComputationType"];
             name: string | null;
@@ -1818,6 +2323,9 @@ export interface components {
             availability: components["schemas"]["MeasureAvailability"];
             measurableByUser: boolean;
             options: string[] | null;
+            atFacility?: boolean;
+            /** Format: int32 */
+            points?: number;
         };
         ClearUserMeasureValuesRequest: {
             names?: string[] | null;
@@ -1844,6 +2352,17 @@ export interface components {
         };
         /** @enum {string} */
         ComputationType: "Metric" | "Sport" | "Score";
+        CreateAthleteRequest: {
+            name?: string | null;
+            /** Format: int32 */
+            birthYear?: number;
+            /** Format: int32 */
+            birthMonth?: number;
+            gender?: string | null;
+            colour?: string | null;
+            plays?: components["schemas"]["AthletePlayDto"][] | null;
+            consentVersion?: string | null;
+        };
         CreateComputation: {
             type: components["schemas"]["ComputationType"];
             name: string;
@@ -1907,6 +2426,11 @@ export interface components {
             role?: string | null;
             password: string;
         };
+        DeleteAthleteRequest: {
+            /** Format: uuid */
+            athleteId?: string;
+            cancelOpenCombineDay?: boolean;
+        };
         DeleteComputationRequest: {
             /** Format: uuid */
             id: string;
@@ -1917,6 +2441,19 @@ export interface components {
         };
         DeleteSportRequest: {
             name: string;
+        };
+        EvaluateAthleteRequest: {
+            /** Format: uuid */
+            athleteId?: string;
+        };
+        EvaluateAthleteResponse: {
+            /** Format: uuid */
+            athleteId: string;
+            sports: components["schemas"]["ComputationResultDto"][] | null;
+            metrics: components["schemas"]["ComputationResultDto"][] | null;
+            /** Format: int32 */
+            sharpness: number;
+            profileWarnings: string[] | null;
         };
         EvaluateComputationRequest: {
             name: string;
@@ -1934,13 +2471,26 @@ export interface components {
                 [key: string]: string;
             };
         };
+        GetAthleteValuesRequest: {
+            /** Format: uuid */
+            athleteId?: string;
+            includeHistory?: boolean;
+        };
+        GetAthletesRequest: Record<string, never>;
+        GetAthletesResponse: {
+            /** Format: int32 */
+            remeasureAfterDays: number;
+            athletes: components["schemas"]["AthleteSummaryDto"][] | null;
+        };
         GetAvailableComputationsRequest: {
             type: components["schemas"]["ComputationType"];
             measureValues: {
                 [key: string]: string;
             };
         };
-        GetAvailableMeasuresRequest: Record<string, never>;
+        GetAvailableMeasuresRequest: {
+            includeFacility?: boolean;
+        };
         GetComputationRequest: {
             /** Format: uuid */
             id: string;
@@ -1968,6 +2518,26 @@ export interface components {
             type?: components["schemas"]["ComputationType"];
             name?: string | null;
         };
+        HistoryValueDto: {
+            measure: string | null;
+            value?: string | null;
+            notation?: string | null;
+            /** Format: date */
+            measuredOn: string;
+            source: components["schemas"]["ValueSource"];
+            /** Format: date-time */
+            createdAt: string;
+        };
+        LatestValueDto: {
+            measure: string | null;
+            value?: string | null;
+            notation?: string | null;
+            /** Format: date */
+            measuredOn?: string | null;
+            source: components["schemas"]["LatestValueSource"];
+        };
+        /** @enum {string} */
+        LatestValueSource: "Home" | "Coach" | "Profile";
         /** @enum {string} */
         MeasureAvailability: "NoRestriction" | "User" | "UserReadonly" | "Facility";
         MeasureDto: {
@@ -1994,6 +2564,32 @@ export interface components {
             measureValues?: {
                 [key: string]: string;
             } | null;
+        };
+        ReseedRequest: Record<string, never>;
+        ReseedResponse: {
+            /** Format: date */
+            seedDay: string;
+            /** Format: uuid */
+            parentUserId: string;
+            /** Format: uuid */
+            secondParentUserId: string;
+            /** Format: uuid */
+            staffUserId: string;
+            athletes: {
+                [key: string]: string;
+            } | null;
+        };
+        SaveAthleteValueDto: {
+            measure?: string | null;
+            value?: string | null;
+            notation?: string | null;
+            /** Format: date */
+            measuredOn?: string;
+        };
+        SaveAthleteValuesRequest: {
+            /** Format: uuid */
+            athleteId?: string;
+            values?: components["schemas"]["SaveAthleteValueDto"][] | null;
         };
         SaveUserMeasureValuesRequest: {
             values: {
@@ -2043,6 +2639,18 @@ export interface components {
         SyncSportsRequest: {
             names: string[];
         };
+        UpdateAthleteRequest: {
+            /** Format: uuid */
+            athleteId?: string;
+            name?: string | null;
+            /** Format: int32 */
+            birthYear?: number;
+            /** Format: int32 */
+            birthMonth?: number;
+            gender?: string | null;
+            colour?: string | null;
+            plays?: components["schemas"]["AthletePlayDto"][] | null;
+        };
         UpdateComputation: {
             /** Format: uuid */
             id: string;
@@ -2085,10 +2693,14 @@ export interface components {
             sports: components["schemas"]["Sport"][];
         };
         UserInfo: {
+            /** Format: uuid */
+            userId?: string;
             email?: string | null;
             userName?: string | null;
             roles?: string[] | null;
         };
+        /** @enum {string} */
+        ValueSource: "Home" | "Coach";
     };
     responses: never;
     parameters: never;
