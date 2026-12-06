@@ -96,8 +96,8 @@ async function fill(page: Page, v: { name: string; month: string; year: string; 
   if (consent) await d.getByRole('checkbox', { name: /parent or guardian/ }).check()
 }
 
-async function addSport(page: Page, search: string, option: string | RegExp) {
-  const d = dialog(page)
+async function addSport(page: Page, search: string, option: string | RegExp, scope?: Locator) {
+  const d = scope ?? dialog(page)
   await d.getByRole('button', { name: 'Add a sport' }).click()
   await d.getByRole('searchbox', { name: 'Find a sport' }).fill(search)
   await d.getByRole('list', { name: 'Sports to add' }).getByRole('button', { name: option }).first().click()
@@ -115,30 +115,40 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
     await clearAthletes(context)
   })
 
-  test('1440: add Noah (March 2020, Boy, soccer) → his scorecard shows 6 and Boy, Event S stamped', async ({ page, context }) => {
+  test('1440, C4: “Name your first athlete” → fill (the card preview follows live) → save Noah → his scorecard with Event S stamped, 6 and Boy; edit his colour; delete him → back to the first-athlete page', async ({ page, context }) => {
     await openFamily(page)
     await expect(page.getByRole('heading', { level: 1, name: 'Name your first athlete' })).toBeVisible()
-    const opener = page.getByRole('button', { name: 'Add athlete', exact: true })
-    await opener.click()
-    const d = dialog(page, 'Add athlete')
-    await expect(d).toBeVisible()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    const form = page.getByRole('form', { name: 'Your first athlete' })
+    const preview = form.getByTestId('athlete-card-preview')
+    const card = preview.getByRole('img').first()
     await expect(saveButton(page)).toBeDisabled()
+    await expect(card).toHaveAccessibleName('Your athlete. Age and gender appear here. No patches yet. Sharpness 0 of 100. No sports yet.')
     // No colour taken yet: the first is preselected.
-    await expect(d.getByRole('group', { name: 'Colour' }).getByRole('button', { name: 'Blue' })).toHaveAttribute('aria-pressed', 'true')
-    await shot(page, 'app-1440-add-empty')
-
-    await fill(page, { name: 'Noah', month: 'March', year: '2020', gender: 'Boy' })
-    await expect(d.getByText('Age 6 today. Fills the Age box in Event S.')).toBeVisible()
-    await expect(d.getByText('Saving fills Event S (age and gender) and earns Noah the S patch.')).toBeVisible()
-    await d.getByRole('button', { name: 'Add a sport' }).click()
-    await expect(d.getByRole('list', { name: 'Sports to add' }).getByRole('button')).toHaveCount(33)
-    await d.getByRole('searchbox', { name: 'Find a sport' }).fill('so')
-    await shot(page, 'app-1440-plays-picker')
-    await d.getByRole('list', { name: 'Sports to add' }).getByRole('button', { name: 'Soccer' }).click()
-    await expect(d.getByText('no positions in this sport')).toBeVisible()
-    await d.getByRole('group', { name: 'Colour' }).getByRole('button', { name: 'Purple' }).click()
+    await expect(preview.getByRole('group', { name: 'Colour' }).getByRole('button', { name: 'Blue' })).toHaveAttribute('aria-pressed', 'true')
     expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
-    await shot(page, 'app-1440-add-noah')
+    await shot(page, 'app-1440-first-empty')
+
+    // The preview follows the fields; the points are the server's (B2 `points` of age + gender).
+    const measures = await (await command(context.request, 'core/getAvailableMeasures', { includeFacility: true })).json() as { name: string; points: number }[]
+    const points = measures.filter((m) => m.name === 'age' || m.name === 'gender').reduce((sum, m) => sum + m.points, 0)
+    await form.getByRole('textbox', { name: 'Name' }).fill('Noah')
+    await expect(card).toContainText('Noah')
+    await form.getByRole('combobox', { name: 'Birth month' }).selectOption({ label: 'March' })
+    await form.getByRole('combobox', { name: 'Birth year' }).selectOption('2020')
+    await expect(card).toContainText('6 · born March 2020')
+    await form.getByRole('button', { name: 'Boy', exact: true }).click()
+    await expect(card).toContainText('6 · Boy · born March 2020')
+    await expect(card).toContainText(`${points}/100`)
+    await expect(preview).toContainText(`Age and gender are worth ${points} of the 100 sharpness points, and the S patch is earned.`)
+    await addSport(page, 'so', 'Soccer', form)
+    await expect(card).toContainText('Plays soccer')
+    await preview.getByRole('group', { name: 'Colour' }).getByRole('button', { name: 'Purple' }).click()
+    await expect(preview).toHaveAttribute('style', /--kc: var\(--athlete-purple\)/)
+    await expect(saveButton(page)).toBeDisabled()
+    await form.getByRole('checkbox', { name: /parent or guardian/ }).check()
+    await expect(card).toHaveAccessibleName(`Noah. 6 · Boy · born March 2020. Patches earned: S. Sharpness ${points} of 100. Plays soccer.`)
+    await shot(page, 'app-1440-first-noah')
     await saveButton(page).click()
 
     await expect(page).toHaveURL(/\/scorecard$/)
@@ -149,6 +159,80 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
     const [noah] = await athletes(context)
     expect(noah).toMatchObject({ name: 'Noah', birthYear: 2020, birthMonth: 3, gender: 'Male', colour: 'purple', plays: [{ sport: 'soccer', position: null }] })
     await shot(page, 'app-1440-noah-scorecard')
+    await closeToasts(page)
+
+    // Edit his colour (from his Profile card), then delete him: back to the first-athlete page.
+    await page.goto('/family')
+    await page.getByRole('button', { name: 'Edit Noah' }).click()
+    const e = dialog(page, 'Edit Noah')
+    await expect(e.getByTestId('athlete-card-preview')).toContainText('Noah’s card')
+    await expect(e.getByTestId('athlete-card-preview')).toContainText('re-ranks all 33 sports')
+    await e.getByRole('group', { name: 'Colour' }).getByRole('button', { name: 'Teal' }).click()
+    await saveButton(page, 'Save changes').click()
+    await expect(e).toBeHidden()
+    expect((await athletes(context))[0]).toMatchObject({ name: 'Noah', colour: 'teal' })
+    await page.getByRole('button', { name: 'Edit Noah' }).click()
+    const section = dialog(page, 'Edit Noah').getByRole('region', { name: 'Delete Noah’s card' })
+    await section.getByRole('button', { name: 'Delete Noah’s card' }).click()
+    await section.getByRole('button', { name: 'Delete', exact: true }).click()
+    await expect(page.getByRole('heading', { level: 1, name: 'Name your first athlete' })).toBeVisible()
+    await expect(page.getByText('Noah’s card was deleted.')).toBeVisible()
+    expect(await athletes(context)).toHaveLength(0)
+  })
+
+  test('375, C4: the first-athlete page is the three steps (no dialog); saving lands on the scorecard; no sideways scroll; 44 px step buttons', async ({ page, context }) => {
+    await openFamily(page, PHONE)
+    const form = page.getByRole('form', { name: 'Your first athlete' })
+    await expect(form.getByRole('list', { name: 'Steps' })).toBeVisible()
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
+    await shot(page, 'app-375-first-empty', true)
+    await form.getByRole('textbox', { name: 'Name' }).fill('Noah')
+    await form.getByRole('combobox', { name: 'Birth month' }).selectOption({ label: 'March' })
+    await form.getByRole('combobox', { name: 'Birth year' }).selectOption('2020')
+    await form.getByRole('button', { name: 'Boy', exact: true }).click()
+    await expect(form.getByTestId('athlete-mini-card')).toContainText('6 · Boy')
+    const next = form.getByRole('button', { name: 'Next: plays and colour' })
+    await expectHitArea(next, 'Next: plays and colour')
+    await next.click()
+    await expectHitArea(form.getByRole('button', { name: 'Back' }), 'Back')
+    await form.getByRole('button', { name: 'Next: consent' }).click()
+    await form.getByRole('checkbox', { name: /parent or guardian/ }).check()
+    await expectHitArea(form.getByRole('button', { name: 'Save athlete' }), 'Save athlete')
+    expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
+    await form.getByRole('button', { name: 'Save athlete' }).click()
+    await expect(page).toHaveURL(/\/scorecard$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'Noah’s tryout scorecard' })).toBeVisible()
+    expect(await athletes(context)).toMatchObject([{ name: 'Noah', birthYear: 2020, birthMonth: 3, gender: 'Male', colour: 'blue' }])
+  })
+
+  test('1440: Add athlete over the Profile: the dialog with the live card beside the form, colours of others taken', async ({ page, context }) => {
+    await command(context.request, 'athletes/createAthlete', { name: 'Sam', birthYear: 2016, birthMonth: 5, gender: 'Male', colour: 'blue', plays: [], consentVersion: 'placeholder' })
+    await openFamily(page)
+    await page.getByRole('button', { name: 'Add athlete', exact: true }).click()
+    const d = dialog(page, 'Add athlete')
+    await expect(d).toBeVisible()
+    await expect(saveButton(page)).toBeDisabled()
+    const preview = d.getByTestId('athlete-card-preview')
+    await expect(preview.getByRole('group', { name: 'Colour' }).getByRole('img', { name: 'Blue, taken by Sam' })).toHaveText('S')
+    await expect(preview.getByRole('group', { name: 'Colour' }).getByRole('button', { name: 'Red' })).toHaveAttribute('aria-pressed', 'true')
+    await shot(page, 'app-1440-add-empty')
+    await fill(page, { name: 'Noah', month: 'March', year: '2020', gender: 'Boy' })
+    await expect(d.getByText('Age 6 today. Fills the Age box in Event S.')).toBeVisible()
+    await d.getByRole('button', { name: 'Add a sport' }).click()
+    await expect(d.getByRole('list', { name: 'Sports to add' }).getByRole('button')).toHaveCount(33)
+    await d.getByRole('searchbox', { name: 'Find a sport' }).fill('so')
+    await shot(page, 'app-1440-plays-picker')
+    await d.getByRole('list', { name: 'Sports to add' }).getByRole('button', { name: 'Soccer' }).click()
+    await expect(d.getByText('no positions in this sport')).toBeVisible()
+    await preview.getByRole('group', { name: 'Colour' }).getByRole('button', { name: 'Purple' }).click()
+    await expect(preview).toContainText('Plays soccer')
+    expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
+    await shot(page, 'app-1440-add-noah')
+    await saveButton(page).click()
+    await expect(page).toHaveURL(/\/scorecard$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'Noah’s tryout scorecard' })).toBeVisible()
+    expect((await athletes(context)).map((a) => a.name)).toEqual(['Sam', 'Noah'])
   })
 
   test('1440: edit name, birth date, plays (with a position) and colour; the server stores catalogue keys', async ({ page, context }) => {
@@ -161,12 +245,15 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
     const d = dialog(page, 'Edit Noah')
     await expect(d).toBeVisible()
     await expect(d.getByText(/^Consent given on \d+ \w{3} \d{4}\.$/)).toBeVisible()
-    await expect(d.getByText('Age 6 today. Changing the birth date or gender re-ranks all 33 sports.')).toBeVisible()
+    // C4: the re-rank sentence sits in the preview note, beside Noah's card.
+    await expect(d.getByText('Age 6 today. Fills the Age box in Event S.')).toBeVisible()
+    await expect(d.getByTestId('athlete-card-preview')).toContainText('Changing the birth date or gender re-ranks all 33 sports.')
 
     await d.getByRole('textbox', { name: 'Name' }).fill('Nolan')
     await d.getByRole('combobox', { name: 'Birth month' }).selectOption({ label: 'April' })
     await d.getByRole('combobox', { name: 'Birth year' }).selectOption('2019')
-    await expect(d.getByText('Age 7 today. Changing the birth date or gender re-ranks all 33 sports.')).toBeVisible()
+    await expect(d.getByText('Age 7 today. Fills the Age box in Event S.')).toBeVisible()
+    await expect(d.getByTestId('athlete-card-preview').getByRole('img').first()).toContainText('7 · Boy · born April 2019')
     await d.getByRole('button', { name: 'Remove Soccer' }).click()
     await addSport(page, 'setter', 'Setter (Volleyball)')
     await expect(d.getByRole('combobox', { name: 'Volleyball position' })).toHaveValue('volleyball_setter')
@@ -187,6 +274,8 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
   })
 
   test('the server’s refusals show at the top of the form (real API answers)', async ({ page, context }) => {
+    // One athlete already, so Add athlete opens the dialog (the first-athlete page has its own test).
+    await command(context.request, 'athletes/createAthlete', { name: 'Sam', birthYear: 2016, birthMonth: 5, gender: 'Male', colour: 'blue', plays: [], consentVersion: 'placeholder' })
     await openFamily(page)
     const alert = () => dialog(page).getByRole('alert').first()
 
@@ -226,7 +315,7 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
       if (c.name === 'unknown position') await shot(page, 'app-1440-error-position')
       await page.unroute('**/api/v1/athletes/createAthlete')
     }
-    expect(await athletes(context)).toHaveLength(0)
+    expect((await athletes(context)).map((a) => a.name)).toEqual(['Sam'])
 
     // Unknown position on an edit too (UpdateAthlete).
     await dialog(page).getByRole('button', { name: 'Cancel' }).click()
@@ -303,7 +392,8 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
     expect(await athletes(context)).toHaveLength(0)
   })
 
-  test('keyboard: the fields in order, Escape closes and focus returns to Add athlete', async ({ page }) => {
+  test('keyboard: the fields in order (form, then the card’s colours), Escape closes and focus returns to Add athlete', async ({ page, context }) => {
+    await command(context.request, 'athletes/createAthlete', { name: 'Sam', birthYear: 2016, birthMonth: 5, gender: 'Male', colour: 'blue', plays: [], consentVersion: 'placeholder' })
     await openFamily(page)
     const opener = page.getByRole('button', { name: 'Add athlete', exact: true })
     await opener.focus()
@@ -311,36 +401,55 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
     const d = dialog(page, 'Add athlete')
     await expect(d).toBeVisible()
     const order: string[] = []
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 15; i++) {
       await page.keyboard.press('Tab')
       order.push(await page.evaluate(() => {
         const el = document.activeElement as HTMLElement
         return el.getAttribute('aria-label') ?? el.textContent?.trim() ?? el.tagName
       }))
     }
-    expect(order.slice(0, 11)).toEqual(['Close', '', 'Birth month', 'Birth year', 'Girl', 'Boy', 'Add a sport', 'Blue', 'Red', 'Green', 'Purple'])
+    // Blue is Sam's (not focusable); the first free colour, red, is picked.
+    expect(order.slice(0, 15)).toEqual(['Close', '', 'Birth month', 'Birth year', 'Girl', 'Boy', 'Add a sport', '', 'Terms', 'Privacy notice', 'Red', 'Green', 'Purple', 'Orange', 'Teal'])
     await page.keyboard.press('Escape')
     await expect(d).toBeHidden()
     await expect(opener).toBeFocused()
   })
 
-  test('375: the full-screen sheet: Cancel on top, Save pinned, no sideways scroll, 44 px hit areas', async ({ page, context }) => {
+  test('375, C4: Add athlete as three steps under a mini card: Next off until valid, Back keeps values, no sideways scroll, 44 px hit areas', async ({ page, context }) => {
     await command(context.request, 'athletes/createAthlete', { name: 'Sam', birthYear: 2016, birthMonth: 5, gender: 'Male', colour: 'blue', plays: [], consentVersion: 'placeholder' })
     await openFamily(page, PHONE)
     await page.getByRole('button', { name: 'Add athlete', exact: true }).click()
     const d = dialog(page, 'Add athlete')
     await expect(d).toBeVisible()
+    const mini = d.getByTestId('athlete-mini-card')
+    const next = d.getByRole('button', { name: 'Next: plays and colour' })
     await expect(d.getByRole('button', { name: 'Cancel' })).toBeInViewport()
+    await expect(d.getByRole('list', { name: 'Steps' })).toBeVisible()
+    await expect(mini).toContainText('Your athlete')
     await expect(d.getByText('A first name or a nickname. It shows on the cards and never in a web address.')).toBeVisible()
-    await shot(page, 'app-375-add-empty')
-    await fill(page, { name: 'Noah', month: 'March', year: '2020', gender: 'Boy' })
+    await expect(next).toBeDisabled()
+    await expect(next).toBeInViewport()
+    expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
+    await shot(page, 'app-375-step1-empty')
+    await fill(page, { name: 'Noah', month: 'March', year: '2020', gender: 'Boy' }, false)
+    await expect(mini).toContainText('Noah')
+    await expect(mini).toContainText('6 · Boy')
+    await expect(next).toBeEnabled()
+    await d.getByRole('textbox', { name: 'Name' }).blur()
+    await shot(page, 'app-375-step1')
+    await expectHitArea(next, 'Next: plays and colour')
+    await expectHitArea(d.getByRole('button', { name: 'Cancel' }), 'Cancel')
+    await expectHitArea(d.getByRole('button', { name: 'Boy', exact: true }), 'Boy')
+    await next.click()
+
+    // Step 2: plays and colour; the mini card repaints with the colour.
+    await expect(d.getByRole('heading', { name: 'Step 2 of 3: Plays and colour' })).toBeFocused()
     await addSport(page, 'volley', 'Volleyball')
     await addSport(page, 'soc', 'Soccer')
-    await d.getByRole('textbox', { name: 'Name' }).focus()
-    await d.getByRole('textbox', { name: 'Name' }).blur()
+    await d.getByRole('group', { name: 'Colour' }).getByRole('button', { name: 'Purple' }).click()
+    await expect(mini).toHaveAttribute('style', /--kc: var\(--athlete-purple\)/)
     await d.locator('.af-body').evaluate((el) => el.scrollTo({ top: 0 }))
-    await shot(page, 'app-375-add-noah')
-    await expect(saveButton(page)).toBeInViewport()
+    await shot(page, 'app-375-step2')
     expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
     await d.getByRole('button', { name: 'Add a sport' }).click()
     await d.getByRole('searchbox', { name: 'Find a sport' }).fill('f')
@@ -348,19 +457,33 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
     expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
     await d.getByRole('searchbox', { name: 'Find a sport' }).press('Escape')
     await expect(d).toBeVisible()
-
     await expectHitArea(d.getByRole('button', { name: 'Remove Volleyball' }), 'Remove Volleyball')
     await expectHitArea(d.getByRole('button', { name: 'Remove Soccer' }), 'Remove Soccer')
     await expectHitArea(d.getByRole('button', { name: 'Add a sport' }), 'Add a sport')
-    await expectHitArea(d.getByRole('button', { name: 'Cancel' }), 'Cancel')
-    await expectHitArea(saveButton(page), 'Save athlete')
-    await expectHitArea(d.getByRole('checkbox', { name: /parent or guardian/ }), 'consent')
-    await expectHitArea(d.getByRole('button', { name: 'Boy', exact: true }), 'Boy')
     await expectHitArea(d.getByRole('combobox', { name: 'Volleyball position' }).locator('xpath=..'), 'position row')
     for (const b of await d.getByRole('group', { name: 'Colour' }).getByRole('button').all()) await expectHitArea(b, 'swatch')
-    await d.getByRole('checkbox', { name: /parent or guardian/ }).scrollIntoViewIfNeeded()
-    await shot(page, 'app-375-add-end')
+    await expectHitArea(d.getByRole('button', { name: 'Back' }), 'Back')
+    await expectHitArea(d.getByRole('button', { name: 'Next: consent' }), 'Next: consent')
+
+    // Back keeps the values.
+    await d.getByRole('button', { name: 'Back' }).click()
+    await expect(d.getByRole('textbox', { name: 'Name' })).toHaveValue('Noah')
+    await d.getByRole('button', { name: 'Next: plays and colour' }).click()
+    await expect(d.getByText('Soccer', { exact: true })).toBeVisible()
+    await d.getByRole('button', { name: 'Next: consent' }).click()
+
+    // Step 3: consent, what saving does, Save athlete.
+    await expect(d).toContainText('and Noah earns the S patch.')
+    await expect(saveButton(page)).toBeDisabled()
+    await d.getByRole('checkbox', { name: /parent or guardian/ }).check()
+    await expect(saveButton(page)).toBeEnabled()
+    await shot(page, 'app-375-step3')
+    await expectHitArea(d.getByRole('checkbox', { name: /parent or guardian/ }), 'consent')
+    await expectHitArea(saveButton(page), 'Save athlete')
+    expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
+    const created = page.waitForResponse('**/api/v1/athletes/createAthlete')
     await saveButton(page).click()
+    expect((await created).ok()).toBe(true)
     await expect(page).toHaveURL(/\/scorecard$/)
     await expect(page.getByRole('group', { name: 'Age, 6, from Noah’s profile' })).toBeVisible()
     await closeToasts(page)
