@@ -31,6 +31,8 @@ export interface AthleteFormProps {
   consentGivenAt?: string | null;
   /** The name hint under Name: shown on the phone and the first-athlete page; the desktop dialog hides it (design B). */
   nameHint?: boolean;
+  /** Design B's desktop columns: the plays hint without "They are marked in the standings." (the phone keeps it). */
+  shortPlaysHint?: boolean;
   /** Add: the form note at the end ("Saving fills Event S…"). C4 replaces it with the preview note. */
   formNote?: boolean;
   /**
@@ -53,7 +55,7 @@ const shown = (error: FieldError | undefined, touched: boolean | undefined, subm
  * preview column and first-athlete page can place them differently (`hide`).
  */
 export function AthleteForm({
-  form, mode, taken, catalogue, names, total, today, t, monthNames, consentGivenAt, nameHint = true, formNote = true, rerankHint = true, hide = {}, children,
+  form, mode, taken, catalogue, names, total, today, t, monthNames, consentGivenAt, nameHint = true, formNote = true, rerankHint = true, shortPlaysHint = false, hide = {}, children,
 }: AthleteFormProps) {
   const id = useId();
   const { control, register, watch, formState } = form;
@@ -143,7 +145,7 @@ export function AthleteForm({
               rowErrors={rowErrors} t={t} labelledBy={ids.plays} describedBy={ids.playsHint} />
           )} />
           {playsListError && <span className="af-err" role="alert">{err(playsListError)}</span>}
-          <span id={ids.playsHint} className="af-hint">{k('plays.hint')}</span>
+          <span id={ids.playsHint} className="af-hint">{k(shortPlaysHint ? 'plays.hintShort' : 'plays.hint')}</span>
         </div>
       )}
 

@@ -125,6 +125,8 @@ describe('add: the preview follows the fields', () => {
     expect(dialog.closest('.MuiDialog-paper')).toHaveClass('af-dlg--wide');
     expect(dialog.querySelector('.af-ab2')).not.toBeNull();
     expect(screen.queryByText(/never in a web address/)).toBeNull();
+    // B's shorter plays hint on desktop (the phone keeps "They are marked in the standings.").
+    expect(within(dialog).getByText('Sports this athlete plays now, each with a position if you know it.')).toBeInTheDocument();
     const foot = dialog.querySelector('.af-foot') as HTMLElement;
     expect(within(foot).getAllByRole('button').map((b) => b.textContent)).toEqual(['Cancel', 'Save athlete']);
     expect(foot).not.toHaveTextContent('Saving fills');

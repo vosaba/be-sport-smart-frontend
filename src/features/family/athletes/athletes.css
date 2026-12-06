@@ -170,9 +170,12 @@
 .af-stepper__on { color: var(--ink); }
 .af-stepper__on b { background: var(--navy-800); border-color: var(--navy-950); color: var(--navy-900); }
 @media (max-width: 359.95px) { .af-stepper { font-size: 12px; letter-spacing: .04em; } .af-stepper li + li::before { width: 8px; } }
-.ap-mini { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 10px; border: 2px solid var(--ink);
+.ap-mini { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center; padding: 8px 10px; border: 2px solid var(--ink);
   border-top: 6px solid var(--kc); border-radius: 12px; background: var(--surface); min-width: 0; }
-.ap-mini__who { min-width: 0; }
+.ap-mini > .vh-av { flex: none; }
+/* The patches stay beside the name while they fit ("Noah · 6 · Boy"), else they move under it. */
+.ap-mini__who { flex: 1 1 auto; min-width: 0; }
+.ap-mini > .vh-patches { flex: none; margin-left: auto; }
 .ap-mini__who b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 19px; line-height: 1.2; overflow-wrap: anywhere; }
 .ap-mini__who small { display: block; font-size: 13px; color: var(--ink-2); }
 .af-steps__nav { display: flex; gap: 8px; }

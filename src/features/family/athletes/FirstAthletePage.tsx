@@ -126,7 +126,7 @@ function FirstAthleteForm({ requestId, initialValues, inputs, savingState }: Fir
         {alert}
         <div className="af-ab2">
           <AthleteForm form={form} mode="add" taken={taken} catalogue={catalogue} names={names} total={total} today={today} t={t}
-            monthNames={monthNames} formNote={false} nameHint={false} hide={{ colour: true }} />
+            monthNames={monthNames} formNote={false} nameHint={false} shortPlaysHint hide={{ colour: true }} />
           <AthleteCardPreview form={form} mode="add" taken={taken} today={today} profile={profile} total={total} t={t} />
         </div>
       </div>

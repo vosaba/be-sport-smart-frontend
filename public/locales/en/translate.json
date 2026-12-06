@@ -642,6 +642,7 @@
         "label": "Plays",
         "optional": "optional",
         "hint": "Sports this athlete plays now, each with a position if you know it. They are marked in the standings.",
+        "hintShort": "Sports this athlete plays now, each with a position if you know it.",
         "position": "Position (optional)",
         "positionLabel": "{{sport}} position",
         "noPositions": "no positions in this sport",

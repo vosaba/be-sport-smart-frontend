@@ -73,7 +73,7 @@ export function AthleteDialog(props: AthleteDialogProps) {
   const fields = (
     <AthleteForm form={form} mode={mode} taken={taken} catalogue={catalogue} names={names} total={total} today={today} t={t}
       monthNames={monthNames} consentGivenAt={athlete?.consentGivenAt} formNote={false} nameHint={phone}
-      rerankHint={phone} hide={phone ? undefined : { colour: true }}>
+      rerankHint={phone} shortPlaysHint={!phone} hide={phone ? undefined : { colour: true }}>
       {deleteSection}
     </AthleteForm>
   );
