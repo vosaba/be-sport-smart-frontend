@@ -299,7 +299,15 @@ test.describe('seed parent, real API', () => {
     // the same module instance the app uses).
     const openFromGrowth = async (measuredOn?: string) => {
       const args = JSON.stringify({ athleteId: seed.athletes.Mia, measure: 'height', ...(measuredOn ? { measuredOn } : {}) })
-      await page.addScriptTag({ type: 'module', content: `import { openEntrySlip } from '/src/features/scorecard/entrySlipStore.ts'; window.__slip = openEntrySlip(${args});` })
+      // Import the module instance the app itself loaded: after a hot update Vite serves it as `…?t=<time>`, and the
+      // bare path would give a second store that the page never reads.
+      const moduleUrl = await page.evaluate(() => {
+        const path = '/src/features/scorecard/entrySlipStore.ts'
+        const loaded = performance.getEntriesByType('resource').map((e) => new URL(e.name)).filter((u) => u.pathname === path)
+        const last = loaded[loaded.length - 1]
+        return last ? last.pathname + last.search : path
+      })
+      await page.addScriptTag({ type: 'module', content: `import { openEntrySlip } from '${moduleUrl}'; window.__slip = openEntrySlip(${args});` })
     }
 
     await open(page, 'Leo', DESK, '/growth')
