@@ -188,6 +188,9 @@ export type SwitchSource = 'tab' | 'avatar' | 'link' | 'notification';
 /** The last selectAthlete call, for the shell's toast. `changed` is false when the athlete was already current. */
 export type LastSwitch = { source: SwitchSource; at: number; athleteId: string; previousAthleteId: string | null; changed: boolean };
 
+/** At most this many athletes per parent (01-base B2; CreateAthlete answers AthleteLimitReached past it). */
+export const MAX_ATHLETES = 10;
+
 /** The fallback when GetAthletes has not answered (01-base conventions: RemeasureAfterDays = 90). */
 export const DEFAULT_REMEASURE_AFTER_DAYS = 90;
 

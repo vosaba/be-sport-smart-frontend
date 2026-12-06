@@ -69,7 +69,7 @@ function api(overrides: Record<string, CommandHandler> = {}) {
 }
 
 /** The host on a page with the probe; `shell` renders AppShell around it (the "Now showing" toast lives there). */
-function renderHost(path = '/dev/athletes', { shell = false } = {}) {
+function renderHost(path = '/standings', { shell = false } = {}) {
   const page = <Routes><Route path="*" element={<Probe />} /></Routes>;
   return render(
     <I18nextProvider i18n={i18nForTests}>
@@ -421,7 +421,7 @@ describe('openAdd and openEdit', () => {
   it('openAdd resolves with the created athlete, selects it with source link and lands on its scorecard ("Now showing Noah")', async () => {
     api();
     await startWith([leo, mia, ava]);
-    renderHost('/dev/athletes', { shell: true });
+    renderHost('/standings', { shell: true });
     const user = userEvent.setup();
     const promise = openAddDialog();
     await fillNoah(user);

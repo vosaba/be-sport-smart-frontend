@@ -719,7 +719,109 @@
         "other": "Something went wrong on our side. Nothing was saved. Try again.",
         "deleteFailed": "The card couldn’t be deleted. Try again."
       }
-    }
+    },
+    "page": {
+      "title": "My athletes",
+      "sub": "{{names}}. Each has {{possessive}} own card, colour and standings.",
+      "namesList": "{{list}} and {{last}}",
+      "namesMany": "{{count}} athletes",
+      "add": "Add athlete",
+      "addPhone": "Add",
+      "limit": "Ten athletes is the most one account holds.",
+      "profileTitle": "{{name}}’s profile",
+      "profileSub": "{{possessive}} card, and the account that looks after it.",
+      "addQuiet": "Another athlete in the family?",
+      "cards": "Athlete cards",
+      "loading": "Loading the athlete cards",
+      "emptyTitle": "Name your first athlete",
+      "emptyText": "One card per child. Start with a name and a birth month; the scorecard opens with Event S already stamped."
+    },
+    "card": {
+      "girl": "Girl",
+      "boy": "Boy",
+      "born": "born {{date}}",
+      "edit": "Edit {{name}}",
+      "sharpness": "Sharpness",
+      "sharpnessAria": "Sharpness {{value}} out of 100.",
+      "no1": "No. 1 so far",
+      "no1None": "—",
+      "no1NoneAria": "No ranking yet",
+      "plays": "Plays {{sport}}",
+      "rank": "No. {{rank}} of {{total}}",
+      "standingsFailed": "Couldn’t load the standings.",
+      "scorecard": "Scorecard",
+      "scorecardAria": "{{name}}’s scorecard",
+      "loading": "Loading {{name}}’s card"
+    },
+    "compact": {
+      "line": "{{age}} · plays {{sport}}",
+      "lineNoPlays": "{{age}} · {{gender}}",
+      "sharpnessAria": "Sharpness {{value}} out of 100",
+      "no1": "No. 1:",
+      "next": "Next:",
+      "open": "Open {{name}}’s scorecard"
+    },
+    "next": {
+      "label": "Next",
+      "headline": "{{title}}.",
+      "openScorecard": "Open {{name}}’s scorecard",
+      "viewRequest": "View request",
+      "fillHome": {
+        "title": "Fill the home boxes",
+        "text_one": "{{count}} home box left. About ten minutes with a tape measure.",
+        "text_other": "{{count}} home boxes left. About ten minutes with a tape measure.",
+        "textNotSure_one": "{{count}} home box left, {{notSure}} “not sure”. About ten minutes with a tape measure.",
+        "textNotSure_other": "{{count}} home boxes left, {{notSure}} “not sure”. About ten minutes with a tape measure."
+      },
+      "measureAgain": {
+        "title": "Measure {{name}} again",
+        "text": "{{possessive}} last height is from {{date}}."
+      },
+      "combineDay": {
+        "requested": "Combine Day requested on {{date}}. We’ll contact you within 2 days.",
+        "requestedNoDate": "Combine Day requested. We’ll contact you within 2 days.",
+        "booked": "Booked for {{date}}.",
+        "bookedNoDate": "Booked.",
+        "resultsPending": "Measured {{date}}. Results are on their way.",
+        "resultsPendingNoDate": "Measured. Results are on their way."
+      },
+      "combineDayPhone": {
+        "requested": "We’ll contact you.",
+        "requestedNoDate": "We’ll contact you.",
+        "booked": "{{date}}.",
+        "bookedNoDate": "Date to follow.",
+        "resultsPending": "Results on their way.",
+        "resultsPendingNoDate": "Results on their way."
+      },
+      "request": {
+        "title": "Request Combine Day",
+        "button": "Request Combine Day",
+        "text": "Every home box is filled. The three timed events add the last {{points}} points.",
+        "textNotSure_one": "Every home box is filled; {{words}} says “not sure”. The three timed events add the last {{points}} points.",
+        "textNotSure_other": "Every home box is filled; {{words}} say “not sure”. The three timed events add the last {{points}} points."
+      },
+      "allStamped": {
+        "title": "Every box is stamped",
+        "text": "We’ll remind you when it’s time to measure again."
+      }
+    },
+    "tile": {
+      "title": "Add another athlete",
+      "text": "A brother, a sister, a cousin: each gets a card and a colour."
+    },
+    "numbers": [
+      "zero",
+      "one",
+      "two",
+      "three",
+      "four",
+      "five",
+      "six",
+      "seven",
+      "eight",
+      "nine",
+      "ten"
+    ]
   },
   "growth": {
     "age": "{{years}} y {{months}} m",

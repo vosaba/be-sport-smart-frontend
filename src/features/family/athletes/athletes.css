@@ -136,12 +136,3 @@
 .vh-root.af-toast { position: fixed; right: 40px; top: 92px; z-index: 1400; width: max-content; max-width: min(440px, calc(100vw - 32px)); background: none; }
 .af-toast .vh-toast { box-shadow: 0 6px 18px rgba(12, 21, 40, .28); font-size: 15.5px; line-height: 1.35; }
 .vh-root.af-toast--phone { left: 12px; right: 12px; top: auto; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; }
-
-/* ---------- /dev/athletes (development only) ---------- */
-.af-devpage { max-width: 720px; margin: 24px auto; padding: 0 16px; display: grid; gap: 16px; }
-.af-devpage h1 { font-family: var(--font-display); font-size: 30px; }
-.af-devlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-.af-devlist li { display: flex; gap: 12px; align-items: center; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface);
-  box-shadow: inset 6px 0 0 var(--kc); }
-.af-devlist li > span:not(.vh-av) { flex: 1; min-width: 0; }
-.af-devlist small { display: block; color: var(--ink-2); }
