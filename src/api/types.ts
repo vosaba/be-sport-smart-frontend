@@ -28,6 +28,11 @@ export type SportCatalogPositionDto = S['SportCatalogPositionDto'];
 export type SportUseDto = S['SportUseDto'];
 export type UserInfoDto = S['UserInfo'];
 export type ReseedResponse = S['ReseedResponse'];
+export type AccountDto = S['AccountDto'];
+export type UpdateProfileRequest = S['UpdateProfileRequest'];
+export type ChangePasswordRequest = S['ChangePasswordRequest'];
+export type DeleteAccountRequest = S['DeleteAccountRequest'];
+export type AccountDataExport = S['AccountDataExport'];
 
 /**
  * The body of a refused command (400). Not in the Swagger document: the exception middleware writes it.

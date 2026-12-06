@@ -23,7 +23,6 @@ import { SWITCH_TOAST_MS } from './SwitchToast';
 vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div data-testid="page">EvaluationDashboard</div> }));
 vi.mock('../../pages/SportManager', () => ({ default: () => <div data-testid="page">SportScoreData</div> }));
 vi.mock('../../pages/SignPage', () => ({ SignPage: () => <div data-testid="page">SignPage</div> }));
-vi.mock('../../components/account/CuteAvatar', () => ({ CuteAvatar: () => <span>avatar</span> }));
 
 function Probe() {
   const location = useLocation();
@@ -113,7 +112,7 @@ describe('no athlete', () => {
     setPhone(true);
     renderAt(path);
     expect(await screen.findByText('dana@parker.test')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
+    expect(within(screen.getByRole('banner')).getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
     expect(screen.queryByRole('navigation')).toBeNull();
     expect(location()).toHaveAttribute('data-path', path);
   });
@@ -122,7 +121,7 @@ describe('no athlete', () => {
     api([]);
     renderAt('/family');
     await screen.findByText('dana@parker.test');
-    expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
+    expect(within(screen.getByRole('banner')).getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
     const logo = screen.getByRole('link', { name: 'Be Sport Smart' });
     expect(logo).toHaveAttribute('href', '/family');
     expect(logo).toHaveAttribute('title', 'To Family');
@@ -136,7 +135,7 @@ describe('no athlete', () => {
     useUserStore.setState({ signOut });
     try {
       renderAt('/family');
-      fireEvent.click(await screen.findByRole('button', { name: 'Sign out' }));
+      fireEvent.click(within(await screen.findByRole('banner')).getByRole('button', { name: 'Sign out' }));
       await pathIs('/sign-in');
       expect(signOut).toHaveBeenCalled();
     } finally {
@@ -529,9 +528,10 @@ describe('bell and keyboard', () => {
       screen.getByRole('link', { name: 'Be Sport Smart' }),
       ...within(screen.getByRole('navigation', { name: 'Product' })).getAllByRole('link'),
       screen.getByRole('button', { name: 'Admin' }),
-      screen.getByRole('button', { name: 'Account' }),
       ...within(row).getAllByRole('link'),
     ];
+    // G4-C7: no avatar menu in the bar any more; the account lives on Family.
+    expect(screen.queryByRole('button', { name: 'Account' })).toBeNull();
     const reached: Element[] = [];
     for (let i = 0; i < expected.length; i++) {
       await user.tab();

@@ -41,9 +41,6 @@
 .shell-bell__cnt { position: absolute; right: 1px; top: 1px; min-width: 12px; height: 16px; padding: 0 2px; border-radius: 9px; background: var(--red-600); color: #fff;
   font: 700 11px/16px var(--font-label); text-align: center; border: 2px solid var(--surface); box-sizing: content-box; z-index: 1; }
 
-/* The TEMP account button (until G4-C7). */
-.shell-account { width: 44px; height: 44px; border: 0; padding: 0; background: none; border-radius: 50%; display: grid; place-items: center; cursor: pointer; flex: none; }
-
 /* ---------- athlete tab row (B3a .vh-atabs) ---------- */
 .shell-tabs { z-index: 6; }
 .shell-tabs .vh-atab b { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; }

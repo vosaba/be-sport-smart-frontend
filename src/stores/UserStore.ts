@@ -22,6 +22,8 @@ type Actions = {
   signUp: (userName: string | undefined, email: string | undefined, password: string) => Promise<OperationResult>;
   signOut: () => Promise<OperationResult>;
   refreshUserInfo: () => Promise<OperationResult>;
+  /** Signed out on this device without a SignOut call: the server ended the session itself (account deleted). */
+  endSession: () => void;
 };
 
 type UserStore = State & Actions;
@@ -71,6 +73,9 @@ export const useUserStore = create<UserStore>()(
       } finally {
         set({ loading: false });
       }
+    },
+    endSession: () => {
+      set({ ...signedOut, loading: false, isInitialized: true });
     },
     refreshUserInfo: async (): Promise<OperationResult> => {
       set({ loading: true });

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 
-import UserActionButton from '../../components/account/UserActionButton';
 import { AthleteAvatar, AthleteAvatarButton, athleteColourStyle, VhIcon } from '../../components/vh';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { routes } from '../../routes';
@@ -102,8 +101,6 @@ export function PhoneTopBar({ shell, notifications }: PhoneTopBarProps) {
           <>
             {notifications && <Bell {...notifications} />}
             {shell.isAdmin && <AdminMenu compact />}
-            {/* TEMP until G4-C7 (Sign out's only home). */}
-            <UserActionButton />
           </>
         )}
       </div>

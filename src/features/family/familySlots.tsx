@@ -5,6 +5,8 @@ import type { ReactNode } from 'react';
 import type { AthleteView } from '../../domain/athlete';
 import type { FamilyResults } from '../../stores/athleteSource';
 
+import { AccountSection } from './account/AccountSection';
+
 /** Where on the page a slot is drawn: the Family layout, the one-athlete Profile, or the phone. */
 export type FamilyLayout = 'family' | 'profile' | 'phone';
 
@@ -31,13 +33,12 @@ export function FamilyCombineDaySlot(props: { layout: FamilyLayout }): ReactNode
 }
 
 /**
- * G4-C7: h2 "Account" and the account (`AccountSection`): four cards in one row ('family'), a 2 × 2 grid beside the
- * card ('profile'), rows with sheets ('phone'). C7 also fills the no-athlete page's slot (Profile, Privacy & data,
- * Sign out; layout 'none').
+ * G4-C7: h2 "Account" and the account (`AccountSection`): the cards in one row ('family'), a 2 × 2 grid beside the
+ * card ('profile'), rows with sheets ('phone'). Also the no-athlete page's slot (Profile, Privacy & data, Sign out;
+ * layout 'none'). Three cards until G5-C4 adds Notifications.
  */
-export function FamilyAccountSlot(props: { layout: FamilyLayout | 'none' }): ReactNode {
-  void props;
-  return null;
+export function FamilyAccountSlot({ layout }: { layout: FamilyLayout | 'none' }): ReactNode {
+  return <AccountSection layout={layout} />;
 }
 
 /** Slot `athleteCardActions`, G6-C6: the card's footer action ("Share read-only link" for teens; "Read-only link is on · Manage"). */

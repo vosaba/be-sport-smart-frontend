@@ -40,6 +40,10 @@ export async function mockAccount(page: Page, account: MockAccount): Promise<voi
     return route.fulfill(json({ userId: PARENT_ID, email: EMAIL, userName: EMAIL, roles }))
   })
   await page.route('**/api/v1/identity/signOut', (route) => route.fulfill(json({})))
+  // G4-C7: the account section on Family.
+  await page.route('**/api/v1/identity/getAccount', (route) => account.kind === 'guest'
+    ? route.fulfill({ status: 401, body: '' })
+    : route.fulfill(json({ email: EMAIL, displayName: 'Dana Parker', hasPassword: true, isAdmin: account.kind === 'staff' || (account.kind === 'parent' && !!account.admin) })))
   if (account.kind !== 'parent') {
     await page.route('**/api/v1/athletes/**', (route) => route.fulfill({ status: 403, body: '' }))
     // Sport score data (today's admin page) lists no sports here: the page only needs to open.

@@ -23,7 +23,6 @@ import { useNotificationsBell } from './useNotificationsBell';
 // Ava's last height 5 Sep (due), Leo's and Mia's 12 Sep (not due). The entry slip itself is G1-C5's; here we check
 // that "measure again" asks for Ava's Height slip after switching to her on /scorecard.
 
-vi.mock('../../components/account/CuteAvatar', () => ({ CuteAvatar: () => <span>avatar</span> }));
 vi.mock('../scorecard/entrySlipStore', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../scorecard/entrySlipStore')>();
   return { ...actual, openEntrySlip: vi.fn(() => Promise.resolve({ saved: false })) };

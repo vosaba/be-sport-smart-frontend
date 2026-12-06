@@ -24,7 +24,6 @@ import { AppShell } from './AppShell';
 vi.mock('../../i18', () => import('../../test/i18nForTests'));
 vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div>EvaluationDashboard</div> }));
 vi.mock('../../pages/SportManager', () => ({ default: () => <div>SportScoreData</div> }));
-vi.mock('../../components/account/CuteAvatar', () => ({ CuteAvatar: () => <span>avatar</span> }));
 vi.mock('../../helpers/evaluationErrorHelpers', () => ({ notifyEvaluationFailed: vi.fn() }));
 
 function setPhone(phone: boolean) {

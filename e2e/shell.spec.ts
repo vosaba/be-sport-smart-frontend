@@ -116,8 +116,8 @@ test.describe('desktop, 1440', () => {
   test('no athlete: the minimal bar with the email and Sign out', async ({ page }) => {
     await open(page, { kind: 'parent', athletes: [] }, '/scorecard')
     await expect(page).toHaveURL(/\/family$/)
-    await expect(page.getByText(EMAIL)).toBeVisible()
-    await expect(page.getByRole('button', { name: 'Sign out' })).toBeVisible()
+    await expect(page.getByRole('banner').getByText(EMAIL)).toBeVisible()
+    await expect(page.getByRole('banner').getByRole('button', { name: 'Sign out' })).toBeVisible()
     await expect(page.getByRole('navigation')).toHaveCount(0)
     await expect(page.getByRole('link', { name: 'Be Sport Smart' })).toHaveAttribute('title', 'To Family')
     await shot(page, 'desk-1440-no-athlete')

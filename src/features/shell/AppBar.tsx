@@ -1,7 +1,6 @@
 import Button from '@mui/material/Button';
 import { Link as RouterLink } from 'react-router-dom';
 
-import UserActionButton from '../../components/account/UserActionButton';
 import { VhIcon, type VhIconName } from '../../components/vh';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { routes } from '../../routes';
@@ -90,8 +89,6 @@ export function AppBar({ shell, notifications }: AppBarProps) {
                 <VhIcon name="user" />{t('shell.nav.profile')}
               </RouterLink>
             )}
-            {/* TEMP until G4-C7: the avatar menu is Sign out's only home until the Family page's account section. */}
-            <UserActionButton />
           </>
         )}
       </div>

@@ -1,0 +1,80 @@
+/* G4-C7: the account section on Family. From the design's .t-h2, .agrid, .acc, .linkbtn.del, .al, .al-row
+   (redesign/03-varsity-heritage-individual-layouts/assets/layouts.css 586-597, 624) and .card (vh-kit.css). Prefix acc-. */
+
+.acc { display: grid; min-width: 0; }
+.vh-root .acc-h2 { font-family: var(--font-display); font-size: 22px; line-height: 1.15; margin: 26px 0 12px; }
+.vh-root .acc-h2--phone { font-size: 18px; margin: 4px 0 0; }
+.acc--phone { gap: 8px; }
+
+/* ---------- desktop cards ---------- */
+/* Family: one row (the design's four columns are 1fr 1.25fr 1fr .9fr; without Notifications, three). */
+.acc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, .9fr); gap: 16px; align-items: stretch; }
+.acc-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1199.95px) { .acc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 759.95px) { .acc-grid, .acc-grid--two { grid-template-columns: minmax(0, 1fr); } }
+
+.acc-card { background: var(--surface); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 4px 0 rgba(20, 33, 61, .14); padding: 18px; min-width: 0; }
+.vh-root .acc-card h3 { display: flex; gap: 8px; align-items: center; font-family: var(--font-label); font-weight: 700; font-size: 14.5px; letter-spacing: .1em;
+  text-transform: uppercase; margin: 0 0 10px; line-height: 1.2; }
+.acc-card h3 svg { width: 18px; height: 18px; flex: none; }
+.acc-card p, .acc-bare p { margin: 0 0 6px; font-size: 15px; line-height: 1.45; }
+.acc-card .acc-big, .acc-bare .acc-big { font-size: 19px; font-weight: 600; margin-bottom: 0; overflow-wrap: anywhere; }
+.acc-muted { color: var(--ink-2); }
+.acc-email, .acc-wrap { overflow-wrap: anywhere; }
+.acc-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.acc-card .acc-fine, .acc-bare .acc-fine { font-size: 13.5px; color: var(--ink-2); margin: 8px 0 0; line-height: 1.4; }
+/* Privacy & data's two lines: the design's .sd-fine under .acc p (15 px, ink-2) */
+.acc-card .acc-line, .acc-bare .acc-line { font-size: 15px; color: var(--ink-2); margin: 0 0 6px; }
+.acc-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; }
+.acc-row + .acc-line { margin-top: 4px; }
+.acc-card .acc-err, .acc-bare .acc-err { color: var(--red-700); font-weight: 600; font-size: 14.5px; margin: 8px 0 0; }
+
+/* the design's .linkbtn, .linkbtn.del and a.lk; the drawn size stays, the hit area is 44 px (.vh-hit) */
+.acc-link { background: none; border: 0; padding: 0; font: 600 15px var(--font-body); color: var(--link); text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.acc-link:disabled { color: var(--ink-2); cursor: default; }
+.acc-link--del { color: var(--red-700); }
+.acc-link--del svg { width: 16px; height: 16px; }
+.acc-lk { color: var(--link); font-weight: 600; display: inline-block; }
+.acc-link:focus-visible, .acc-lk:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+
+/* loading */
+.acc-skel-wrap { display: grid; gap: 8px; justify-items: start; }
+.acc-skel { display: block; border-radius: 6px; background: linear-gradient(90deg, var(--surface-sunken) 0%, var(--line) 50%, var(--surface-sunken) 100%);
+  background-size: 200% 100%; animation: fam-skel 1.4s ease-in-out infinite; }
+.acc-skel--big { width: 160px; height: 24px; }
+.acc-skel--line { width: 200px; height: 16px; }
+.acc-skel--btn { width: 230px; height: 34px; margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .acc-skel { animation: none; } }
+
+/* ---------- phone rows (design .al, .al-row) ---------- */
+.acc-rows { display: grid; border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.acc-rowbtn { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; width: 100%; min-height: 56px; padding: 11px 14px;
+  border: 0; border-bottom: 1px solid var(--line); background: none; font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+.acc-rowbtn:last-child { border-bottom: 0; }
+.acc-rowbtn:hover { background: rgba(20, 33, 61, .04); }
+.acc-rowbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.acc-rowbtn > svg:first-child { width: 22px; height: 22px; }
+.acc-rowbtn > svg:last-child { width: 18px; height: 18px; color: var(--ink-2); }
+.acc-rowbtn__t { min-width: 0; }
+.acc-rowbtn b { display: block; font-size: 16px; }
+.acc-rowbtn small { display: block; font-size: 13.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+
+/* ---------- the phone's full-screen sheet ---------- */
+.acc-sheet__body { padding: 18px 16px; }
+.acc-bare { display: grid; align-content: start; }
+
+/* ---------- dialogs (the athlete dialog's frame, narrower) ---------- */
+.MuiDialog-paper.af-dlg.acc-dlg { width: 480px; }
+.MuiDialog-paper.af-dlg.acc-dlg--phone { width: auto; max-width: none; margin: 24px 12px; max-height: calc(100% - 48px); }
+.acc-dlg--phone .af-head { padding: 14px 10px 10px 16px; }
+.acc-dlg--phone .af-head h2 { font-size: 21px; }
+.acc-dlg--phone .af-body { padding: 14px 16px; }
+.acc-dlg--phone .af-foot { padding: 10px 16px; flex-wrap: wrap; }
+.acc-dlg__text p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.45; }
+.acc-dlg__text p:last-child { margin-bottom: 0; }
+.acc-dlg__q { margin: 0; font-size: 16.5px; line-height: 1.45; font-weight: 600; }
+.acc-warn { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; background: var(--gold-100); border: 1.5px solid var(--gold-600); }
+.acc-warn svg { width: 18px; height: 18px; flex: none; margin-top: 2px; }
+.acc-rules { margin: 6px 0 0; padding-left: 20px; font-weight: 500; }
+.acc-alert-act { margin-top: 10px; }

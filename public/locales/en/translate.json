@@ -261,7 +261,6 @@
       "sportScoreData": "Sport score data",
       "combineDayAdmin": "Combine Day admin"
     },
-    "account": "Account",
     "signIn": "Sign in",
     "createAccount": "Create free account",
     "signOut": "Sign out",
@@ -821,7 +820,90 @@
       "eight",
       "nine",
       "ten"
-    ]
+    ],
+    "account": {
+      "title": "Account",
+      "loading": "Loading your account",
+      "loadFailed": "Couldn’t load your account.",
+      "retry": "Try again",
+      "close": "Close",
+      "cancel": "Cancel",
+      "profile": {
+        "title": "Profile",
+        "edit": "Edit profile",
+        "changePassword": "Change password",
+        "noPassword": "You sign in with Google or GitHub, so there’s no password to change."
+      },
+      "editProfile": {
+        "title": "Edit profile",
+        "name": "Your name",
+        "hint": "Shown on this page. Leave it empty to show your email instead.",
+        "save": "Save",
+        "saving": "Saving…"
+      },
+      "password": {
+        "title": "Change password",
+        "current": "Current password",
+        "new": "New password",
+        "submit": "Change password",
+        "changing": "Changing…",
+        "note": "This device stays signed in; other devices are signed out.",
+        "done": "Password changed.",
+        "rules": "The new password doesn’t meet the rules:"
+      },
+      "privacy": {
+        "title": "Privacy & data",
+        "text": "Everything the cards hold, as one file.",
+        "download": "Download my data",
+        "preparing": "Preparing your file…",
+        "downloadFailed": "Couldn’t prepare your file. Try again.",
+        "privacyNotice": "Privacy notice",
+        "terms": "Terms",
+        "placeholder": "placeholder text",
+        "delete": "Delete account and all cards"
+      },
+      "delete": {
+        "title": "Delete your account?",
+        "text": "This deletes your account and every card on it: {{names}}’s scorecards, standings and growth history. It can’t be undone.",
+        "textNoAthletes": "This deletes your account. It can’t be undone.",
+        "combineDay": "Open Combine Day requests are cancelled.",
+        "password": "Your password",
+        "email": "Type your email to confirm",
+        "submit": "Delete account",
+        "deleting": "Deleting…",
+        "done": "Your account was deleted.",
+        "signInAgain": "Sign in again to finish deleting your account.",
+        "signIn": "Sign in"
+      },
+      "signOut": {
+        "title": "Sign out",
+        "text": "Signed in as {{email}} on this device.",
+        "button": "Sign out",
+        "pending_one": "{{count}} stamp isn’t saved yet. Sign out anyway?",
+        "pending_other": "{{count}} stamps aren’t saved yet. Sign out anyway?",
+        "stay": "Stay",
+        "failed": "Couldn't sign out. Try again."
+      },
+      "rows": {
+        "profile": "Profile",
+        "privacy": "Privacy & data",
+        "privacySub": "Download · delete · notices",
+        "signOut": "Sign out"
+      },
+      "errors": {
+        "passwordIncorrect": "That password isn’t right.",
+        "tooManyTries": "Too many tries. Try again in a few minutes.",
+        "tooManyTriesIn_one": "Too many tries. Try again in a minute.",
+        "tooManyTriesIn_other": "Too many tries. Try again in {{count}} minutes.",
+        "emailMismatch": "That email doesn’t match.",
+        "adminAccount": "Admin accounts are removed by another admin.",
+        "nameTooLong": "A name can be {{max}} characters at most.",
+        "invalid": "That didn’t go through. Check the fields and try again.",
+        "offline": "Couldn’t reach Be Sport Smart. Check the connection and try again.",
+        "unauthorized": "You were signed out. Sign in again, then try once more.",
+        "server": "Something went wrong on our side. Try again."
+      }
+    }
   },
   "growth": {
     "age": "{{years}} y {{months}} m",
