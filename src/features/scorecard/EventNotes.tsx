@@ -2,13 +2,14 @@ import { Link } from 'react-router-dom';
 
 import { VhIcon } from '../../components/vh';
 import { paths, routes } from '../../routes';
+import { openEdit } from '../family/athletes/athleteEditorStore';
 
 import { combineDayFoot, combineDayIcon } from './combineDayCopy';
 import type { CombineDayPhaseInfo } from './combineDayPhase';
 import type { Translate } from './translate';
 
-/** Event S's end: "From Mia’s profile. Edit profile" (link to /family; G4-C3 turns it into the edit dialog). */
-export function ProfileNote({ name, t, editable }: { name: string | null; t: Translate; editable: boolean }) {
+/** Event S's end: "From Mia’s profile. Edit profile" ("Edit profile" opens "Edit Mia", G4-C3's openEdit). */
+export function ProfileNote({ name, athleteId, t, editable }: { name: string | null; athleteId: string | null; t: Translate; editable: boolean }) {
   const text = name
     ? t('scorecard.card.profileNote', { defaultValue: 'From {{name}}’s profile.', name })
     : t('scorecard.card.profileNoteNoName', { defaultValue: 'From the profile.' });
@@ -17,7 +18,11 @@ export function ProfileNote({ name, t, editable }: { name: string | null; t: Tra
       <VhIcon name="lock" />
       <span>
         {text}
-        {editable && <> <Link className="sc-lk" to={routes.family}>{t('scorecard.card.editProfile', { defaultValue: 'Edit profile' })}</Link></>}
+        {editable && athleteId && (
+          <> <button type="button" className="sc-lk sc-lkbtn" onClick={() => { void openEdit(athleteId); }}>
+            {t('scorecard.card.editProfile', { defaultValue: 'Edit profile' })}
+          </button></>
+        )}
       </span>
     </p>
   );

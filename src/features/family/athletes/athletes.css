@@ -1,0 +1,147 @@
+/* G4-C3: the athlete form, its dialog (desktop) and full-screen sheet (phone). From the design's .adlg, .field, .pl,
+   .csw, .consent, .savehint and .danger (redesign/03-varsity-heritage-individual-layouts/_src/d_g4.py CSS and
+   assets/vh-kit.css). Prefix af-. */
+
+/* ---------- dialog ---------- */
+.MuiDialog-paper.af-dlg { width: 660px; max-width: calc(100% - 32px); margin: 44px 16px 24px; max-height: calc(100% - 68px); align-self: flex-start;
+  background: var(--page); border: 2px solid var(--ink); border-radius: 16px; box-shadow: 0 24px 60px rgba(12, 21, 40, .45); overflow: hidden;
+  display: flex; flex-direction: column; color: var(--ink); }
+.MuiDialog-paper.af-dlg--phone { width: 100%; max-width: none; margin: 0; max-height: none; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.vh-root.af-scope { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; background-image: none; }
+.af-dlg-in { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; margin: 0; }
+
+.af-head { position: relative; display: flex; align-items: center; gap: 12px; padding: 16px 16px 12px 22px; background: var(--surface); border-bottom: 2px solid var(--ink); flex: none; }
+.af-kline { position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--kc, var(--navy-900)); }
+.af-head h2 { font-family: var(--font-display); font-size: 24px; margin-right: auto; line-height: 1.15; overflow-wrap: anywhere; }
+.af-body { padding: 18px 22px; overflow-y: auto; flex: 1 1 auto; min-height: 0; display: grid; gap: 16px; align-content: start; }
+.af-foot { display: flex; gap: 12px; align-items: center; padding: 12px 22px; border-top: 2px solid var(--ink); background: var(--surface); flex: none; }
+.af-sp { flex: 1; }
+
+/* phone: Cancel · title at the top, Save pinned at the foot */
+.af-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; min-height: 52px; padding: 4px 8px; background: var(--surface);
+  border-bottom: 3px solid var(--ink); border-top: 6px solid var(--kc, var(--navy-900)); flex: none; }
+.af-top h2 { font-family: var(--font-display); font-size: 18px; text-align: center; overflow-wrap: anywhere; }
+.af-top .af-top-cancel { justify-self: start; text-transform: none; letter-spacing: 0; font: 600 16px var(--font-body); color: var(--link); }
+.af-dlg--phone .af-body { padding: 14px 16px 18px; gap: 14px; }
+.af-foot--phone { display: grid; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.af-foot--phone .af-save { width: 100%; }
+
+/* ---------- server message ---------- */
+.af-alert { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--red-600); background: #FFF6F3;
+  color: var(--red-700); font-weight: 600; font-size: 15.5px; line-height: 1.4; }
+.af-alert .vh-ico, .af-alert svg { flex: none; margin-top: 1px; }
+.af-alert:focus { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- fields ---------- */
+.af-form { display: grid; gap: 16px; min-width: 0; }
+.af-dlg--phone .af-form { gap: 14px; }
+.af-field { display: grid; gap: 6px; min-width: 0; align-content: start; }
+.af-label { font-family: var(--font-label); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+.af-opt { font-family: var(--font-body); font-weight: 500; font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--ink-2); margin-left: 6px; }
+.af-hint { font-size: 14px; color: var(--ink-2); line-height: 1.4; }
+.af-err { display: block; color: var(--red-700); font-size: 14.5px; font-weight: 600; line-height: 1.35; }
+.af-fine { font-size: 13.5px; color: var(--ink-2); margin: 0; line-height: 1.4; }
+.af-2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.af-2.af-2--tight { gap: 8px; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.af-dlg--phone .af-2:not(.af-2--tight) { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+
+.af-input, .af-select { width: 100%; height: 46px; border: 2px solid var(--field-border); border-radius: 8px; background: var(--surface); color: var(--ink);
+  font: 500 17px var(--font-body); padding: 0 12px; min-width: 0; }
+.af-input::placeholder { color: #6B7388; }
+.af-input:focus, .af-select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(47, 92, 168, .3); }
+.af-input:focus-visible, .af-select:focus-visible { outline: none; }
+.af-input--err, .af-select[aria-invalid="true"] { border-color: var(--red-600); background-color: #FFF6F3; }
+.af-select { appearance: none; -webkit-appearance: none; cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314213D' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9.5l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 10px center; background-size: 20px; padding-right: 38px; text-overflow: ellipsis; }
+.af-select--ph { color: #6B7388; }
+.af-select option { color: var(--ink); }
+
+/* ---------- plays ---------- */
+.af-pl { display: grid; gap: 8px; min-width: 0; }
+.af-pl-rows { display: grid; gap: 8px; }
+.af-pl-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 5px 4px 5px 10px; border: 2px solid var(--field-border);
+  border-radius: 8px; background: var(--surface); min-width: 0; }
+.af-pl-row--err { border-color: var(--red-600); background: #FFF6F3; }
+.af-pl-name { font-weight: 700; font-size: 16px; }
+.af-pl-row .af-select { height: 36px; font-size: 15px; }
+.af-pl-none { font-size: 14px; color: var(--ink-2); }
+.af-pl-err { grid-column: 1 / -1; }
+.af-dlg--phone .af-pl-row { grid-template-columns: auto minmax(0, 1fr) auto; }
+.af-dlg--phone .af-pl-row .af-select, .af-dlg--phone .af-pl-row .af-pl-none { grid-column: 1 / -1; grid-row: 2; margin-bottom: 4px; }
+.af-iconbtn { width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent; background: transparent; display: grid; place-items: center; color: var(--ink);
+  cursor: pointer; flex: none; padding: 0; }
+.af-iconbtn:hover { background: rgba(20, 33, 61, .06); }
+.af-iconbtn svg { width: 16px; height: 16px; }
+.af-close { width: 44px; height: 44px; }
+.af-close svg { width: 20px; height: 20px; }
+.af-pl-addrow { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.af-pl-add { display: inline-flex; gap: 7px; align-items: center; height: 44px; padding: 0 14px 0 10px; border: 2px dashed var(--line-strong); border-radius: 8px; background: none;
+  font: 600 15px var(--font-body); color: var(--link); cursor: pointer; }
+.af-pl-add svg { width: 17px; height: 17px; }
+.af-pl-add:disabled { color: #6B7388; cursor: not-allowed; }
+.af-pl-max { font-size: 14px; color: var(--ink-2); }
+
+/* the "Add a sport" list */
+.af-pick { border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); overflow: hidden; }
+.af-pick-head { display: flex; gap: 8px; align-items: center; padding: 6px 6px 6px 12px; border-bottom: 2px solid var(--ink); background: var(--surface-sunken); }
+.af-pick-head > svg { flex: none; color: var(--ink-2); }
+.af-pick-search { height: 40px; border-width: 2px; font-size: 16px; }
+.af-pick-list { list-style: none; margin: 0; padding: 4px 0; max-height: 264px; overflow-y: auto; }
+.af-pick-list button { display: flex; gap: 10px; align-items: center; width: 100%; min-height: 44px; padding: 6px 12px; border: 0; background: none; text-align: left;
+  color: var(--ink); font: 500 15.5px var(--font-body); cursor: pointer; }
+.af-pick-list button:hover, .af-pick-list button:focus-visible { background: var(--navy-50); }
+.af-pick-list button:focus-visible { outline-offset: -3px; }
+.af-pick-list b { display: block; font-weight: 600; }
+.af-pick-list small { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+.af-pick-none { margin: 0; padding: 10px 12px; font-size: 14.5px; color: var(--ink-2); }
+
+/* ---------- colour ---------- */
+.af-sws { display: flex; gap: 10px; flex-wrap: wrap; }
+.af-csw { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--navy-900); background: var(--kc); color: #fff; display: grid; place-items: center; cursor: pointer;
+  font-family: var(--font-display); font-size: 18px; padding: 0; flex: none; }
+.af-csw--on { box-shadow: 0 0 0 3px var(--page), 0 0 0 6px var(--kc); }
+.af-csw--on svg { width: 22px; height: 22px; }
+.af-csw--taken { opacity: .45; border-style: dashed; cursor: not-allowed; }
+
+/* ---------- consent ---------- */
+.af-consent { display: grid; gap: 6px; justify-items: start; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); }
+.af-check { display: flex; gap: 10px; align-items: flex-start; font-size: 15.5px; line-height: 1.4; cursor: pointer; }
+.af-check a { font-weight: 600; }
+.af-cbx { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; margin: 1px 0 0; flex: none; border: 2px solid var(--field-border); border-radius: 6px;
+  background: var(--surface); display: grid; place-items: center; cursor: pointer; position: relative; }
+.af-cbx::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+.af-cbx:checked { background: var(--primary); border-color: var(--navy-950); }
+.af-cbx:checked::after { content: ""; width: 12px; height: 7px; border-left: 3px solid var(--gold-400); border-bottom: 3px solid var(--gold-400); transform: rotate(-45deg) translate(1px, -1px); }
+
+/* ---------- form note ("Saving fills Event S …") ---------- */
+.af-note { display: inline-flex; gap: 9px; align-items: center; font-size: 14px; color: var(--ink-2); line-height: 1.3; max-width: 330px; margin: 0; }
+.af-note b { color: var(--ink); }
+.af-note .vh-lp { flex: none; }
+.af-foot--phone .af-note { max-width: none; }
+
+/* ---------- delete ---------- */
+.af-danger { border: 2px solid var(--red-600); border-radius: 10px; padding: 12px 14px; background: #FFF6F3; display: grid; gap: 8px; justify-items: start; }
+.af-danger h4 { display: flex; gap: 8px; align-items: center; font-family: var(--font-label); font-weight: 700; font-size: 15px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--red-700); margin: 0; }
+.af-danger h4 svg { width: 18px; height: 18px; flex: none; }
+.af-danger p { margin: 0; font-size: 15px; }
+.af-warn { display: flex; gap: 9px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; background: var(--gold-100); border: 1.5px solid var(--gold-600);
+  font-size: 14.5px; line-height: 1.35; }
+.af-warn svg { width: 18px; height: 18px; flex: none; color: var(--gold-700); margin-top: 1px; }
+.af-confirm { display: grid; gap: 8px; justify-self: stretch; padding-top: 8px; border-top: 1px dashed var(--red-600); }
+.af-confirm-acts { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+
+/* ---------- toast ---------- */
+.vh-root.af-toast { position: fixed; right: 40px; top: 92px; z-index: 1400; width: max-content; max-width: min(440px, calc(100vw - 32px)); background: none; }
+.af-toast .vh-toast { box-shadow: 0 6px 18px rgba(12, 21, 40, .28); font-size: 15.5px; line-height: 1.35; }
+.vh-root.af-toast--phone { left: 12px; right: 12px; top: auto; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; }
+
+/* ---------- /dev/athletes (development only) ---------- */
+.af-devpage { max-width: 720px; margin: 24px auto; padding: 0 16px; display: grid; gap: 16px; }
+.af-devpage h1 { font-family: var(--font-display); font-size: 30px; }
+.af-devlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.af-devlist li { display: flex; gap: 12px; align-items: center; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface);
+  box-shadow: inset 6px 0 0 var(--kc); }
+.af-devlist li > span { flex: 1; min-width: 0; }
+.af-devlist small { display: block; color: var(--ink-2); }

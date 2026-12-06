@@ -121,10 +121,11 @@ describe('desktop: the card (Mia, the design’s main state)', () => {
     expect(within(weight).queryByText(/^\+/)).toBeNull();
   });
 
-  it('Edit profile links to /family; Request one to /combine-day?a={id}', () => {
+  it('Edit profile is a button (it opens "Edit Mia", G4-C3); Request one links to /combine-day?a={id}', () => {
     renderPage();
     expect(within(column('Sign-in · From Mia’s profile')).getByText(/From Mia’s profile\./)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Edit profile' })).toHaveAttribute('href', '/family');
+    expect(within(column('Sign-in · From Mia’s profile')).getByRole('button', { name: 'Edit profile' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Edit profile' })).toBeNull();
     const t = column('Timed events · At a facility');
     expect(within(t).getByText(/A coach measures these three at a Combine Day\./)).toBeInTheDocument();
     expect(within(t).getByRole('link', { name: 'Request one' })).toHaveAttribute('href', '/combine-day?a=mia-id');
@@ -378,7 +379,7 @@ describe('other sources and states', () => {
     const { unmount } = renderPage(miaSource({ kind: 'guest' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Mia’s tryout scorecard' })).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /stamped/ }).length).toBeGreaterThan(0);
-    expect(screen.queryByRole('link', { name: 'Edit profile' })).toBeNull(); // guests edit on their card (G6)
+    expect(screen.queryByRole('button', { name: 'Edit profile' })).toBeNull(); // guests edit on their card (G6)
     unmount();
     renderPage(makeAthleteSource({ kind: 'guest', athlete: null, athleteId: null, latest: {}, results: null }));
     expect(screen.getByTestId('old-dashboard')).toBeInTheDocument();
@@ -389,7 +390,7 @@ describe('other sources and states', () => {
     expect(screen.queryAllByRole('button')).toHaveLength(0);
     expect(box('Height, 148 cm, stamped').tagName).toBe('DIV');
     expect(screen.queryByRole('link', { name: 'Request one' })).toBeNull();
-    expect(screen.queryByRole('link', { name: 'Edit profile' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Edit profile' })).toBeNull();
     expect(screen.queryByRole('status')).toBeNull();
   });
 

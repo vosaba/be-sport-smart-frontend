@@ -16,7 +16,7 @@ export interface ScorecardCardProps {
   t: Translate;
   /** The shared link (G6): boxes are not buttons, no slip, no action links. */
   readOnly?: boolean;
-  /** Signed-in parents edit the profile on /family; other sources get no link. */
+  /** Signed-in parents get "Edit profile" (the edit dialog); other sources get no link. */
   profileEditable?: boolean;
   onOpenBox?: (box: ScoreBoxModel) => void;
 }
@@ -43,7 +43,7 @@ export function ScorecardCard({ model, name, athleteId, label, t, readOnly = fal
             {event.boxes.map((box) => (
               <ScoreBox key={box.measure} box={box} label={label(box.measure)} name={name} t={t} readOnly={readOnly} onOpen={onOpenBox} />
             ))}
-            {event.letter === 'S' && <ProfileNote name={name} t={t} editable={profileEditable && !readOnly} />}
+            {event.letter === 'S' && <ProfileNote name={name} athleteId={athleteId} t={t} editable={profileEditable && !readOnly} />}
             {event.letter === 'T' && <CombineDayFootLine info={model.combineDay} athleteId={athleteId} t={t} links={!readOnly} />}
           </div>
         );

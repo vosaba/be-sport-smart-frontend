@@ -3,6 +3,7 @@ import { type ReactNode, useEffect } from 'react';
 
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
+import { AthleteEditorHost } from '../family/athletes/AthleteEditorHost';
 import { EntrySlipHost } from '../scorecard/EntrySlipHost';
 
 import { AppBar } from './AppBar';
@@ -24,7 +25,8 @@ export interface AppShellProps {
 /**
  * Shell B, the frame every page sits in (G1-C3): the bar, one tab per athlete in their colour and the Family tab,
  * the guest, staff, loading, failed, no-athlete and one-athlete variants, the phone top bar and five bottom tabs,
- * the "Now showing" toast, and the entry slip's host (G1-C5). Draws nothing until the first user check has answered.
+ * the "Now showing" toast, the entry slip's host (G1-C5) and the athlete editor's host (G4-C3). Draws nothing until
+ * the first user check has answered.
  * Who lands where is B3b's (src/routing/guards.tsx); the shell only draws the variant.
  *
  * Theme: only the shell's own chrome sits inside the Varsity Heritage scope (VhThemeProvider). The page content
@@ -67,6 +69,8 @@ export function AppShell({ children, notifications }: AppShellProps) {
       <main className="shell-main">{children}</main>
       {/* The entry slip, opened from any page with openEntrySlip (G1-C5). */}
       <EntrySlipHost />
+      {/* Add, edit and delete an athlete, opened from any page with openAdd / openEdit (G4-C3). */}
+      <AthleteEditorHost />
       {tabbar && (
         <VhThemeProvider className="shell-bottom">
           <PhoneTabBar pathname={shell.pathname} one={variant === 'one'} />

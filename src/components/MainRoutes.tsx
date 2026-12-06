@@ -1,4 +1,4 @@
-import { FC, ReactElement } from "react";
+import { FC, lazy, ReactElement, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 
 import { ScorecardPage } from "../features/scorecard/ScorecardPage";
@@ -13,6 +13,9 @@ import { AthletePage, EvaluationRedirect, FamilyWidePage, LandingRedirect } from
 
 import { SignInForm } from "./account/SignInForm";
 import { SignUpForm } from "./account/SignUpForm";
+
+// /dev/athletes (G4-C3): the parent's athletes with Edit and Add, inside the shell, until Family (G4-C5) replaces it.
+const AthleteEditorDevPage = import.meta.env.DEV ? lazy(() => import("../features/family/athletes/AthleteEditorDevPage")) : null;
 
 // Routes for pages not built yet show a "Coming soon" placeholder in development builds only; production builds
 // answer them with the 404 page (01-base B3b item 4).
@@ -51,6 +54,10 @@ const MainRoutes: FC = (): ReactElement => {
         {/* Staff pages. */}
         <Route path={routes.sportScoreData} element={<SportManagerPage/>} />
         <Route path={routes.adminCombineDay} element={soon("CombineDayAdmin", "G5")} />
+
+        {AthleteEditorDevPage && (
+          <Route path="/dev/athletes" element={<Suspense fallback={null}><AthleteEditorDevPage /></Suspense>} />
+        )}
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
