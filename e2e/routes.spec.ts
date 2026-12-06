@@ -4,13 +4,13 @@ import { expect, type Page, test } from '@playwright/test'
 // Vite's dev server is a development build, so routes for pages not built yet show their "Coming soon" placeholder.
 
 const PLACEHOLDERS: [string, string][] = [
-  ['/standings', 'Standings'], ['/standings/volleyball', 'StandingsSport'], ['/growth', 'Growth'], ['/family', 'Family'],
+  ['/growth', 'Growth'], ['/family', 'Family'],
   ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'], ['/shared/AbC123', 'SharedCard'],
   ['/forgot-password', 'ForgotPassword'], ['/terms', 'Terms'], ['/privacy', 'Privacy'], ['/unsubscribe', 'Unsubscribe'],
   ['/admin/combine-day', 'CombineDayAdmin'],
 ]
 
-const ALL_ROUTES = ['/', '/scorecard', '/sign-in', '/sign-up', '/sport-score-data', '/no-such-page', ...PLACEHOLDERS.map(([p]) => p)]
+const ALL_ROUTES = ['/', '/scorecard', '/standings', '/standings/volleyball', '/sign-in', '/sign-up', '/sport-score-data', '/no-such-page', ...PLACEHOLDERS.map(([p]) => p)]
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = []
@@ -42,6 +42,16 @@ for (const [path, name] of PLACEHOLDERS) {
     const errors = collectErrors(page)
     await page.goto(path)
     await expect(page.getByTestId('coming-soon')).toHaveAttribute('data-page', name)
+    await expect(page).toHaveURL(new RegExp(`${path.replace(/\//g, '\\/')}$`))
+    expect(errors).toEqual([])
+  })
+}
+
+for (const path of ['/standings', '/standings/volleyball']) {
+  test(`${path} shows the standings (G2-C3)`, async ({ page }) => {
+    const errors = collectErrors(page)
+    await page.goto(path)
+    await expect(page.getByRole('heading', { level: 1, name: /standings/ })).toBeVisible()
     await expect(page).toHaveURL(new RegExp(`${path.replace(/\//g, '\\/')}$`))
     expect(errors).toEqual([])
   })

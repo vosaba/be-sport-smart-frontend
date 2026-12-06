@@ -135,6 +135,13 @@ export interface ScorecardModel {
   homeBoxesLeft: number;
   /** Stampable home boxes (S excluded) marked Not sure. */
   notSureCount: number;
+  /**
+   * Boxes holding a value: profile age and gender, stamped home values and coach values (notations don't count).
+   * Standings' low-sharpness note: "Built from {filledCount} boxes."
+   */
+  filledCount: number;
+  /** Timed-event boxes without a coach value. While > 0 the ranking gets "sharper after Combine Day". */
+  facilityOpenCount: number;
   /** The three stampable home boxes (S excluded) with the most points; ties by event and box order. Measure names. */
   topMovers: string[];
   /** Any T box holds a coach value ("Sharpened by the timed events from Combine Day."). */
@@ -305,6 +312,8 @@ export function buildScorecard(input: ScorecardInput): ScorecardModel {
     facilityPoints: Math.max(0, 100 - homeMax),
     homeBoxesLeft: stampableHome.filter((b) => b.state === 'empty').length,
     notSureCount: stampableHome.filter((b) => b.state === 'notSure').length,
+    filledCount: boxes.filter((b) => b.state === 'profile' || b.state === 'filled' || b.state === 'coach').length,
+    facilityOpenCount: boxes.filter((b) => b.atFacility && b.state !== 'coach').length,
     topMovers: topMoversOf(boxes),
     anyCoachValue: boxes.some((b) => b.event === 'T' && b.state === 'coach'),
     board: { tiles: scoreboardTiles(results?.rows ?? [], athlete?.plays), total: results?.total ?? null },
