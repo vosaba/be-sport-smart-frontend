@@ -21,7 +21,13 @@ test.afterAll(async ({ playwright }) => {
   await request.dispose()
 })
 
-const currentAthlete = (page: Page) => page.getByTestId('current-athlete')
+// The athlete an athlete page shows: the Standings title names them, and the stored choice holds their id.
+const expectShowing = async (page: Page, name: keyof typeof seed.athletes) => {
+  await expect(page.getByRole('heading', { level: 1, name: new RegExp(`^${name}’s standings`) })).toBeVisible()
+  await expect
+    .poll(() => page.evaluate((key) => localStorage.getItem(key), `bss.selectedAthlete.${seed.parentUserId}`))
+    .toBe(seed.athletes[name])
+}
 
 async function noSidewaysScroll(page: Page) {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
@@ -42,7 +48,7 @@ test.describe('Dana (parent with athletes)', () => {
   test('?a= with a real id selects that athlete, is removed, and the choice is kept per parent', async ({ page }) => {
     await page.goto(`/standings?a=${seed.athletes.Mia}`)
     await expect(page).toHaveURL(/\/standings$/)
-    await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Mia)
+    await expectShowing(page, 'Mia')
     expect(await page.evaluate((key) => localStorage.getItem(key), `bss.selectedAthlete.${seed.parentUserId}`)).toBe(seed.athletes.Mia)
 
     // Kept on another athlete page: the Growth page (G3-C3) shows Mia's growth.
@@ -59,15 +65,15 @@ test.describe('Dana (parent with athletes)', () => {
 
   test('?a= with an id that is not hers is removed and ignored', async ({ page }) => {
     await page.goto(`/standings?a=${seed.athletes.Leo}`)
-    await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Leo)
+    await expectShowing(page, 'Leo')
     await page.goto('/standings?a=00000000-0000-0000-0000-000000000001')
     await expect(page).toHaveURL(/\/standings$/)
-    await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Leo)
+    await expectShowing(page, 'Leo')
   })
 
   test('?a= on a family-wide page does not switch the athlete', async ({ page }) => {
     await page.goto(`/standings?a=${seed.athletes.Leo}`)
-    await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Leo)
+    await expectShowing(page, 'Leo')
     await page.goto(`/family?a=${seed.athletes.Ava}`)
     await expect(page).toHaveURL(/\/family$/)
     expect(await page.evaluate((key) => localStorage.getItem(key), `bss.selectedAthlete.${seed.parentUserId}`)).toBe(seed.athletes.Leo)
