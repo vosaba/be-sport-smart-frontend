@@ -245,5 +245,40 @@
     "createAccount": "Create free account",
     "signOut": "Sign out",
     "signOutFailed": "Couldn't sign out. Try again."
+  },
+  "sports": {
+    "groups": {
+      "football": "Football",
+      "softball": "Softball",
+      "stunt_cheer": "Stunt Cheer"
+    },
+    "positions": {
+      "volleyball_outside_hitter": "Outside Hitter",
+      "volleyball_setter": "Setter",
+      "volleyball_rightside_hitter": "Right Side Hitter",
+      "volleyball_middle_blocker": "Middle Blocker",
+      "libero": "Libero",
+      "defensive_specialist": "Defensive Specialist",
+      "football_quarterback": "Quarterback",
+      "football_running_back": "Running Back",
+      "football_wide_receiver": "Wide Receiver",
+      "football_tight_end": "Tight End",
+      "football_offensive_lineman": "Offensive Lineman",
+      "softball_pitcher": "Pitcher",
+      "softball_catcher": "Catcher",
+      "softball_infielder": "Infielder",
+      "softball_outfielder": "Outfielder",
+      "stunt_cheer_flyer": "Flyer",
+      "stunt_cheer_base": "Base",
+      "stunt_cheer_back_spot": "Back Spot"
+    },
+    "ordinal": {
+      "zero": "{{n}}th",
+      "one": "{{n}}st",
+      "two": "{{n}}nd",
+      "few": "{{n}}rd",
+      "many": "{{n}}th",
+      "other": "{{n}}th"
+    }
   }
 }

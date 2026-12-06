@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 import { resetClock, setClock } from '../../domain/clock';
+import { topSports } from '../../domain/sports/ranking';
 import { bodiesFor, type CommandHandler, httpError, mockCommands } from '../../test/apiMock';
 import { athletesResponse, ava, evaluationResponse, leo, mia, valuesResponse } from '../../test/athleteFixtures';
 import { makeAthleteSource } from '../../test/makeAthleteSource';
@@ -39,6 +40,22 @@ describe('useFamilyResults', () => {
     expect(result.current.athletes[0]).toMatchObject({ id: 'leo-id', age: 14, colour: 'blue' });
     // Each athlete is evaluated once, from the cache afterwards.
     expect(bodiesFor(spy, 'athletes/evaluateAthlete')).toHaveLength(3);
+  });
+
+  it('gives each athlete B4\'s ranked rows, marked with their own plays, and keeps them stable across renders', async () => {
+    api();
+    setAccount('parent');
+    await startParentSession();
+    const { result, rerender } = renderHook(() => useFamilyResults());
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    const leo = result.current.resultsById['leo-id'];
+    const mia = result.current.resultsById['mia-id'];
+    expect(leo.total).toBe(33);
+    expect(topSports(leo.rows, 5).map((r) => [r.key, r.rank, r.played])).toEqual([['basketball', 1, false], ['volleyball', 2, true]]);
+    expect(leo.rows.find((r) => r.key === 'volleyball')?.positions.find((p) => p.played)?.key).toBe('volleyball_setter');
+    expect(topSports(mia.rows, 5).map((r) => [r.key, r.rank, r.played])).toEqual([['volleyball', 1, true], ['basketball', 2, false]]);
+    rerender();
+    expect(result.current.resultsById['leo-id']).toBe(leo);
   });
 
   it('uses the cache: an athlete already evaluated is not evaluated again', async () => {

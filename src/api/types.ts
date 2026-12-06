@@ -22,6 +22,9 @@ export type EvaluateAthleteResponse = S['EvaluateAthleteResponse'];
 export type ComputationResultDto = S['ComputationResultDto'];
 export type AvailableMeasureDto = S['AvailableMeasureDto'];
 export type GetAvailableMeasuresRequest = S['GetAvailableMeasuresRequest'];
+export type SportCatalogDto = S['SportCatalogDto'];
+export type SportCatalogSportDto = S['SportCatalogSportDto'];
+export type SportCatalogPositionDto = S['SportCatalogPositionDto'];
 export type UserInfoDto = S['UserInfo'];
 export type ReseedResponse = S['ReseedResponse'];
 

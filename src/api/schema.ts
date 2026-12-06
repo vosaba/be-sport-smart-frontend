@@ -460,6 +460,50 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/core/getSportCatalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["GetSportCatalogRequest"];
+                    "application/json": components["schemas"]["GetSportCatalogRequest"];
+                    "text/json": components["schemas"]["GetSportCatalogRequest"];
+                    "application/*+json": components["schemas"]["GetSportCatalogRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["SportCatalogDto"];
+                        "application/json": components["schemas"]["SportCatalogDto"];
+                        "text/json": components["schemas"]["SportCatalogDto"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/core/getAvailableMeasures": {
         parameters: {
             query?: never;
@@ -2511,6 +2555,7 @@ export interface components {
             availability?: components["schemas"]["MeasureAvailability"] | null;
             disabled?: boolean | null;
         };
+        GetSportCatalogRequest: Record<string, never>;
         GetSportTemplateRequest: {
             engine?: components["schemas"]["ComputationEngine"];
         };
@@ -2624,6 +2669,23 @@ export interface components {
                 [key: string]: unknown;
             };
             disabled?: boolean | null;
+        };
+        SportCatalogDto: {
+            /** Format: int32 */
+            total: number;
+            sports: components["schemas"]["SportCatalogSportDto"][] | null;
+        };
+        SportCatalogPositionDto: {
+            key: string | null;
+            slug: string | null;
+            requires: string[] | null;
+        };
+        SportCatalogSportDto: {
+            key: string | null;
+            slug: string | null;
+            computation: string | null;
+            requires: string[] | null;
+            positions: components["schemas"]["SportCatalogPositionDto"][] | null;
         };
         SportDto: {
             type?: components["schemas"]["ComputationType"];

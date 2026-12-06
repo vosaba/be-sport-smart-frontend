@@ -5,9 +5,11 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { resetClock, setClock } from '../../domain/clock';
 import { bodiesFor, type CommandHandler, httpError, mockCommands, networkError } from '../../test/apiMock';
 import { athletesResponse, evaluationResponse, valuesResponse } from '../../test/athleteFixtures';
+import { sportCatalogDto } from '../../test/catalogueFixture';
 import { makeAthleteSource } from '../../test/makeAthleteSource';
 import { setAccount, startParentSession } from '../../test/sessions';
 import { useAthleteStore } from '../AthleteStore';
+import { useSportCatalogStore } from '../SportCatalogStore';
 
 import { AthleteSourceProvider, GUEST_CARD_NOT_READY, readOnlySave, useCurrentAthlete } from '.';
 
@@ -46,7 +48,31 @@ describe('useCurrentAthlete: signedIn', () => {
     });
     expect(result.current.latest.age).toMatchObject({ value: '11', source: 'Profile' });
     expect(result.current.latest.gender).toMatchObject({ value: 'Female', source: 'Profile' });
-    expect(result.current.results).toMatchObject({ sharpness: 61, metrics: { height_at_18: 165 }, rows: [], total: null });
+    expect(result.current.results).toMatchObject({ sharpness: 61, metrics: { height_at_18: 165 }, total: 33 });
+    // B4's ranked rows: Mia plays volleyball (1.71); basketball 3.9 is a gap > 1 away; the rest have no score.
+    const rows = result.current.results?.rows ?? [];
+    expect(rows).toHaveLength(33);
+    expect(rows.slice(0, 2)).toMatchObject([
+      { key: 'volleyball', slug: 'volleyball', score: 1.71, rank: 1, tier: 'top1', played: true },
+      { key: 'basketball', score: 3.9, rank: 2, tier: 'top2', played: false },
+    ]);
+    expect(rows.slice(2).every((r) => r.rank === null && r.tier === 'unknown')).toBe(true);
+  });
+
+  it('stays loading until the catalogue is in, then ranks', async () => {
+    useSportCatalogStore.getState().reset();
+    let answer: (() => void) | null = null;
+    api({ 'core/getSportCatalog': () => new Promise((resolve) => { answer = () => resolve(sportCatalogDto()); }) });
+    setAccount('parent');
+    await startParentSession();
+    const { result } = renderHook(() => useCurrentAthlete());
+    await waitFor(() => expect(result.current.results?.sports.length).toBe(3));
+    expect(result.current.status).toBe('loading');
+    expect(result.current.results).toMatchObject({ rows: [], total: null });
+    act(() => answer?.());
+    await waitFor(() => expect(result.current.status).toBe('ready'));
+    expect(result.current.results?.total).toBe(33);
+    expect(result.current.results?.rows[0]).toMatchObject({ key: 'basketball', rank: 1 });
   });
 
   it('follows the selection', async () => {
