@@ -16,6 +16,7 @@ import { NO_COMBINE_DAY, type CombineDayStatus } from '../combine-day/combineDay
 import {
   AVA, AVA_LATEST, coachValues, DESIGN_MEASURES, LEO, LEO_LATEST, MIA, MIA_LATEST, results, TODAY,
 } from './__fixtures__/designStates';
+import { useEntrySlipStore } from './entrySlipStore';
 import { MEASURE } from './events';
 import { ScorecardPage } from './ScorecardPage';
 
@@ -155,6 +156,27 @@ describe('desktop: the card (Mia, the design’s main state)', () => {
     await user.click(screen.getByRole('button', { name: 'Kick speed, measured at a facility' }));
     expect(slip.open).toHaveBeenLastCalledWith({ athleteId: 'mia-id', measure: MEASURE.kick });
     expect(slip.open).toHaveBeenCalledTimes(3);
+  });
+});
+
+describe('the open slip (C5 fills the store)', () => {
+  it('the box whose slip is open is raised with aria-pressed; on the phone its line too', () => {
+    useEntrySlipStore.setState({ open: { athleteId: 'mia-id', measure: MEASURE.height } });
+    const { unmount } = renderPage();
+    expect(screen.getByRole('button', { name: 'Height, 148 cm, stamped' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Weight, 38 kg, stamped' })).not.toHaveAttribute('aria-pressed');
+    unmount();
+    setPhone(true);
+    renderPage();
+    expect(screen.getByRole('button', { name: 'Height, 148 cm, stamped' })).toHaveClass('sc-line--active');
+    useEntrySlipStore.setState({ open: null });
+  });
+
+  it('another athlete’s open slip raises nothing here', () => {
+    useEntrySlipStore.setState({ open: { athleteId: 'leo-id', measure: MEASURE.height } });
+    renderPage();
+    expect(screen.getByRole('button', { name: 'Height, 148 cm, stamped' })).not.toHaveAttribute('aria-pressed');
+    useEntrySlipStore.setState({ open: null });
   });
 });
 

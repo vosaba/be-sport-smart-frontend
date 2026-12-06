@@ -74,10 +74,14 @@ test.describe('seed parent, real API (read only)', () => {
     await expect(page.getByLabel('Gender, Boy, from Leo’s profile')).toBeVisible()
     await expect(page.getByRole('button', { name: /^Height, [\d.]+ cm, stamped$/ })).toBeVisible()
     await shot(page, 'app-desk-1440-leo')
+    await open(page, 'Leo', PHONE)
+    await shot(page, 'app-phone-375-leo', false)
     await open(page, 'Ava')
     await expect(page.getByLabel('Age, 9, from Ava’s profile')).toBeVisible()
     await expect(page.getByRole('button', { name: /^Height, [\d.]+ cm, stamped$/ })).toBeVisible()
     await shot(page, 'app-desk-1440-ava')
+    await open(page, 'Ava', PHONE)
+    await shot(page, 'app-phone-375-ava', false)
   })
 
   test('a tab switches the card to Leo', async ({ page }) => {
@@ -103,6 +107,10 @@ test.describe('seed parent, real API (read only)', () => {
     await open(page, 'Mia', DESK, { state: 'confirmed', scheduledOn: '2027-03-13' })
     await expect(page.getByRole('group', { name: 'Timed events · Booked' }).getByText('Booked for Sat 13 Mar.')).toBeVisible()
     await shot(page, 'app-desk-1440-mia-booked')
+    await page.setViewportSize(PHONE)
+    await expect(page.getByText('Booked', { exact: true })).toHaveCount(4) // the T count and three lines
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+    await shot(page, 'app-phone-375-mia-booked-end', false)
   })
 
   for (const width of [375, 768, 1280]) {
