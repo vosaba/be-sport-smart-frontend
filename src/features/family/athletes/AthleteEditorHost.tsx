@@ -1,6 +1,6 @@
 import { THEME_ID, ThemeProvider } from '@mui/material/styles';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import { ToastCard } from '../../../components/vh';
@@ -13,7 +13,9 @@ import { VhThemeProvider } from '../../../theme/vh/VhThemeProvider';
 import { PHONE_QUERY } from '../../shell/useShell';
 
 import { AthleteDialog } from './AthleteDialog';
-import { closeEditor, dismissEditorToast, type EditorRequest, finishAdd, showEditorToast, useAthleteEditorStore } from './athleteEditorStore';
+import {
+  closeEditor, dismissEditorToast, type EditorRequest, finishAdd, showEditorToast, useAthleteEditorStore,
+} from './athleteEditorStore';
 
 import './athletes.css';
 
@@ -29,6 +31,15 @@ export const EDITOR_TOAST_MS = 4000;
 export function AthleteEditorHost() {
   const request = useAthleteEditorStore((s) => s.request);
   const toast = useAthleteEditorStore((s) => s.toast);
+  const signedIn = useAthleteStore((s) => s.sessionKey !== null);
+
+  // Signing out closes an open editor (its promise resolves null).
+  const wasSignedIn = useRef(signedIn);
+  useEffect(() => {
+    if (wasSignedIn.current && !signedIn) closeEditor(null);
+    wasSignedIn.current = signedIn;
+  }, [signedIn]);
+
   return (
     <ThemeProvider theme={scopedTheme}>
       {request && !(request.kind === 'add' && request.served === 'inline') && <OpenEditor key={request.id} request={request} />}

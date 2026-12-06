@@ -117,7 +117,7 @@ export function AthleteDialog(props: AthleteDialogProps) {
               </div>
             )}
             <AthleteForm form={form} mode={mode} taken={taken} catalogue={catalogue} names={names} total={total} today={today} t={t}
-              monthNames={monthNames} consentGivenAt={athlete?.consentGivenAt} nameHint={phone} formNote={false}>
+              monthNames={monthNames} consentGivenAt={athlete?.consentGivenAt} formNote={false}>
               {mode === 'edit' && athlete && props.onDeleted && (
                 <DeleteAthleteSection athlete={athlete} t={t} onBusyChange={setDeleting}
                   onDelete={(cancelOpenCombineDay) => useAthleteStore.getState().deleteAthlete(athlete.id, { cancelOpenCombineDay })}

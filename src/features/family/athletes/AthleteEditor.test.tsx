@@ -162,8 +162,8 @@ describe('the add form', () => {
     await user.click(screen.getByRole('checkbox', { name: /parent or guardian/ }));
     await waitFor(() => expect(save('Save athlete')).toBeEnabled());
 
-    // The name hint is the phone's; the desktop dialog hides it (design B).
-    expect(screen.queryByText(/never in a web address/)).toBeNull();
+    // Option A's one-column form shows the name hint at every size (design B's preview, C4, drops it on desktop).
+    expect(screen.getByText('A first name or a nickname. It shows on the cards and never in a web address.')).toBeInTheDocument();
     // Consent links open in a new tab, so the form is kept.
     expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('target', '_blank');
     expect(screen.getByRole('link', { name: 'Terms' })).toHaveAttribute('href', '/terms');
@@ -659,4 +659,14 @@ describe('phone (375)', () => {
     expect(remove).toHaveClass('vh-hit');
     expect(screen.getByRole('button', { name: 'Add a sport' })).toHaveClass('af-pl-add');
   });
+});
+
+it('signing out closes an open editor; its promise resolves null', async () => {
+  api();
+  await startWith([leo, mia, ava]);
+  renderHost();
+  const promise = openEditDialog('mia-id', 'Mia');
+  act(() => store().startSession({ parentUserId: null, active: false }));
+  expect(await promise).toBeNull();
+  await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
 });

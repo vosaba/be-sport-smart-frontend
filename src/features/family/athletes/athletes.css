@@ -143,5 +143,5 @@
 .af-devlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .af-devlist li { display: flex; gap: 12px; align-items: center; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface);
   box-shadow: inset 6px 0 0 var(--kc); }
-.af-devlist li > span { flex: 1; min-width: 0; }
+.af-devlist li > span:not(.vh-av) { flex: 1; min-width: 0; }
 .af-devlist small { display: block; color: var(--ink-2); }
