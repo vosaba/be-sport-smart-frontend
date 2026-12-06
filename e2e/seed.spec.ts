@@ -45,12 +45,13 @@ test.describe('Dana (parent with athletes)', () => {
     await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Mia)
     expect(await page.evaluate((key) => localStorage.getItem(key), `bss.selectedAthlete.${seed.parentUserId}`)).toBe(seed.athletes.Mia)
 
+    // /standings is G2-C3's page: its title names the current athlete.
     await page.goto('/standings')
-    await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Mia)
+    await expect(page.getByRole('heading', { level: 1, name: /^Mia’s standings/ })).toBeVisible()
 
     await page.goto(`/standings?a=${seed.athletes.Ava}`)
     await expect(page).toHaveURL(/\/standings$/)
-    await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Ava)
+    await expect(page.getByRole('heading', { level: 1, name: /^Ava’s standings/ })).toBeVisible()
   })
 
   test('?a= with an id that is not hers is removed and ignored', async ({ page }) => {
