@@ -44,4 +44,11 @@ describe('BottomSheet', () => {
     expect(screen.getByRole('region', { name: 'Switch athlete' })).toHaveClass('vh-sheet');
     expect(screen.queryByRole('dialog')).toBeNull();
   });
+  it('bare: the caller draws the sheet; the title names the dialog', () => {
+    renderVh(<BottomSheet open bare onClose={() => {}} title="Entry slip: Mia, Height" paperClassName="x-slip"><p>slip</p></BottomSheet>);
+    const dialog = screen.getByRole('dialog', { name: 'Entry slip: Mia, Height' });
+    expect(dialog).toHaveClass('vh-sheet-paper', 'x-slip');
+    expect(dialog.querySelector('.vh-sheet__head')).toBeNull();
+    expect(dialog).toHaveTextContent('slip');
+  });
 });

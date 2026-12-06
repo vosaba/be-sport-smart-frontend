@@ -39,18 +39,27 @@ export interface BottomSheetProps {
   footer?: ReactNode;
   children?: ReactNode;
   closeLabel?: string;
+  /**
+   * Bare: the caller draws the whole sheet (head, grab handle, close) as `children`, as the entry slip does with its
+   * header in the athlete's colour. `title` is then the dialog's accessible name.
+   */
+  bare?: boolean;
+  /** Extra class names for the sheet's paper. */
+  paperClassName?: string;
 }
 
 /**
  * The bottom sheet (base of the entry slip on phones): an MUI Drawer from the bottom, so focus moves in, stays in,
  * Escape closes it and focus returns to where it was. At most 720 px wide on larger screens.
  */
-export function BottomSheet({ open, onClose, title, footer, children, closeLabel }: BottomSheetProps) {
+export function BottomSheet({ open, onClose, title, footer, children, closeLabel, bare = false, paperClassName }: BottomSheetProps) {
   const titleId = useId();
+  const className = paperClassName ? `vh-sheet-paper ${paperClassName}` : 'vh-sheet-paper';
+  const name = bare ? { 'aria-label': typeof title === 'string' ? title : undefined } : { 'aria-labelledby': titleId };
   return (
     <Drawer anchor="bottom" open={open} onClose={onClose}
-      PaperProps={{ role: 'dialog', 'aria-modal': true, 'aria-labelledby': titleId, className: 'vh-sheet-paper' } as object}>
-      <SheetContent title={title} titleId={titleId} onClose={onClose} closeLabel={closeLabel} footer={footer}>{children}</SheetContent>
+      PaperProps={{ role: 'dialog', 'aria-modal': true, ...name, className } as object}>
+      {bare ? children : <SheetContent title={title} titleId={titleId} onClose={onClose} closeLabel={closeLabel} footer={footer}>{children}</SheetContent>}
     </Drawer>
   );
 }

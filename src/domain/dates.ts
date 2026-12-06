@@ -68,3 +68,19 @@ export function longDate(date: DateInput): string {
 export function weekdayShortDate(date: DateInput): string {
   return `${WEEKDAYS_SHORT[new Date(utcDay(date)).getUTCDay()]} ${shortDate(date)}`;
 }
+
+/** "5 Sep 2026": the entry slip's "For …" line when the date is not today. */
+export function shortDateYear(date: DateInput): string {
+  const [y] = parts(isoDate(date));
+  return `${shortDate(date)} ${y}`;
+}
+
+/** True for a well-formed YYYY-MM-DD that names a real day. */
+export function isIsoDate(value: unknown): value is string {
+  if (typeof value !== 'string') return false;
+  const match = ISO_DATE.exec(value);
+  if (!match) return false;
+  const [y, m, d] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}

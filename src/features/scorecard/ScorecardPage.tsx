@@ -1,5 +1,5 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useCallback, useEffect } from 'react';
+import { useCallback, useEffect, useMemo } from 'react';
 
 import type { AthleteSource } from '../../domain/athlete';
 import { notifyEvaluationFailed } from '../../helpers/evaluationErrorHelpers';
@@ -11,7 +11,7 @@ import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
 import { PHONE_QUERY } from '../shell/useShell';
 
 import { scorecardTitle } from './boardCopy';
-import { openEntrySlip } from './entrySlipStore';
+import { openEntrySlip, setTraySlot, useEntrySlipStore } from './entrySlipStore';
 import { GrowthLine } from './GrowthLine';
 import type { ScoreBox } from './model';
 import { SaveBar } from './SaveBar';
@@ -40,7 +40,21 @@ export function ScorecardPage() {
   );
 }
 
-export function ScorecardView({ source }: { source: AthleteSource }) {
+/**
+ * The source as the page draws it: right after a save, the values the save returned, until the source itself moves on
+ * (G1-C5: "the page redraws from the returned values").
+ */
+function useSavedOverlay(source: AthleteSource): AthleteSource {
+  const outcome = useEntrySlipStore((s) => s.outcome);
+  return useMemo(() => {
+    if (!outcome || outcome.athleteId !== source.athleteId) return source;
+    if (outcome.base.latest !== source.latest || outcome.base.results !== source.results) return source;
+    return { ...source, latest: outcome.latest, results: outcome.results };
+  }, [outcome, source]);
+}
+
+export function ScorecardView({ source: given }: { source: AthleteSource }) {
+  const source = useSavedOverlay(given);
   const { t: ts } = useStaticTranslation();
   const t: Translate = useCallback((key, options) => ts(key, options ?? {}) as string, [ts]);
   const phone = useMediaQuery(PHONE_QUERY, { noSsr: true });
@@ -86,7 +100,7 @@ export function ScorecardView({ source }: { source: AthleteSource }) {
   const end = (
     <>
       <GrowthLine heightAt18={heightAt18} name={name} t={t} link={!readOnly} />
-      {!readOnly && <SaveBar name={name} t={t} />}
+      {!readOnly && <SaveBar name={name} athleteId={athleteId} t={t} phone={phone} />}
     </>
   );
 
@@ -112,6 +126,8 @@ export function ScorecardView({ source }: { source: AthleteSource }) {
       <Scoreboard model={model} name={name} colour={source.athlete?.colour ?? null} t={t} sportName={sportName} board={board} onRetry={retry} />
       <div className="sc-pad">
         <ScorecardCard {...shared} profileEditable={source.kind === 'signedIn'} />
+        {/* The entry slip's tray (G1-C5): EntrySlipHost draws the open slip here on the desktop layout. */}
+        {!readOnly && <div className="sc-tray" ref={setTraySlot} />}
         <div className="sc-endrow">{end}</div>
       </div>
     </>

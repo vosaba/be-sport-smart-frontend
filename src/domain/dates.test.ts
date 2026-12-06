@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { addDays, daysBetween, isoDate, localDate, longDate, shortDate, weekdayShortDate } from './dates';
+import { addDays, daysBetween, isIsoDate, isoDate, localDate, longDate, shortDate, shortDateYear, weekdayShortDate } from './dates';
 
 describe('dates', () => {
   it('adds and counts days across month, year and daylight-saving changes', () => {
@@ -23,5 +23,12 @@ describe('dates', () => {
     expect(isoDate(new Date(2026, 11, 5, 23, 59))).toBe('2026-12-05');
     expect(isoDate(localDate('2026-12-05'))).toBe('2026-12-05');
     expect(() => isoDate('5 Dec 2026')).toThrow(RangeError);
+  });
+  it('formats the slip’s "For 5 Sep 2026" date and checks ISO dates', () => {
+    expect(shortDateYear('2026-09-05')).toBe('5 Sep 2026');
+    expect(isIsoDate('2026-12-05')).toBe(true);
+    expect(isIsoDate('2026-02-30')).toBe(false);
+    expect(isIsoDate('2026-12-5')).toBe(false);
+    expect(isIsoDate(undefined)).toBe(false);
   });
 });

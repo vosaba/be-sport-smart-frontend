@@ -16,7 +16,7 @@ import { NO_COMBINE_DAY, type CombineDayStatus } from '../combine-day/combineDay
 import {
   AVA, AVA_LATEST, coachValues, DESIGN_MEASURES, LEO, LEO_LATEST, MIA, MIA_LATEST, results, TODAY,
 } from './__fixtures__/designStates';
-import { useEntrySlipStore } from './entrySlipStore';
+import { type OpenSlip, useEntrySlipStore } from './entrySlipStore';
 import { MEASURE } from './events';
 import { ScorecardPage } from './ScorecardPage';
 
@@ -159,9 +159,13 @@ describe('desktop: the card (Mia, the design’s main state)', () => {
   });
 });
 
+const openSlip = (athleteId: string, measure: string): OpenSlip => ({
+  id: 1, athleteId, measure, measuredOn: TODAY, today: TODAY, returnFocus: null, path: '/scorecard',
+});
+
 describe('the open slip (C5 fills the store)', () => {
   it('the box whose slip is open is raised with aria-pressed; on the phone its line too', () => {
-    useEntrySlipStore.setState({ open: { athleteId: 'mia-id', measure: MEASURE.height } });
+    useEntrySlipStore.setState({ open: openSlip('mia-id', MEASURE.height) });
     const { unmount } = renderPage();
     expect(screen.getByRole('button', { name: 'Height, 148 cm, stamped' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('button', { name: 'Weight, 38 kg, stamped' })).not.toHaveAttribute('aria-pressed');
@@ -173,7 +177,7 @@ describe('the open slip (C5 fills the store)', () => {
   });
 
   it('another athlete’s open slip raises nothing here', () => {
-    useEntrySlipStore.setState({ open: { athleteId: 'leo-id', measure: MEASURE.height } });
+    useEntrySlipStore.setState({ open: openSlip('leo-id', MEASURE.height) });
     renderPage();
     expect(screen.getByRole('button', { name: 'Height, 148 cm, stamped' })).not.toHaveAttribute('aria-pressed');
     useEntrySlipStore.setState({ open: null });

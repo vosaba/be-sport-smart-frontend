@@ -3,6 +3,7 @@ import { type ReactNode, useEffect } from 'react';
 
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
+import { EntrySlipHost } from '../scorecard/EntrySlipHost';
 
 import { AppBar } from './AppBar';
 import { AthleteTabs } from './AthleteTabs';
@@ -23,8 +24,8 @@ export interface AppShellProps {
 /**
  * Shell B, the frame every page sits in (G1-C3): the bar, one tab per athlete in their colour and the Family tab,
  * the guest, staff, loading, failed, no-athlete and one-athlete variants, the phone top bar and five bottom tabs,
- * and the "Now showing" toast. Draws nothing until the first user check has answered. Who lands where is B3b's
- * (src/routing/guards.tsx); the shell only draws the variant.
+ * the "Now showing" toast, and the entry slip's host (G1-C5). Draws nothing until the first user check has answered.
+ * Who lands where is B3b's (src/routing/guards.tsx); the shell only draws the variant.
  *
  * Theme: only the shell's own chrome sits inside the Varsity Heritage scope (VhThemeProvider). The page content
  * stays outside it, under the app's outer theme, so today's pages (the old dashboard, Sport score data) keep their
@@ -64,6 +65,8 @@ export function AppShell({ children, notifications }: AppShellProps) {
         {parent && !phone && <SwitchToast athletes={shell.athletes} />}
       </VhThemeProvider>
       <main className="shell-main">{children}</main>
+      {/* The entry slip, opened from any page with openEntrySlip (G1-C5). */}
+      <EntrySlipHost />
       {tabbar && (
         <VhThemeProvider className="shell-bottom">
           <PhoneTabBar pathname={shell.pathname} one={variant === 'one'} />

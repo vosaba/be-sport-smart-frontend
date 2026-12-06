@@ -448,12 +448,92 @@
     },
     "save": {
       "resting": "Stamps save to {{name}}’s card by themselves.",
-      "restingNoName": "Stamps save to the card by themselves."
+      "restingNoName": "Stamps save to the card by themselves.",
+      "saving": "Saving to {{name}}’s card…",
+      "savingNoName": "Saving to the card…",
+      "saved": "Saved to {{name}}’s card",
+      "savedNoName": "Saved to the card",
+      "momentAgo": "a moment ago",
+      "minuteAgo": "1 minute ago",
+      "minutesAgo": "{{n}} minutes ago",
+      "hourAgo": "1 hour ago",
+      "hoursAgo": "{{n}} hours ago",
+      "byThemselves": "Stamps save by themselves."
     },
     "strip": {
       "no1": "No. 1 so far",
       "sharpness": "Sharpness",
       "patches": "Letter patches"
+    },
+    "slip": {
+      "aria": "Entry slip: {{name}}, {{measure}}",
+      "ariaNoName": "Entry slip: {{measure}}",
+      "head": "{{name}} · {{measure}}",
+      "close": "Close the slip",
+      "forDate": "For {{date}}",
+      "valueIn": "Value in {{unit}}",
+      "value": "Value",
+      "decrease": "Decrease",
+      "increase": "Increase",
+      "yes": "Yes",
+      "no": "No",
+      "lastStamp": "Last stamp: {{value}} on {{date}}.",
+      "lastStampNoDate": "Last stamp: {{value}}.",
+      "lastNotSure": "Last marked not sure on {{date}}.",
+      "lastDidntTest": "Last marked didn’t test on {{date}}.",
+      "range": "Between {{min}} and {{max}} {{unit}}.",
+      "outOfRange": "That’s outside {{min}}–{{max}} {{unit}}. Check the unit?",
+      "belowMin": "That’s below {{min}} {{unit}}. Check the unit?",
+      "aboveMax": "That’s above {{max}} {{unit}}. Check the unit?",
+      "notNumber": "Type a number, like 148 or 135.5.",
+      "empty": "Type a value first, or choose Not sure or Didn’t test.",
+      "notChosen": "Choose one first, or choose Not sure or Didn’t test.",
+      "stampIt": "Stamp it",
+      "notSure": "Not sure",
+      "didntTest": "Didn’t test",
+      "why": "+{{points}} sharpness.",
+      "mover": "One of the three boxes that move the standings most.",
+      "savesItself": "Stamps save to {{name}}’s card by themselves.",
+      "savesItselfNoName": "Stamps save to the card by themselves.",
+      "saving": "Saving…",
+      "watchVideo": "Watch the how-to video",
+      "stepsAndVideo": "Steps and video",
+      "stepsOnly": "How to measure",
+      "combineDay": "Combine Day",
+      "facilityCoach": "Measured by a coach"
+    },
+    "howTo": {
+      "dialogTitle": "How to measure: {{measure}}",
+      "close": "Close",
+      "videoTitle": "How to measure {{measure}}: video",
+      "videoUnavailable": "The video can’t load right now. The steps above are all you need.",
+      "pictureAlt": "How to measure {{measure}}",
+      "height": {
+        "alt": "How to measure height: back to the wall, a book flat on the head, measure to the mark",
+        "steps": [
+          "Shoes off. Heels, back and head touch the wall.",
+          "Rest a book flat on the head and mark the wall.",
+          "Measure from the floor to the mark."
+        ],
+        "phone": "Back to the wall, a book flat on the head, measure from the floor to the mark."
+      },
+      "long_jump": {
+        "alt": "How to measure long jump: jump forward from a standing start with both feet, measure from the start line to the heels"
+      },
+      "wing_span": {
+        "alt": "How to measure wing span: arms stretched out to the sides, measure from fingertip to fingertip"
+      }
+    },
+    "saveError": {
+      "generic": "That value can’t be saved. Check it and try again.",
+      "failed": "Couldn’t save. Try again.",
+      "ValueInvalid": "That value can’t be saved. Check it and try again.",
+      "ValueInvalidRange": "That’s outside {{min}}–{{max}} {{unit}}. Check the unit?",
+      "FacilityMeasure": "A coach measures this one at a Combine Day.",
+      "ReadonlyMeasure": "This box can’t be changed here.",
+      "ProfileMeasure": "This comes from the profile. Edit the profile instead.",
+      "MeasuredOnInvalid": "That date can’t be used. Pick a day between {{earliest}} and {{latest}}.",
+      "UnknownMeasure": "This box isn’t on the card any more. Reload the page."
     }
   }
 }
