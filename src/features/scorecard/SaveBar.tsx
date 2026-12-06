@@ -71,7 +71,7 @@ export function SaveBar({ name, athleteId, t, phone = false, state, onRetry, onS
     return (
       <div className={`sc-savebar sc-savebar--off sc-savebar--${bar.kind}`} role="alert">
         <VhIcon name={KEPT_ICON[bar.kind]} />
-        <span><b>{lead}</b> {rest}</span>
+        <span className="sc-savebar__msg"><b>{lead}</b> {rest}</span>
         <span className="sc-savebar__sp" />
         {(bar.kind === 'offline' || bar.kind === 'server') && (
           <Button size="small" className="sc-savebar__btn" startIcon={<VhIcon name="reschedule" />} onClick={retry}>

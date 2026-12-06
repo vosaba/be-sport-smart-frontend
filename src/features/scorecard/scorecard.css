@@ -125,7 +125,8 @@ button.sc-box--pending:hover { border-color: var(--red-700); }
 /* G1-C6: stamps kept on this device (scorecard C state 2). */
 .sc-savebar--off { background: #FFF6F3; border: 2px solid var(--red-600); }
 .sc-savebar--off > .vh-ico { color: var(--red-700); }
-.sc-savebar__btn { flex: none; }
+.sc-savebar__msg { flex: 1 1 220px; min-width: 0; }
+.sc-savebar__btn { flex: none; margin-left: auto; }
 
 /* ---------- loading ---------- */
 .sc-skel { display: block; border-radius: 6px; background: var(--cream-300); }
@@ -161,7 +162,7 @@ button.sc-box--pending:hover { border-color: var(--red-700); }
 }
 
 /* ---------- phone (below 600 px): title, sticky strip, score sheet ---------- */
-.sc-phone { display: grid; gap: 12px; padding: 12px; min-width: 0; }
+.sc-phone { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; min-width: 0; }
 .sc-phone h1 { font-family: var(--font-display); font-size: 21px; line-height: 1.12; }
 .sc-phone__sub { font-size: 14.5px; color: var(--ink-2); margin: 0; }
 .sc-strip { position: sticky; top: var(--shell-phone-top, 55px); z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; align-items: center;
