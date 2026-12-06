@@ -38,7 +38,11 @@ describe.skipIf(!hasSeed())('athletes against the real API (dev seed)', () => {
     sessions.NEW_PARENT = await signInAs('NEW_PARENT');
     sessions.STAFF = await signInAs('STAFF');
   });
-  afterAll(() => useSession(null));
+  // The saves and the second parent's athlete below change the shared seed; put it back for the next person.
+  afterAll(async () => {
+    useSession(null);
+    await reseed();
+  });
 
   describe('Dana (parent)', () => {
     beforeAll(() => useSession(sessions.PARENT as string));

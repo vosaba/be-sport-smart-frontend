@@ -14,6 +14,13 @@ test.beforeAll(async ({ playwright }) => {
   await request.dispose()
 })
 
+// A saved value changes the shared seed; put it back for the next person.
+test.afterAll(async ({ playwright }) => {
+  const request = await playwright.request.newContext()
+  await reseed(request)
+  await request.dispose()
+})
+
 const currentAthlete = (page: Page) => page.getByTestId('current-athlete')
 
 async function noSidewaysScroll(page: Page) {
