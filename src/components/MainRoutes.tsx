@@ -3,6 +3,7 @@ import { Route, Routes } from "react-router-dom";
 
 import { PendingStampsSync } from "../features/scorecard/PendingStampsSync";
 import { ScorecardPage } from "../features/scorecard/ScorecardPage";
+import { StandingsPage } from "../features/standings/StandingsPage";
 import { NotFoundPage } from "../features/states/NotFoundPage";
 import { SignPage } from "../pages/SignPage";
 import SportManagerPage from "../pages/SportManager";
@@ -35,8 +36,9 @@ const MainRoutes: FC = (): ReactElement => {
 
         {/* Athlete pages. The Scorecard (G1-C4) keeps today's EvaluationDashboard for guests until G6. */}
         <Route path={routes.scorecard} element={<AthletePage><ScorecardPage /></AthletePage>} />
-        <Route path={routes.standings} element={<AthletePage>{soon("Standings", "G2", true)}</AthletePage>} />
-        <Route path={routes.standingsSport} element={<AthletePage>{soon("StandingsSport", "G2", true)}</AthletePage>} />
+        {/* Standings (G2-C3); C4 adds the sport detail panel, C5 the compare view. */}
+        <Route path={routes.standings} element={<AthletePage><StandingsPage /></AthletePage>} />
+        <Route path={routes.standingsSport} element={<AthletePage><StandingsPage /></AthletePage>} />
         <Route path={routes.growth} element={<AthletePage>{soon("Growth", "G3", true)}</AthletePage>} />
 
         {/* Family-wide pages. */}

@@ -1,0 +1,139 @@
+/* Standings A, "List and side panel" (G2-C3). Shapes and values from the design:
+   redesign/03-varsity-heritage-individual-layouts/_src/d_g2.py (CSS block: .filters, .stA, table.sl, .twig, .gtog,
+   ol.ml, .m-sth) and assets/vh-kit.css (.sb, .sb-note, table.st, .d-head). Class names carry an `st-` prefix, since
+   page CSS is global. Tokens from theme/vh/tokens.css; ruler, chips, sport patches and tags are B3a's. */
+
+/* The page uses the full width of the shell: the page area's container (kept for today's pages) steps aside. */
+.shell-main:has(.st-page) > .MuiGrid-container { justify-content: flex-start; }
+.shell-main:has(.st-page) .MuiContainer-root { max-width: none; padding: 0; }
+
+.vh-root.st-page { font-size: 15px; line-height: 1.45; color: var(--ink); }
+.st-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.st-pad { padding: 22px 40px 34px; min-width: 0; }
+.st-pad--phone { padding: 12px; }
+.st-page button.st-lkbtn { background: none; border: 0; padding: 0; font: inherit; color: var(--link); font-weight: 600; text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer; text-align: left; }
+
+/* ---------- head ---------- */
+.st-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; margin-bottom: 18px; }
+.st-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 30px; letter-spacing: .01em; line-height: 1.15; }
+.st-head__of { color: var(--ink-2); font-size: .72em; }
+.st-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 16px; }
+.st-head__sharp { width: 330px; }
+.st-mhead { display: grid; gap: 8px; margin-bottom: 12px; }
+.st-mhead h1 { font-family: var(--font-display); font-weight: 400; font-size: 21px; line-height: 1.12; }
+.st-mhead p { margin: 2px 0 0; color: var(--ink-2); font-size: 14.5px; }
+
+.st-skel { display: block; border-radius: 6px; background: var(--cream-300); }
+.st-skel--ruler { height: 46px; }
+.st-skel--slim { height: 34px; }
+.st-skel--row { height: 46px; }
+.st-skel-list { display: grid; gap: 6px; padding: 10px; border: 2px solid var(--line-strong); border-radius: 12px; background: var(--surface); }
+@media (prefers-reduced-motion: no-preference) {
+  .st-skel { animation: st-pulse 1.4s ease-in-out infinite; }
+  @keyframes st-pulse { 50% { opacity: .55; } }
+}
+
+/* The low-sharpness note (p05 A detail "Low sharpness"; the brand book's .sb-note). */
+.st-note { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 14px; padding: 9px 14px; font-size: 14px; line-height: 1.35; background: var(--navy-50);
+  color: var(--navy-900); border: 1px solid var(--navy-200); border-radius: 10px; }
+.st-note .vh-ico { width: 17px; height: 17px; flex: none; margin-top: 1px; color: var(--blue-600); }
+
+/* ---------- filters ---------- */
+.st-filters { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 0 0 12px; }
+.st-hline { margin: -2px 0 12px; font-size: 14.5px; color: var(--ink-2); }
+.st-hline--empty { margin: 0; }
+
+/* ---------- columns: the list, and C4's panel beside it from 1360 px ---------- */
+.st-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
+.st-cols--panel { grid-template-columns: minmax(0, 1fr) 452px; }
+.st-main { min-width: 0; }
+.st-state { border: 2px solid var(--line-strong); border-radius: 12px; background: var(--surface); }
+
+/* ---------- the table (600 px and wider) ---------- */
+.st-box { background: var(--surface); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 4px 0 rgba(20, 33, 61, .14); overflow: hidden; min-width: 0; }
+.st-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.st-table th { font-family: var(--font-label); font-weight: 700; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); text-align: left;
+  padding: 7px 8px; border-bottom: 2px solid var(--ink); background: var(--surface-sunken); white-space: nowrap; }
+.st-table td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.st-table tbody tr:last-child td { border-bottom: 0; }
+.st-table .st-c-rk { font-family: var(--font-display); font-size: 17px; width: 46px; text-align: center; color: var(--ink); }
+.st-table th.st-c-rk { font-family: var(--font-label); font-size: 12.5px; color: var(--ink-2); }
+.st-table .st-c-lead { width: 40px; padding-left: 14px; }
+.st-table .st-c-im { color: var(--ink-2); font-size: 14px; white-space: nowrap; }
+.st-table .st-ord b { color: var(--ink); }
+.st-table .st-c-sc { font-family: var(--font-num); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.st-table .st-c-go { width: 34px; color: var(--ink-2); }
+.st-table .st-c-go .vh-ico { width: 18px; height: 18px; display: block; }
+.st-row { cursor: pointer; }
+.st-row:hover td { background: var(--cream-100); }
+.st-sp { display: flex; gap: 8px; align-items: center; min-width: 0; }
+.st-sp__txt { min-width: 0; }
+.st-sp__l1 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.st-sp__l2 { display: flex; gap: 6px 8px; align-items: center; flex-wrap: wrap; margin-top: 3px; }
+.vh-root a.st-nm { color: var(--ink); font-weight: 600; font-size: 16px; text-decoration: none; line-height: 1.2; }
+.vh-root a.st-nm:hover { text-decoration: underline; text-underline-offset: 3px; }
+.st-needs { font-size: 13px; color: var(--ink-2); }
+
+/* No. 1, selected (the sport in the address), highlighted (the athlete's sports: tint and a left bar). */
+.st-row--one td { background: var(--gold-100); }
+.st-row--one:hover td { background: var(--gold-100); }
+.st-row--sel td { background: var(--navy-50); box-shadow: inset 0 2px 0 var(--navy-800), inset 0 -2px 0 var(--navy-800); }
+.st-row--sel td:first-child { box-shadow: inset 5px 0 0 var(--navy-800), inset 0 2px 0 var(--navy-800), inset 0 -2px 0 var(--navy-800); }
+.st-row--one.st-row--sel td { background: var(--gold-100); }
+.st-row--hl td, .st-pos--hl td { background: color-mix(in srgb, var(--kc) 10%, var(--surface)); }
+.st-row--hl td:first-child, .st-pos--hl td:first-child { box-shadow: inset 5px 0 0 var(--kc); }
+.st-row--hl.st-row--sel td:first-child { box-shadow: inset 5px 0 0 var(--kc), inset 0 2px 0 var(--navy-800), inset 0 -2px 0 var(--navy-800); }
+
+/* Position rows: twig, short name, "1st of 6 positions". */
+.st-pos { cursor: pointer; }
+.st-pos td { background: var(--surface-sunken); padding-top: 5px; padding-bottom: 5px; font-size: 14.5px; }
+.st-pos .st-c-sp { padding-left: 20px; }
+.st-pos__in { display: flex; align-items: center; gap: 0 8px; min-width: 0; }
+.st-pos__txt { display: flex; flex-wrap: wrap; gap: 2px 6px; align-items: center; min-width: 0; flex: 1; }
+.st-pos__nm { font-weight: 500; }
+.st-pos__ord { flex-basis: 100%; font-size: 13px; color: var(--ink-2); }
+.st-pos__ord b { color: var(--ink); }
+.st-twig { display: inline-block; flex: none; width: 14px; height: 12px; border-left: 2px solid var(--line-strong); border-bottom: 2px solid var(--line-strong);
+  margin: 0 0 4px 12px; vertical-align: middle; }
+
+/* The group toggle "6 positions". */
+.st-page .st-gtog { display: inline-flex; align-items: center; gap: 3px; border: 0; background: none; padding: 0 0 0 4px; font: 600 13.5px var(--font-body);
+  color: var(--link); cursor: pointer; white-space: nowrap; }
+.st-gtog .vh-ico { width: 15px; height: 15px; }
+
+/* The "Not Recommended" chip and its kind tooltip. */
+.st-tip { position: relative; display: inline-flex; }
+.st-page .st-tip__btn { border: 0; padding: 0; background: none; font: inherit; color: inherit; cursor: help; border-radius: 6px; display: inline-flex; }
+.st-tip__text { position: absolute; z-index: 5; left: 0; top: calc(100% + 6px); width: max-content; max-width: 260px; padding: 8px 10px; border-radius: 8px;
+  background: var(--navy-900); color: var(--cream-50); font-size: 13.5px; line-height: 1.35; box-shadow: var(--shadow-2); white-space: normal; text-align: left; }
+.st-tip__text[hidden] { display: none; }
+
+/* 600 to 899 px: no "What counts most" column; the chip under the name. */
+.st-table--compact .st-c-rk { width: 38px; }
+
+/* ---------- phones: the list ---------- */
+.st-ml { list-style: none; margin: 0; padding: 0; border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.st-mrow { border-bottom: 1px solid var(--line); min-width: 0; }
+.st-mrow:last-child { border-bottom: 0; }
+.st-mrow__in { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 8px 10px 8px 6px; min-height: 44px;
+  cursor: pointer; }
+.st-mrow__in:has(> .st-mrow__lead) { grid-template-columns: auto auto minmax(0, 1fr) auto; padding-left: 10px; }
+.st-mrow--one .st-mrow__in { background: var(--gold-100); }
+.st-mrow--sel .st-mrow__in { box-shadow: inset 4px 0 0 var(--navy-800); background: var(--navy-50); }
+.st-mrow--hl .st-mrow__in { background: color-mix(in srgb, var(--kc) 10%, var(--surface)); box-shadow: inset 4px 0 0 var(--kc); }
+.st-mrow__rk { font-family: var(--font-display); font-size: 17px; width: 30px; text-align: center; }
+.st-mrow__nm { min-width: 0; }
+.st-mrow__l1 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.st-mrow__l2 { display: flex; gap: 6px; align-items: center; margin-top: 3px; flex-wrap: wrap; }
+.st-mrow__sc { font-family: var(--font-num); font-weight: 700; font-size: 15px; white-space: nowrap; }
+.st-mpos { list-style: none; margin: 0; padding: 0; }
+.st-mpos__row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 10px; align-items: center; padding: 5px 10px 5px 46px; min-height: 44px;
+  background: var(--surface-sunken); border-top: 1px solid var(--line); cursor: pointer; }
+.st-mpos__row--hl { background: color-mix(in srgb, var(--kc) 10%, var(--surface)); box-shadow: inset 4px 0 0 var(--kc); }
+.st-mpos__nm { min-width: 0; }
+.st-mpos__l1 { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.st-mpos__l1 b { font-weight: 500; font-size: 15px; }
+.st-mpos__nm small { display: block; font-size: 13px; color: var(--ink-2); }
+.st-mpos__nm small b { font-weight: 700; color: var(--ink); }
+.st-mpos__row .st-tip__text, .st-pos .st-tip__text { left: auto; right: 0; max-width: min(260px, 70vw); }

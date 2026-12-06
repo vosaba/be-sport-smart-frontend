@@ -127,7 +127,7 @@ describe('routes and redirects', () => {
   });
 
   it.each([
-    ['/standings', 'Standings'], ['/standings/volleyball', 'StandingsSport'], ['/growth', 'Growth'],
+    ['/growth', 'Growth'],
     ['/family', 'Family'], ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'],
     ['/shared/AbC123', 'SharedCard'], ['/forgot-password', 'ForgotPassword'], ['/terms', 'Terms'], ['/privacy', 'Privacy'],
     ['/unsubscribe', 'Unsubscribe'], ['/admin/combine-day', 'CombineDayAdmin'],
@@ -135,6 +135,13 @@ describe('routes and redirects', () => {
     api();
     renderAt(path, 'parent');
     await placeholder(page);
+    expect(location()).toHaveAttribute('data-path', path);
+  });
+
+  it.each(['/standings', '/standings/volleyball'])('%s shows the standings (G2-C3)', async (path) => {
+    api();
+    renderAt(path, 'parent');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Leo’s standings · 33 sports' })).toBeInTheDocument();
     expect(location()).toHaveAttribute('data-path', path);
   });
 
@@ -206,7 +213,7 @@ describe('?a= on athlete pages', () => {
     await waitFor(() => expect(location()).toHaveAttribute('data-search', ''));
     expect(store().selectedAthleteId).toBe('leo-id');
     expect(store().lastSwitch).toBeNull();
-    await placeholder('Standings');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Leo’s standings · 33 sports' })).toBeInTheDocument();
   });
 
   it('the placeholder then shows the selected athlete', async () => {

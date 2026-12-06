@@ -78,6 +78,21 @@ describe('the design sample states', () => {
     expect(counts(m, 'Ava')).toMatchObject({ M: '3 of 3 · 1 not sure', A: '0 of 3', R: '0 of 2' });
   });
 
+  it('filled boxes (for Standings’ "Built from {n} boxes"): profile, stamped and coach values; notations never count', () => {
+    expect(build({ latest: AVA_LATEST, athlete: AVA }).filledCount).toBe(4);
+    expect(build().filledCount).toBe(8);
+    expect(build({ latest: LEO_LATEST, athlete: LEO }).filledCount).toBe(8);
+    const coached = build({ latest: { ...MIA_LATEST, ...coachValues({ [MEASURE.shuttleRun]: '10.2' }, TODAY) } });
+    expect(coached.filledCount).toBe(9);
+  });
+
+  it('open timed-event boxes: every T box until a coach value fills it', () => {
+    expect(build().facilityOpenCount).toBe(3);
+    expect(build({ latest: { ...MIA_LATEST, ...coachValues({ [MEASURE.shuttleRun]: '10.2' }, TODAY) } }).facilityOpenCount).toBe(2);
+    const all = coachValues({ [MEASURE.shuttleRun]: '10.2', [MEASURE.throw]: '14', [MEASURE.kick]: '16' }, TODAY);
+    expect(build({ latest: { ...MIA_LATEST, ...all } }).facilityOpenCount).toBe(0);
+  });
+
   it('in progress when some boxes are done; "didn’t test" counted apart', () => {
     const latest = { ...AVA_LATEST, [MEASURE.bodyType]: { measure: MEASURE.bodyType, value: null, notation: 'DidntTest' as const, measuredOn: SEP_12, source: 'Home' as const } };
     const m = build({ latest, athlete: AVA });
