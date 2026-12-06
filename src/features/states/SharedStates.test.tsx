@@ -183,7 +183,7 @@ describe('offline banner', () => {
     act(() => { window.dispatchEvent(new Event('online')); });
     expect(banner()).toBeNull();
     await waitFor(() => expect(usePendingStampsStore.getState().items).toHaveLength(0));
-    expect(saves.at(-1)).toEqual({ athleteId: MIA.id, values: [{ measure: 'height', value: '150', notation: null, measuredOn: TODAY }] });
+    expect(saves[saves.length - 1]).toEqual({ athleteId: MIA.id, values: [{ measure: 'height', value: '150', notation: null, measuredOn: TODAY }] });
     await waitFor(() => expect(screen.getByRole('button', { name: 'Height, 150 cm, stamped' })).toBeInTheDocument());
     expect(localStorage.getItem(pendingStorageKey('parent-a'))).toBeNull();
   });
@@ -209,7 +209,7 @@ describe('offline banner', () => {
     await act(() => vi.advanceTimersByTimeAsync(PROBE_DELAYS_MS[1]));
     await waitFor(() => expect(banner()).toBeNull());
     await waitFor(() => expect(usePendingStampsStore.getState().items).toHaveLength(0));
-    expect(saves.at(-1)).toEqual({ athleteId: MIA.id, values: [{ measure: 'height', value: '150', notation: null, measuredOn: TODAY }] });
+    expect(saves[saves.length - 1]).toEqual({ athleteId: MIA.id, values: [{ measure: 'height', value: '150', notation: null, measuredOn: TODAY }] });
   });
 });
 
