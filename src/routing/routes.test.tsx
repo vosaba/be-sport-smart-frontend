@@ -226,10 +226,10 @@ describe('?a= on athlete pages', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Leo’s standings · 33 sports' })).toBeInTheDocument();
   });
 
-  it('the placeholder then shows the selected athlete', async () => {
+  it('/standings?a=<id> then shows that athlete\'s standings (G2-C3)', async () => {
     api();
     renderAt('/standings?a=ava-id', 'parent');
-    await waitFor(() => expect(screen.getByTestId('current-athlete')).toHaveAttribute('data-athlete-id', 'ava-id'));
+    expect(await screen.findByRole('heading', { level: 1, name: /^Ava’s standings/ })).toBeInTheDocument();
   });
 
   it('/growth?a=<id> shows that athlete\'s growth (G3-C3), and every call names only that athlete', async () => {
