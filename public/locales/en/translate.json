@@ -653,14 +653,16 @@
         "pickerLabel": "Sports to add",
         "none": "No sport matches “{{query}}”.",
         "positionsOf": "Positions: {{list}}",
-        "positionOption": "{{position}} ({{sport}})"
+        "positionOption": "{{position}} ({{sport}})",
+        "hintShort": "Sports this athlete plays now, each with a position if you know it."
       },
       "colour": {
         "label": "Colour",
         "hint": "Marks this athlete’s cards and entry slips, so you always see whose box you are filling.",
         "taken": "{{colour}}, taken by {{names}}",
         "used": "{{colour}}, also used by {{names}}",
-        "names": "{{first}} and {{last}}"
+        "names": "{{first}} and {{last}}",
+        "hintPreview": "Picked on the card it marks."
       },
       "consent": {
         "linePLACEHOLDER": "I’m this child’s parent or guardian and agree to the <terms>Terms</terms> and the <privacy>Privacy notice</privacy>.",
@@ -717,6 +719,39 @@
         "rateLimited": "Too many tries. Wait a moment, then try again.",
         "other": "Something went wrong on our side. Nothing was saved. Try again.",
         "deleteFailed": "The card couldn’t be deleted. Try again."
+      },
+      "preview": {
+        "label": "Preview · the athlete’s card",
+        "labelEdit": "{{name}}’s card",
+        "unnamed": "Your athlete",
+        "noProfile": "Age and gender appear here",
+        "noSports": "No sports yet",
+        "plays": "Plays {{sport}}",
+        "sharpness": "Sharpness",
+        "noteAdd": "<b>Saving fills Event S.</b> Age and gender are worth {{points}} of the 100 sharpness points, and the S patch is earned.",
+        "noteAddNoPoints": "<b>Saving fills Event S</b>, and the S patch is earned.",
+        "noteEdit": "<b>Changing the birth date or gender</b> re-ranks all {{total}} sports. The name and the colour change only how the card looks.",
+        "noteEditNoTotal": "<b>Changing the birth date or gender</b> re-ranks every sport. The name and the colour change only how the card looks.",
+        "ariaPatches": "Patches earned: {{list}}.",
+        "ariaNoPatches": "No patches yet.",
+        "ariaSharpness": "Sharpness {{value}} of 100."
+      },
+      "steps": {
+        "label": "Steps",
+        "who": "Who",
+        "playsColour": "Plays and colour",
+        "consent": "Consent",
+        "stepOf": "Step {{n}} of {{count}}: {{name}}",
+        "done": "done",
+        "current": "current step",
+        "miniProfile": "{{age}} · {{gender}}",
+        "miniNoProfile": "age and gender appear here",
+        "nextPlays": "Next: plays and colour",
+        "nextConsent": "Next: consent",
+        "back": "Back",
+        "note": "<b>Saving fills Event S.</b> Age and gender are worth {{points}} sharpness points, and {{name}} earns the S patch.",
+        "noteNoPoints": "<b>Saving fills Event S</b>, and {{name}} earns the S patch.",
+        "unnamed": "the athlete"
       }
     },
     "page": {
@@ -731,9 +766,7 @@
       "profileSub": "{{possessive}} card, and the account that looks after it.",
       "addQuiet": "Another athlete in the family?",
       "cards": "Athlete cards",
-      "loading": "Loading the athlete cards",
-      "emptyTitle": "Name your first athlete",
-      "emptyText": "One card per child. Start with a name and a birth month; the scorecard opens with Event S already stamped."
+      "loading": "Loading the athlete cards"
     },
     "card": {
       "girl": "Girl",
@@ -803,6 +836,14 @@
         "title": "Every box is stamped",
         "text": "We’ll remind you when it’s time to measure again."
       }
+    },
+    "hint": {
+      "label": "A sport they share",
+      "headline": "{{a}} and {{b}} both have {{sports}} in their top {{band}}.",
+      "two": "{{first}} and {{second}}",
+      "team": "Train together?",
+      "partners": "Training partners?",
+      "link": "{{name}}’s {{sport}}"
     },
     "tile": {
       "title": "Add another athlete",
@@ -903,6 +944,14 @@
         "unauthorized": "You were signed out. Sign in again, then try once more.",
         "server": "Something went wrong on our side. Try again."
       }
+    },
+    "first": {
+      "title": "Name your first athlete",
+      "text": "One card per child. Start with a name and a birth month; the scorecard opens with Event S already stamped.",
+      "tickProfile": "Age and gender fill themselves from here.",
+      "tickLater": "Add another athlete later, in Family.",
+      "tickNickname": "A nickname is fine. Names never appear in web addresses.",
+      "form": "Your first athlete"
     }
   },
   "growth": {
