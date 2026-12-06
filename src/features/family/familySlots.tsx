@@ -19,10 +19,7 @@ export interface SharedSportHintsProps {
  * G4-C6: the shared-sport hints under the cards (`sharedSportHints` in src/domain/hints/, `SharedSportHint.tsx`), at
  * most three; desktop with the "{Name}’s {sport} ›" links, phone without. One athlete, or no overlap: nothing.
  */
-export function SharedSportHints(props: SharedSportHintsProps): ReactNode {
-  void props;
-  return null;
-}
+export { SharedSportHints } from './SharedSportHint';
 
 /** G5: the "Combine Day requests" section (`FamilyCombineDaySection`), after the hints. */
 export function FamilyCombineDaySlot(props: { layout: FamilyLayout }): ReactNode {

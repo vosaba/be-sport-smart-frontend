@@ -805,6 +805,14 @@
         "text": "We’ll remind you when it’s time to measure again."
       }
     },
+    "hint": {
+      "label": "A sport they share",
+      "headline": "{{a}} and {{b}} both have {{sports}} in their top {{band}}.",
+      "two": "{{first}} and {{second}}",
+      "team": "Train together?",
+      "partners": "Training partners?",
+      "link": "{{name}}’s {{sport}}"
+    },
     "tile": {
       "title": "Add another athlete",
       "text": "A brother, a sister, a cousin: each gets a card and a colour."
