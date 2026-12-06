@@ -8,13 +8,16 @@ import type { ApiErrorBody } from './athletes.types';
 
 const SAVE_ERROR = Symbol.for('bss.saveError');
 
+type SaveErrorExtra = Omit<SaveError, 'kind'>;
+
 /** A SaveError that is also an Error (so stacks and `instanceof Error` work). */
-export function saveError(kind: SaveErrorKind, extra: { code?: string; retryAfterMs?: number } = {}): SaveError & Error {
+export function saveError(kind: SaveErrorKind, extra: SaveErrorExtra = {}): SaveError & Error {
   const error = new Error(`Save failed: ${kind}${extra.code ? ` (${extra.code})` : ''}`) as SaveError & Error;
   error.name = 'SaveError';
   error.kind = kind;
   if (extra.code !== undefined) error.code = extra.code;
   if (extra.retryAfterMs !== undefined) error.retryAfterMs = extra.retryAfterMs;
+  if (extra.data !== undefined) error.data = extra.data;
   Object.defineProperty(error, SAVE_ERROR, { value: true });
   return error;
 }
@@ -53,7 +56,8 @@ function kindForStatus(status: number): SaveErrorKind {
 /**
  * Maps any failure of an API call to a SaveError:
  * no response (network error, timeout) or 408 → offline · 401, 403 → unauthorized · 404 → notFound ·
- * 429 → rateLimited (+ retryAfterMs) · 400, 409, 422 → invalid (+ code) · 5xx and anything else → server.
+ * 429 → rateLimited (+ retryAfterMs) · 400, 409, 422 → invalid · 5xx and anything else → server.
+ * The server's error code and errorData ride along as `code` and `data`.
  */
 export function toSaveError(error: unknown): SaveError & Error {
   if (isSaveError(error)) return error as SaveError & Error;
@@ -62,9 +66,10 @@ export function toSaveError(error: unknown): SaveError & Error {
 
   const { status, headers } = error.response;
   const kind = kindForStatus(status);
-  const { code } = readApiError(error);
-  const extra: { code?: string; retryAfterMs?: number } = {};
-  if (code && (kind === 'invalid' || kind === 'notFound' || kind === 'server' || kind === 'unauthorized')) extra.code = code;
+  const { code, data } = readApiError(error);
+  const extra: SaveErrorExtra = {};
+  if (code) extra.code = code;
+  if (data) extra.data = data;
   if (kind === 'rateLimited') {
     const header = (headers as Record<string, unknown> | undefined)?.['retry-after'];
     const ms = retryAfterMs(header);

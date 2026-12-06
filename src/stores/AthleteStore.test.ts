@@ -251,7 +251,7 @@ describe('AthleteStore: add, edit, delete', () => {
   it('a refused delete (CombineDayOpen) keeps the athlete and passes the code on', async () => {
     api({ 'athletes/deleteAthlete': () => { throw httpError(400, { errorCode: 'CombineDayOpen', errorData: { requestedOn: '2026-12-05' } }); } });
     await signIn();
-    await expect(store().deleteAthlete('mia-id')).rejects.toMatchObject({ kind: 'invalid', code: 'CombineDayOpen' });
+    await expect(store().deleteAthlete('mia-id')).rejects.toMatchObject({ kind: 'invalid', code: 'CombineDayOpen', data: { requestedOn: '2026-12-05' } });
     expect(store().athletes).toHaveLength(3);
   });
 });

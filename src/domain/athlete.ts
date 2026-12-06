@@ -131,7 +131,13 @@ export type SaveOutcome = { latest: Record<string, LatestValue>; results: Athlet
  * a read-only source → readOnly. The offline queue built on these is G1-C6's.
  */
 export type SaveErrorKind = 'offline' | 'unauthorized' | 'rateLimited' | 'invalid' | 'notFound' | 'server' | 'readOnly';
-export type SaveError = { kind: SaveErrorKind; code?: string; retryAfterMs?: number };
+export type SaveError = {
+  kind: SaveErrorKind;
+  code?: string;
+  retryAfterMs?: number;
+  /** The server's errorData, when it sent one (e.g. CombineDayOpen: { requestedOn: 'YYYY-MM-DD' }). */
+  data?: Record<string, unknown>;
+};
 
 export type AthleteSourceKind = 'signedIn' | 'guest' | 'shared';
 export type SourceStatus = 'loading' | 'ready' | 'error';
