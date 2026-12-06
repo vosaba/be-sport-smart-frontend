@@ -1,0 +1,82 @@
+import { expect, type Page, test } from '@playwright/test'
+
+// B3b: every route of the redesign in a real browser, as a guest (signed-in flows need B2's dev seed: phase 2).
+// Vite's dev server is a development build, so routes for pages not built yet show their "Coming soon" placeholder.
+
+const PLACEHOLDERS: [string, string][] = [
+  ['/standings', 'Standings'], ['/standings/volleyball', 'StandingsSport'], ['/growth', 'Growth'], ['/family', 'Family'],
+  ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'], ['/shared/AbC123', 'SharedCard'],
+  ['/forgot-password', 'ForgotPassword'], ['/terms', 'Terms'], ['/privacy', 'Privacy'], ['/unsubscribe', 'Unsubscribe'],
+  ['/admin/combine-day', 'CombineDayAdmin'],
+]
+
+const ALL_ROUTES = ['/', '/scorecard', '/sign-in', '/sign-up', '/sport-score-data', '/no-such-page', ...PLACEHOLDERS.map(([p]) => p)]
+
+function collectErrors(page: Page): string[] {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  return errors
+}
+
+async function settle(page: Page) {
+  await page.waitForLoadState('networkidle')
+  await expect(page.locator('#root')).not.toBeEmpty()
+}
+
+test('/evaluation redirects to /scorecard, which still ranks sports through the backend', async ({ page }) => {
+  const errors = collectErrors(page)
+  const evaluation = page.waitForResponse((r) => r.url().includes('/api/v1/core/evaluateComputations'))
+  await page.goto('/evaluation')
+  await expect(page).toHaveURL(/\/scorecard$/)
+  expect((await evaluation).status()).toBe(200)
+  expect(errors).toEqual([])
+})
+
+test('a guest on / lands on /scorecard', async ({ page }) => {
+  await page.goto('/')
+  await expect(page).toHaveURL(/\/scorecard$/)
+})
+
+for (const [path, name] of PLACEHOLDERS) {
+  test(`${path} shows its development placeholder`, async ({ page }) => {
+    const errors = collectErrors(page)
+    await page.goto(path)
+    await expect(page.getByTestId('coming-soon')).toHaveAttribute('data-page', name)
+    await expect(page).toHaveURL(new RegExp(`${path.replace(/\//g, '\\/')}$`))
+    expect(errors).toEqual([])
+  })
+}
+
+test('an unknown address shows the 404 page', async ({ page }) => {
+  await page.goto('/no-such-page')
+  await expect(page.getByRole('heading', { name: 'This page didn\'t make the cut' })).toBeVisible()
+  await expect(page).toHaveTitle('Page not found · Be Sport Smart')
+})
+
+test('?a= is removed from the address (guest)', async ({ page }) => {
+  await page.goto('/standings?a=some-athlete-id')
+  await expect(page).toHaveURL(/\/standings$/)
+  await page.goto('/combine-day?a=some-athlete-id')
+  await expect(page).toHaveURL(/\/combine-day$/)
+})
+
+test('titles name the page, never an athlete', async ({ page }) => {
+  await page.goto('/growth')
+  await expect(page).toHaveTitle('Growth · Be Sport Smart')
+  await page.goto('/shared/AbC123')
+  await expect(page).toHaveTitle('Shared card · Be Sport Smart')
+})
+
+for (const width of [375, 1440]) {
+  test(`nothing scrolls sideways at ${width} px on any route`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    const wide: string[] = []
+    for (const path of ALL_ROUTES) {
+      await page.goto(path)
+      await settle(page)
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+      if (overflow > 0) wide.push(`${path} (+${overflow}px)`)
+    }
+    expect(wide).toEqual([])
+  })
+}
