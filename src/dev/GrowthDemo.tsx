@@ -1,14 +1,17 @@
 // Development only (/dev/growth): G3's growth data (C1) and height chart (C2) for the current athlete, inside the
 // shell, then the chart's states on the design's numbers. Wide chart from 600 px, the small one below. The Growth page
-// itself is G3-C3's (/growth); the overlay here is a stand-in with the design's markup.
+// itself is /growth (G3-C3); the numbers on the wide charts here are the page's own GrowthNumbers.
 import { useEffect, useState } from 'react';
 
 import { AuthProvider } from '../components/common/AuthProvider';
-import { CardFrame, Tag } from '../components/vh';
-import { shortDate, shortDateYear } from '../domain/dates';
+import { CardFrame } from '../components/vh';
+import { shortDateYear } from '../domain/dates';
 import { aboutCm, changeBetween, changeText, formatAge, sinceCm, sinceWords } from '../domain/growth';
 import type { GrowthData } from '../domain/growthData';
 import { pronounsFor } from '../domain/pronouns';
+import { useGrowthText } from '../features/growth/growthCopy';
+import { GrowthNumbers } from '../features/growth/GrowthNumbers';
+import { ChartEmpty } from '../features/growth/GrowthView';
 import { HeightChart } from '../features/growth/HeightChart';
 import { heightChartData } from '../features/growth/heightChartModel';
 import { useGrowth } from '../features/growth/useGrowth';
@@ -20,6 +23,7 @@ import { VhThemeProvider } from '../theme/vh/VhThemeProvider';
 
 import { DEMO_STATES } from './growthDemoStates';
 
+import '../features/growth/growth.css';
 import './demo.css';
 
 const dash = '—';
@@ -91,28 +95,17 @@ function usePhone(): boolean {
   return phone;
 }
 
-/** A stand-in for G3-C3's numbers on the chart, in the design's markup (p08 C `onchart`). */
+/** The page's own numbers (G3-C3's GrowthNumbers), on the wide chart as the Growth page puts them. */
 function Overlay({ data }: { data: GrowthData }) {
-  const est = <Tag variant="est">Estimate</Tag>;
-  const about = aboutCm(data.metrics.heightAt18);
-  return (
-    <div className="demo-over">
-      <div className="demo-over__hero"><span className="k">Projected height at 18 {est}</span><span className="v"><span className="ab">about</span>{about ?? dash}<small>cm</small></span></div>
-      <div><span className="k">Growth velocity {est}</span><span className="v s">{data.velocity?.toFixed(1) ?? dash}<small>cm/year</small></span><span className="d">average gain to 18</span></div>
-      <div>
-        <span className="k">Since {shortDate(data.since?.fromDate ?? data.heights[0]?.date ?? data.today)}</span>
-        <span className="v s">{data.since ? <>{sinceCm(data.since).replace(' cm', '')}<small>cm</small></> : dash}</span>
-        <span className="d">{data.since ? sinceWords(data.since) : 'needs a second height'}</span>
-      </div>
-    </div>
-  );
+  const { text, t } = useGrowthText();
+  return <GrowthNumbers data={data} variant="overlay" text={text} t={t} />;
 }
 
 function Chart({ data, phone, overlay = false, empty = false }: { data: GrowthData; phone: boolean; overlay?: boolean; empty?: boolean }) {
   return (
     <HeightChart {...heightChartData(data)} variant={phone ? 'small' : 'wide'} name={data.subject.name} pronoun={pronounsFor(data.subject.gender)}
       oneHeightMessage={data.remeasure ? { dueOn: data.remeasure.dueOn, due: data.remeasure.due } : { dueOn: null }}
-      emptyMessage={empty ? <p className="demo__empty">Add {data.subject.name}’s height to see the estimate at 18.</p> : undefined}>
+      emptyMessage={empty ? <ChartEmpty data={data} /> : undefined}>
       {overlay ? <Overlay data={data} /> : undefined}
     </HeightChart>
   );
@@ -141,10 +134,6 @@ function Gallery({ phone }: { phone: boolean }) {
           <Chart data={s.data} phone={phone} overlay={s.overlay && !phone} empty={s.empty} />
         </section>
       ))}
-      <table className="demo__table" id="heights">
-        <caption>The log stand-in: "Show as a table" moves focus here</caption>
-        <tbody><tr><th scope="row">G3-C3</th><td>Heights so far</td></tr></tbody>
-      </table>
     </>
   );
 }

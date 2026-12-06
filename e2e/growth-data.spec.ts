@@ -7,6 +7,9 @@ import { command, hasSeed, signIn, useLocalApi } from './seed'
 // Athletes are looked up by name (another run may reseed); sign-in is retried once.
 // GROWTH_SHOTS=<folder> also saves a screenshot of each athlete's data for the report.
 
+// The data list's test ids; the page's numbers on the gallery's charts (G3-C3) use some of the same ids.
+const data = (page: Page) => page.getByTestId('growth-data')
+
 test.describe('growth data, seed parent (read only)', () => {
   test.skip(!hasSeed(), 'needs the dev seed (.seed-credentials)')
 
@@ -34,24 +37,24 @@ test.describe('growth data, seed parent (read only)', () => {
 
   test('Ava: three heights with ages from her birth month, her weight, the three metrics, velocity, and due', async ({ page }) => {
     await show(page, 'Ava')
-    await expect(page.getByTestId('growth-kind')).toHaveText(/^history/)
-    const heights = page.getByTestId('growth-heights').getByRole('listitem')
+    await expect(data(page).getByTestId('growth-kind')).toHaveText(/^history/)
+    const heights = data(page).getByTestId('growth-heights').getByRole('listitem')
     await expect(heights).toHaveCount(3)
     // Born January 2017: every age reads "9 y …" or "10 y …" depending on the seed day; the first is the first height.
     await expect(heights.first()).toContainText('first height')
     for (const text of await heights.allTextContents()) expect(text).toMatch(/· \d+ y \d+ m · \d+(\.\d)? cm ·/)
-    await expect(page.getByTestId('growth-metrics')).toHaveText(/^BMI \d+(\.\d+)? · BMI at 18 \d+(\.\d+)? · height at 18 \d+(\.\d+)?/)
-    await expect(page.getByTestId('growth-velocity')).toHaveText(/^\d+\.\d cm\/year · by hand: /)
-    await expect(page.getByTestId('growth-remeasure')).toHaveText(/^due · dueOn /)
-    const velocity = await page.getByTestId('growth-velocity').textContent()
+    await expect(data(page).getByTestId('growth-metrics')).toHaveText(/^BMI \d+(\.\d+)? · BMI at 18 \d+(\.\d+)? · height at 18 \d+(\.\d+)?/)
+    await expect(data(page).getByTestId('growth-velocity')).toHaveText(/^\d+\.\d cm\/year · by hand: /)
+    await expect(data(page).getByTestId('growth-remeasure')).toHaveText(/^due · dueOn /)
+    const velocity = await data(page).getByTestId('growth-velocity').textContent()
     const [, shown, byHand] = /^(\d+\.\d) cm\/year · by hand: .* = (\d+\.\d+)$/.exec(velocity ?? '') ?? []
     expect(Number(shown)).toBe(Math.round(Number(byHand) * 10) / 10)
   })
 
   test('Mia: one height, not due', async ({ page }) => {
     await show(page, 'Mia')
-    await expect(page.getByTestId('growth-kind')).toHaveText(/^oneHeight/)
-    await expect(page.getByTestId('growth-heights').getByRole('listitem')).toHaveCount(1)
-    await expect(page.getByTestId('growth-remeasure')).toHaveText(/^not due · dueOn /)
+    await expect(data(page).getByTestId('growth-kind')).toHaveText(/^oneHeight/)
+    await expect(data(page).getByTestId('growth-heights').getByRole('listitem')).toHaveCount(1)
+    await expect(data(page).getByTestId('growth-remeasure')).toHaveText(/^not due · dueOn /)
   })
 })

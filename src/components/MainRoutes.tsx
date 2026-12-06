@@ -2,6 +2,7 @@ import { FC, ReactElement } from "react";
 import { Route, Routes } from "react-router-dom";
 
 import { FamilyPage } from "../features/family/FamilyPage";
+import { GrowthPage } from "../features/growth/GrowthPage";
 import { PendingStampsSync } from "../features/scorecard/PendingStampsSync";
 import { ScorecardPage } from "../features/scorecard/ScorecardPage";
 import { NotFoundPage } from "../features/states/NotFoundPage";
@@ -39,7 +40,8 @@ const MainRoutes: FC = (): ReactElement => {
         <Route path={routes.scorecard} element={<AthletePage><ScorecardPage /></AthletePage>} />
         <Route path={routes.standings} element={<AthletePage>{soon("Standings", "G2", true)}</AthletePage>} />
         <Route path={routes.standingsSport} element={<AthletePage>{soon("StandingsSport", "G2", true)}</AthletePage>} />
-        <Route path={routes.growth} element={<AthletePage>{soon("Growth", "G3", true)}</AthletePage>} />
+        {/* Growth (G3-C3). A guest before G6's card keeps the placeholder: G6 builds the guest teaser. */}
+        <Route path={routes.growth} element={<AthletePage><GrowthPage noAthlete={soon("Growth", "G6", true)} /></AthletePage>} />
 
         {/* Family-wide pages. */}
         <Route path={routes.family} element={<FamilyWidePage needsAthletes><FamilyRoute /></FamilyWidePage>} />
