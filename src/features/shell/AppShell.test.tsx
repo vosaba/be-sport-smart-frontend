@@ -4,7 +4,7 @@ import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { ApiAthleteWithLatest } from '../../api/athletes.types';
+import type { AthleteDto, AthleteSummaryDto } from '../../api/types';
 import MainRoutes from '../../components/MainRoutes';
 import { resetClock, setClock } from '../../domain/clock';
 import { useAthleteStore } from '../../stores/AthleteStore';
@@ -31,13 +31,16 @@ function Probe() {
 }
 
 /** More made-up athletes, after the Parker three in family order. */
-const extra = (n: number): ApiAthleteWithLatest[] =>
+const extra = (n: number): AthleteSummaryDto[] =>
   ['Noah', 'Zoe', 'Sam', 'Ivy'].slice(0, n).map((name, i) => ({
-    ...ava, id: `${name.toLowerCase()}-id`, name, colour: (['purple', 'orange', 'teal', 'blue'] as const)[i],
-    createdAt: `2026-03-0${i + 1}T09:00:00Z`, plays: [],
+    ...ava,
+    athlete: {
+      ...(ava.athlete as AthleteDto), id: `${name.toLowerCase()}-id`, name, colour: (['purple', 'orange', 'teal', 'blue'] as const)[i],
+      createdAt: `2026-03-0${i + 1}T09:00:00Z`, plays: [],
+    },
   }));
 
-const api = (athletes: ApiAthleteWithLatest[] = [leo, mia, ava], overrides: Record<string, CommandHandler> = {}) => mockCommands({
+const api = (athletes: AthleteSummaryDto[] = [leo, mia, ava], overrides: Record<string, CommandHandler> = {}) => mockCommands({
   'athletes/getAthletes': () => athletesResponse(athletes),
   'athletes/getAthleteValues': (b) => valuesResponse(b.athleteId as string),
   'athletes/evaluateAthlete': (b) => evaluationResponse(b.athleteId as string),
@@ -276,7 +279,7 @@ describe('two or more athletes', () => {
   });
 
   it('a long name is cut short with its full name as the title', async () => {
-    api([leo, { ...mia, name: 'Maximiliana-Josefina' }]);
+    api([leo, { ...mia, athlete: { ...(mia.athlete as AthleteDto), name: 'Maximiliana-Josefina' } }]);
     renderAt('/scorecard');
     const row = await findTabRow();
     expect(within(row).getByRole('link', { name: 'Maximiliana-Josefina, 11' })).toHaveAttribute('title', 'Maximiliana-Josefina');

@@ -1,6 +1,6 @@
 import type { Page } from '@playwright/test'
 
-import type { ApiAthleteWithLatest } from '../../src/api/athletes.types'
+import type { AthleteDto, AthleteSummaryDto } from '../../src/api/types'
 import { athletesResponse, ava, evaluationResponse, leo, mia, valuesResponse } from '../../src/test/athleteFixtures'
 
 // Signed-in states without the dev seed: the account and athlete commands are answered in the browser
@@ -13,14 +13,17 @@ export const EMAIL = 'dana@parker.test'
 
 export type MockAccount =
   | { kind: 'guest' }
-  | { kind: 'parent'; athletes: ApiAthleteWithLatest[]; selected?: string; admin?: boolean; failAthletes?: boolean; holdAthletes?: boolean }
+  | { kind: 'parent'; athletes: AthleteSummaryDto[]; selected?: string; admin?: boolean; failAthletes?: boolean; holdAthletes?: boolean }
   | { kind: 'staff' }
 
 /** More made-up athletes after the Parker three, for the pill and sheet. */
-export const extraAthletes = (n: number): ApiAthleteWithLatest[] =>
+export const extraAthletes = (n: number): AthleteSummaryDto[] =>
   ['Noah', 'Zoe', 'Sam', 'Ivy'].slice(0, n).map((name, i) => ({
-    ...ava, id: `${name.toLowerCase()}-id`, name, colour: (['purple', 'orange', 'teal', 'blue'] as const)[i],
-    createdAt: `2026-03-0${i + 1}T09:00:00Z`, plays: [],
+    ...ava,
+    athlete: {
+      ...(ava.athlete as AthleteDto), id: `${name.toLowerCase()}-id`, name, colour: (['purple', 'orange', 'teal', 'blue'] as const)[i],
+      createdAt: `2026-03-0${i + 1}T09:00:00Z`, plays: [],
+    },
   }))
 
 const json = (body: unknown) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
