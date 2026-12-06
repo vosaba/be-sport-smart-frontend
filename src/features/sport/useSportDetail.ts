@@ -5,6 +5,7 @@ import { useCallback, useMemo } from 'react';
 
 import type { AthleteResults, AthleteView, RankedSportRow } from '../../domain/athlete';
 import { now } from '../../domain/clock';
+import { sharedWith, type SharedWithEntry } from '../../domain/hints';
 import type { CatalogueEntry } from '../../domain/sports/catalogue';
 import { sportVerdict, type SportVerdict } from '../../domain/sportVerdict';
 import type { Translate } from '../../domain/translate';
@@ -16,7 +17,6 @@ import { buildScorecard, type ScorecardModel } from '../scorecard/model';
 import { usePendingStampsFor } from '../scorecard/pendingStampsStore';
 import type { StandingsData } from '../standings/useStandingsData';
 
-import { sharedWith, type SharedWithEntry } from './sharedWith';
 import { type CombineDayBlock, combineDayBlock, type UsesModel, usesModel } from './sportDetailModel';
 
 /** The static namespace's `t`, as the pure copy helpers take it. */

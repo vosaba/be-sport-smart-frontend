@@ -1,10 +1,10 @@
 import { AthleteAvatar, athleteColourStyle, VhIcon } from '../../components/vh';
 import type { AthleteView } from '../../domain/athlete';
+import type { SharedWithEntry } from '../../domain/hints';
 import type { SportVerdict as Verdict } from '../../domain/sportVerdict';
 import type { Translate } from '../../domain/translate';
 import type { AthleteColour } from '../../theme/vh/tokens';
 
-import type { SharedWithEntry } from './sharedWith';
 import { sdText } from './sportDetailCopy';
 
 export interface SportVerdictProps {
