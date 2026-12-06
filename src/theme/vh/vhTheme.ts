@@ -171,7 +171,8 @@ export function createVhTheme(): Theme {
           },
         },
       },
-      MuiBackdrop: { styleOverrides: { root: { backgroundColor: 'rgba(12, 21, 40, .45)' } } },
+      // Dims behind dialogs and sheets only; menus and popovers keep their invisible backdrop.
+      MuiBackdrop: { styleOverrides: { root: { '&:not(.MuiBackdrop-invisible)': { backgroundColor: 'rgba(12, 21, 40, .45)' } } } },
       MuiSnackbar: { defaultProps: { anchorOrigin: { vertical: 'bottom', horizontal: 'center' } } },
       MuiLink: { styleOverrides: { root: { color: roles.link, textUnderlineOffset: 3, fontWeight: 600 } } },
       MuiOutlinedInput: {

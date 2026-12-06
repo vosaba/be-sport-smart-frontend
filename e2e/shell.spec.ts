@@ -148,6 +148,7 @@ test.describe('desktop, 1440', () => {
     await open(page, { ...three, admin: true } as MockAccount, '/scorecard')
     await page.getByRole('button', { name: 'Admin' }).click()
     await expect(page.getByRole('menuitem', { name: 'Sport score data' })).toBeVisible()
+    await page.waitForTimeout(400)
     await shot(page, 'desk-1440-admin-menu')
     await page.getByRole('menuitem', { name: 'Sport score data' }).click()
     await expect(page).toHaveURL(/\/sport-score-data$/)
@@ -173,6 +174,7 @@ test.describe('desktop, 1440', () => {
     const menu = page.getByRole('menu', { name: 'Switch athlete' })
     await expect(menu.getByRole('menuitemradio')).toHaveCount(7)
     await expect(menu.getByRole('menuitemradio', { name: /Mia, 11/ })).toHaveAttribute('aria-checked', 'true')
+    await page.waitForTimeout(400) // the menu's opening transition, for the screenshot
     await shot(page, 'desk-1440-seven-athletes-menu')
     await menu.getByRole('menuitemradio', { name: /Ava, 9/ }).click()
     await expect(page.getByText('Now showing Ava')).toBeVisible()
@@ -249,6 +251,7 @@ test.describe('phone, 375', () => {
     const sheet = page.getByRole('dialog', { name: 'Who are we looking at?' })
     await expect(sheet.getByRole('button', { name: /Mia, 11/ })).toHaveAttribute('aria-pressed', 'true')
     for (const row of await sheet.getByRole('button', { pressed: false }).all()) await expectHit(row, 'sheet row')
+    await page.waitForTimeout(400)
     await shot(page, 'phone-375-five-athletes-sheet')
     await sheet.getByRole('button', { name: /Leo, 14/ }).click()
     await expect(page.getByText('Now showing Leo')).toBeVisible()

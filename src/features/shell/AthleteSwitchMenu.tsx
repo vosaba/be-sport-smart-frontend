@@ -39,7 +39,7 @@ export function AthleteSwitchMenu({ athletes, raisedId, onAthlete, onFamily }: A
         {athletes.map((a) => {
           const on = a.id === raisedId;
           return (
-            <MenuItem key={a.id} role="menuitemradio" aria-checked={on} className={on ? 'shell-mi on' : 'shell-mi'} onClick={pick(() => onAthlete(a.id))}>
+            <MenuItem key={a.id} role="menuitemradio" aria-checked={on} selected={on} className={on ? 'shell-mi on' : 'shell-mi'} onClick={pick(() => onAthlete(a.id))}>
               <AthleteAvatar name={a.name ?? ''} colour={a.colour} />
               <span><b>{t('shell.athleteTab', { name: a.name, age: a.age })}</b>{a.plays.length > 0 && <small>{playsLine(a.plays)}</small>}</span>
               {on ? <VhIcon name="check" /> : <span />}
