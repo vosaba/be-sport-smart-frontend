@@ -272,6 +272,48 @@ describe('Family layout (three athletes)', () => {
   });
 });
 
+// G4-C6: the shared-sport hints sit under the cards. Ava gets the design's top 5 (_src/d_g2.py TOP5: acrobatics in,
+// swimming out), which shares nothing with Leo's or Mia's.
+describe('shared-sport hints', () => {
+  const avaDesign = rankedFor({ ...AVA_SCORES, swimming: 6, acrobatics_and_tumbling: 3 }, AVA.plays);
+  const designFamily = (athletes = PARKERS) => familyOf(athletes, {}, { 'ava-id': avaDesign });
+  const hintsOnPage = () => screen.queryAllByRole('complementary', { name: 'A sport they share' });
+
+  it('Family: one hint for Leo and Mia under the cards, with the links; none for Ava', () => {
+    renderFamily(designFamily());
+    const [hint] = hintsOnPage();
+    expect(hintsOnPage()).toHaveLength(1);
+    expect(hint).toHaveTextContent('Leo and Mia both have volleyball and rowing in their top 3.');
+    expect(within(hint).getByText('Train together?')).toBeInTheDocument();
+    expect(within(hint).getAllByRole('link').map((l) => l.textContent)).toEqual(['Leo’s volleyball', 'Mia’s volleyball']);
+    const list = screen.getByRole('list', { name: 'Athlete cards' });
+    expect(list.compareDocumentPosition(hint) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(list.contains(hint)).toBe(false);
+    expect(hint).not.toHaveTextContent(/Ava/);
+  });
+
+  it('Mia and Ava (nothing shared): no hint and nothing said', () => {
+    renderFamily(designFamily([MIA, AVA]));
+    expect(hintsOnPage()).toHaveLength(0);
+    expect(document.body.textContent).not.toMatch(/both have|top 3|top 5|Train/);
+  });
+
+  it('one athlete: no hint', () => {
+    renderFamily(designFamily([MIA]));
+    expect(hintsOnPage()).toHaveLength(0);
+  });
+
+  it('phone: the hint under the compact cards, without links', () => {
+    setPhone(true);
+    renderFamily(designFamily());
+    const [hint] = hintsOnPage();
+    expect(hint).toHaveTextContent('Leo and Mia both have volleyball and rowing in their top 3.');
+    expect(within(hint).queryAllByRole('link')).toHaveLength(0);
+    const list = screen.getByRole('list', { name: 'Athlete cards' });
+    expect(list.compareDocumentPosition(hint) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
 describe('states', () => {
   it('GetAthletes failed → the Retry state, never the no-athlete page', () => {
     renderFamily(familyOf([], { listStatus: 'error', status: 'error' }));
