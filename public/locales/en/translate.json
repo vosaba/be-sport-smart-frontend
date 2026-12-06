@@ -535,5 +535,36 @@
       "MeasuredOnInvalid": "That date can’t be used. Pick a day between {{earliest}} and {{latest}}.",
       "UnknownMeasure": "This box isn’t on the card any more. Reload the page."
     }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllRead": "Mark all read",
+    "close": "Close",
+    "today": "Today",
+    "new": "New: ",
+    "loading": "Loading notifications",
+    "empty": {
+      "title": "Nothing yet.",
+      "text": "Combine Day news and “time to measure again” show up here."
+    },
+    "allRead": "You’re all caught up.",
+    "failed": {
+      "title": "Couldn’t load notifications.",
+      "retry": "Try again"
+    },
+    "failedKept": {
+      "title": "Couldn’t load new notifications.",
+      "text": "These are the last ones we had.",
+      "retry": "Retry"
+    },
+    "note": "Tapping one switches to that athlete. No alerts for ranking changes: they would only echo what you typed.",
+    "noteShort": "Tapping one switches to that athlete. No alerts for ranking changes.",
+    "settings": "Email and in-app settings are in <link>{{page}}</link>.",
+    "settingsFamily": "Family",
+    "settingsProfile": "Profile",
+    "measureAgain": {
+      "title": "Time to measure {{name}} again",
+      "body": "{{Possessive}} last height is from {{date}}. Kids grow; the card should too."
+    }
   }
 }

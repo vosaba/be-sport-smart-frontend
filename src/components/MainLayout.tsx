@@ -3,6 +3,7 @@ import Container from "@mui/material/Container";
 import { FC, lazy, ReactElement, Suspense } from "react";
 import { useLocation } from "react-router-dom";
 
+import { useNotificationsBell } from "../features/notifications";
 import { AppShell } from "../features/shell/AppShell";
 import { routes } from "../routes";
 
@@ -19,6 +20,8 @@ const DevRoutes = import.meta.env.DEV ? lazy(() => import("../dev/DevRoutes")) :
 
 const MainLayout: FC = (): ReactElement => {
   const { pathname } = useLocation();
+  // The bell and its panel for signed-in parents (G1-C7); undefined (no bell) for guests and staff.
+  const notifications = useNotificationsBell();
   const fullScreenPage = () => fullScreenPages.find((page) => page === pathname);
 
   if (DevRoutes && pathname.startsWith("/dev/")) {
@@ -39,7 +42,7 @@ const MainLayout: FC = (): ReactElement => {
   // Shell B (G1-C3) around every other page. The page area keeps today's container, so today's pages sit as before.
   return (
     <AuthProvider>
-      <AppShell>
+      <AppShell notifications={notifications}>
         <Grid
           container
           spacing={0}
