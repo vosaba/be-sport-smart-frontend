@@ -43,3 +43,23 @@ describe('age helpers', () => {
     expect(formulaAgeOn(2015, 5, dec5, ['11'])).toBeNull();
   });
 });
+
+// G1-C2's age examples (today 5 Dec 2026). Every case in age-cases.json runs above.
+describe('the scorecard age examples (G1-C2)', () => {
+  const dec5 = localDate('2026-12-05');
+
+  it.each([[2012, 3, 14], [2015, 8, 11], [2017, 1, 9], [2020, 3, 6]])('born %i-%i → %i', (year, month, age) => {
+    expect(ageOn(year, month, dec5)).toBe(age);
+  });
+
+  it('a birthday this month counts (from the 1st)', () => {
+    expect(ageOn(2014, 12, dec5)).toBe(12);
+    expect(ageOn(2014, 12, localDate('2026-12-01'))).toBe(12);
+    expect(ageOn(2014, 12, localDate('2026-11-30'))).toBe(11);
+  });
+
+  it('6 is under the first age option: not used for ranking', () => {
+    expect(isAgeOutOfRange(2020, 3, dec5)).toBe(true);
+    expect(isAgeOutOfRange(2015, 8, dec5)).toBe(false);
+  });
+});
