@@ -167,3 +167,10 @@ export function playsCatalogue(sports: readonly { key: string; positions: readon
   if (!sports) return null;
   return new Map(sports.map((s) => [s.key, s.positions.map((p) => p.key)]));
 }
+
+/** The fields that hold a problem now (top-level names), by the same rules as the form. C4's phone steps use it. */
+export function invalidFields(values: AthleteFormValues, options: SchemaOptions): Set<keyof AthleteFormValues> {
+  const result = athleteFormSchema(options).safeParse(values);
+  if (result.success) return new Set();
+  return new Set(result.error.issues.map((issue) => issue.path[0] as keyof AthleteFormValues));
+}

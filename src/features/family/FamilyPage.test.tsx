@@ -279,12 +279,17 @@ describe('states', () => {
     expect(screen.queryByRole('heading', { name: 'Name your first athlete' })).toBeNull();
   });
 
-  it('no athlete → “Name your first athlete”; its Add opens the athlete form', async () => {
+  it('no athlete → G4-C4’s first-athlete page: the form inline with the empty preview, no dialog', () => {
+    mockCommands({}); // the form loads the sport catalogue (the default handler answers it)
     renderFamily(familyOf([]));
     expect(screen.getByRole('heading', { level: 1, name: 'Name your first athlete' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'My athletes' })).toBeNull();
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Add athlete' }));
-    expect(editor.add).toHaveBeenCalledTimes(1);
+    const form = screen.getByRole('form', { name: 'Your first athlete' });
+    expect(within(form).getByRole('textbox', { name: 'Name' })).toBeInTheDocument();
+    expect(within(form).getByRole('button', { name: 'Save athlete' })).toBeDisabled();
+    expect(within(form).getByTestId('athlete-card-preview')).toHaveTextContent('Your athlete');
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(editor.add).not.toHaveBeenCalled();
   });
 });
 

@@ -3,7 +3,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { useCallback, useId } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { EmptyState, VhIcon } from '../../components/vh';
+import { VhIcon } from '../../components/vh';
 import { type AthleteView, MAX_ATHLETES } from '../../domain/athlete';
 import { pronounsFor } from '../../domain/pronouns';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
@@ -20,6 +20,7 @@ import { AddAthleteTile } from './AddAthleteTile';
 import { AthleteCard } from './AthleteCard';
 import { AthleteCardCompact } from './AthleteCardCompact';
 import { openAdd } from './athletes/athleteEditorStore';
+import { FirstAthletePage } from './athletes/FirstAthletePage';
 import { familySubtitle, showAddTile } from './familyCopy';
 import { AthleteCardActions, FamilyAccountSlot, FamilyCombineDaySlot, type FamilyLayout, SharedSportHints } from './familySlots';
 import { useAthleteCard } from './useAthleteCard';
@@ -32,7 +33,7 @@ const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
  * `/family` (G4-C5), Family A: one card per athlete with one next step each; with one athlete the same page is that
  * athlete's Profile (it stays on /family). Reads every athlete only through useFamilyResults(), in family order.
  * - GetAthletes failed → the Retry state (never the no-athlete page);
- * - no athlete → the first-athlete page (G4-C4 replaces FamilyEmpty with FirstAthletePage);
+ * - no athlete → the first-athlete page (G4-C4's FirstAthletePage: the form inline, then the account);
  * - one → the Profile layout; two or more → the Family layout.
  * Under the cards: the shared-sport hints (C6), Combine Day requests (G5), the account (C7): see familySlots.tsx.
  */
@@ -54,7 +55,7 @@ export function FamilyPage() {
 
   const layout: FamilyLayout = phone ? 'phone' : family.athletes.length === 1 ? 'profile' : 'family';
   let body;
-  if (family.athletes.length === 0) body = <FamilyEmpty onAdd={add} t={t} phone={phone} />;
+  if (family.athletes.length === 0) body = <FirstAthletePage />;
   else if (phone) body = <PhoneFamily family={family} onAdd={add} onOpenScorecard={openScorecard} t={t} />;
   else if (layout === 'profile') body = <ProfileLayout family={family} onAdd={add} onOpenScorecard={openScorecard} t={t} />;
   else body = <FamilyLayoutView family={family} onAdd={add} onOpenScorecard={openScorecard} t={t} />;
@@ -167,26 +168,6 @@ function PhoneFamily({ family, onAdd, onOpenScorecard, t }: LayoutProps) {
       <SharedSportHints athletes={athletes} resultsById={family.resultsById} layout="phone" />
       <FamilyCombineDaySlot layout="phone" />
       <FamilyAccountSlot layout="phone" />
-    </div>
-  );
-}
-
-/**
- * No athlete yet. Until G4-C4's FirstAthletePage lands (it replaces this, keeping the branch in FamilyPage), a plain
- * empty state whose "Add athlete" opens the athlete form (openAdd: the dialog serves it), and the account slot.
- */
-function FamilyEmpty({ onAdd, t, phone }: { onAdd: () => void; t: Translate; phone: boolean }) {
-  return (
-    <div className={phone ? 'fam-phone' : 'fam-pad'}>
-      <div className="fam-empty">
-        <EmptyState
-          titleAs="h1"
-          title={t('family.page.emptyTitle')}
-          text={t('family.page.emptyText')}
-          action={<Button variant="contained" color="primary" startIcon={<VhIcon name="plus" />} onClick={onAdd}>{t('family.page.add')}</Button>}
-        />
-      </div>
-      <FamilyAccountSlot layout="none" />
     </div>
   );
 }

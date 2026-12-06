@@ -1,8 +1,8 @@
-import { type ReactNode, useId } from 'react';
+import { type ReactNode, type RefObject, useId } from 'react';
 import { Controller, type FieldError, type UseFormReturn } from 'react-hook-form';
 import { Trans } from 'react-i18next';
 
-import { LetterPatch, SegmentedControl, Tag } from '../../../components/vh';
+import { LetterPatch, SegmentedControl, Tag, VhIcon } from '../../../components/vh';
 import { ageOn } from '../../../domain/age';
 import type { Gender } from '../../../domain/athlete';
 import { isoDate, shortDateYear } from '../../../domain/dates';
@@ -33,6 +33,11 @@ export interface AthleteFormProps {
   nameHint?: boolean;
   /** Add: the form note at the end ("Saving fills Event S…"). C4 replaces it with the preview note. */
   formNote?: boolean;
+  /**
+   * Edit: the birth hint's "Changing the birth date or gender re-ranks all {total} sports." (C3). Design B moves that
+   * sentence into the preview note, so the dialog with the preview passes false and the hint reads as on add.
+   */
+  rerankHint?: boolean;
   /** Fields to leave out (C4's steps and preview place some elsewhere, e.g. the colour under the card). */
   hide?: Partial<Record<'who' | 'plays' | 'colour' | 'consent', boolean>>;
   /** Drawn after the fields (edit: the delete section). */
@@ -48,7 +53,7 @@ const shown = (error: FieldError | undefined, touched: boolean | undefined, subm
  * preview column and first-athlete page can place them differently (`hide`).
  */
 export function AthleteForm({
-  form, mode, taken, catalogue, names, total, today, t, monthNames, consentGivenAt, nameHint = true, formNote = true, hide = {}, children,
+  form, mode, taken, catalogue, names, total, today, t, monthNames, consentGivenAt, nameHint = true, formNote = true, rerankHint = true, hide = {}, children,
 }: AthleteFormProps) {
   const id = useId();
   const { control, register, watch, formState } = form;
@@ -64,7 +69,7 @@ export function AthleteForm({
 
   let birthHint: string;
   if (age === null || birthError) birthHint = k('birth.hint');
-  else if (mode === 'add') birthHint = k('birth.ageAdd', { age });
+  else if (mode === 'add' || !rerankHint) birthHint = k('birth.ageAdd', { age });
   else birthHint = total ? k('birth.ageEdit', { age, total }) : k('birth.ageEditNoTotal', { age });
 
   const nameError = shown(errors.name, touchedFields.name, isSubmitted);
@@ -81,7 +86,7 @@ export function AthleteForm({
   const ids = {
     name: `${id}-name`, nameHint: `${id}-name-hint`, nameErr: `${id}-name-err`,
     birth: `${id}-birth`, birthHint: `${id}-birth-hint`, gender: `${id}-gender`, genderHint: `${id}-gender-hint`,
-    plays: `${id}-plays`, playsHint: `${id}-plays-hint`, colour: `${id}-colour`, colourHint: `${id}-colour-hint`,
+    plays: `${id}-plays`, playsHint: `${id}-plays-hint`,
   };
   const describe = (...list: (string | false | undefined)[]) => list.filter(Boolean).join(' ') || undefined;
 
@@ -142,15 +147,7 @@ export function AthleteForm({
         </div>
       )}
 
-      {!hide.colour && (
-        <div className="af-field">
-          <span className="af-label" id={ids.colour}>{k('colour.label')}</span>
-          <Controller control={control} name="colour" render={({ field }) => (
-            <ColourSwatches value={field.value} onChange={field.onChange} taken={taken} labelledBy={ids.colour} t={t} />
-          )} />
-          <span id={ids.colourHint} className="af-hint">{k('colour.hint')}</span>
-        </div>
-      )}
+      {!hide.colour && <ColourField form={form} taken={taken} t={t} />}
 
       {!hide.consent && mode === 'add' && (
         <div className="af-consent">
@@ -177,6 +174,23 @@ export function AthleteForm({
   );
 }
 
+/**
+ * "Colour": the six swatches and their hint. In the form (option A, the phone) or under the preview card (option B,
+ * hint "Picked on the card it marks.").
+ */
+export function ColourField({ form, taken, t, hint }: { form: UseFormReturn<AthleteFormValues>; taken: TakenColours; t: Translate; hint?: string }) {
+  const id = useId();
+  return (
+    <div className="af-field">
+      <span className="af-label" id={`${id}-colour`}>{t('family.athletes.colour.label')}</span>
+      <Controller control={form.control} name="colour" render={({ field }) => (
+        <ColourSwatches value={field.value} onChange={field.onChange} taken={taken} labelledBy={`${id}-colour`} t={t} />
+      )} />
+      <span className="af-hint">{hint ?? t('family.athletes.colour.hint')}</span>
+    </div>
+  );
+}
+
 /** "Saving fills Event S (age and gender) and earns Noah the S patch." (design A; C4 replaces it with the preview note). */
 export function FormNote({ name, t, className }: { name: string; t: Translate; className?: string }) {
   const trimmed = name.trim();
@@ -188,5 +202,15 @@ export function FormNote({ name, t, className }: { name: string; t: Translate; c
           values={{ name: trimmed }} components={{ b: <b /> }} />
       </span>
     </p>
+  );
+}
+
+/** A refused save: the server's message at the top of the form (focused, so it is read out). */
+export function ServerAlert({ message, alertRef }: { message: string | null; alertRef: RefObject<HTMLDivElement> }) {
+  if (!message) return null;
+  return (
+    <div className="af-alert" role="alert" tabIndex={-1} ref={alertRef}>
+      <VhIcon name="info" /><span>{message}</span>
+    </div>
   );
 }

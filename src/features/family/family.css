@@ -112,8 +112,6 @@
 .fam-mcard__nx svg { width: 16px; height: 16px; flex: none; }
 
 /* ---------- no athlete yet (until G4-C4's first-athlete page) ---------- */
-.fam-empty { display: grid; place-items: center; padding: 24px 0; }
-.fam-empty .vh-empty { max-width: 520px; }
 
 /* The shell's page area centres short pages vertically (MainLayout); Family starts at the top like the design. */
 .MuiContainer-root:has(> .vh-root.fam-page) { flex: 1 0 auto; }
