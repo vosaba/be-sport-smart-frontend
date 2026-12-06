@@ -39,6 +39,18 @@
 .demo__note { margin: 0 0 8px; color: var(--ink-2); }
 .demo__btn[aria-pressed="true"] { background: var(--navy-900); color: var(--cream-50); }
 .demo__btn { font: inherit; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--surface); min-height: 44px; cursor: pointer; }
+/* /dev/growth: wider like the Growth page; the overlay stand-in in the design's markup (p08 C .gc-over, C3's). */
+.demo--growth .demo__in { max-width: 1360px; }
+.demo__h2 { font-family: var(--font-display); font-weight: 400; font-size: 22px; margin: 12px 0 0; }
+.demo__empty { margin: 0; padding: 10px 14px; background: var(--surface); border: 1.5px dashed var(--line-strong); border-radius: 8px; }
+.demo__table caption { text-align: left; color: var(--ink-2); }
+.demo-over { display: flex; gap: 30px; align-items: flex-end; }
+.demo-over .k { display: flex; gap: 6px; align-items: center; font-family: var(--font-label); font-weight: 700; font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); }
+.demo-over .v { display: block; font-family: var(--font-num); font-weight: 700; font-size: 54px; line-height: 1; margin-top: 4px; }
+.demo-over .v.s { font-size: 30px; }
+.demo-over .v small { font-family: var(--font-label); font-size: 16px; letter-spacing: .04em; color: var(--ink-2); margin-left: 5px; }
+.demo-over .d { display: block; font-size: 13.5px; color: var(--ink-2); margin-top: 3px; }
+.demo-over .ab { font-family: var(--font-label); font-weight: 700; font-size: .46em; letter-spacing: .04em; color: var(--ink-2); margin-right: .4em; text-transform: uppercase; }
 @media (max-width: 600px) {
   .demo__dl { grid-template-columns: minmax(0, 1fr); }
   .demo { padding: 18px 12px 48px; }
