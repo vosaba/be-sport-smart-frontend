@@ -47,3 +47,13 @@ export interface ApiErrorBody {
   detail?: string;
   errorData?: Record<string, string> | null;
 }
+
+// Notifications (G5-C3; G5-C4's server source, settings card and unsubscribe page).
+export type GetNotificationsResponse = S['GetNotificationsResponse'];
+export type NotificationDto = S['NotificationDto'];
+export type MarkNotificationsReadRequest = S['MarkNotificationsReadRequest'];
+export type NotificationPreferencesDto = S['NotificationPreferencesDto'];
+export type ChannelPreferencesDto = S['ChannelPreferencesDto'];
+export type UpdateNotificationPreferencesRequest = S['UpdateNotificationPreferencesRequest'];
+export type UnsubscribeEmailRequest = S['UnsubscribeEmailRequest'];
+export type UnsubscribeEmailResponse = S['UnsubscribeEmailResponse'];

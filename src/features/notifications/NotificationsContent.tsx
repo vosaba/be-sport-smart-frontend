@@ -113,9 +113,9 @@ export function NotificationsContent(props: NotificationsContentProps) {
         {!phone && NOTIFICATION_SETTINGS_READY && (
           <>
             {' '}
-            <Trans t={t} i18nKey="notifications.settings"
-              values={{ page: oneAthlete ? t('notifications.settingsProfile') : t('notifications.settingsFamily') }}
-              components={{ link: <RouterLink to={`${routes.family}#notifications`} onClick={onClose} /> }} />
+            {/* Not <link>: Trans parses that as HTML's empty link element, leaving the name outside the anchor. */}
+            <Trans t={t} i18nKey={oneAthlete ? 'notifications.settingsProfile' : 'notifications.settingsFamily'}
+              components={{ settings: <RouterLink to={`${routes.family}#notifications`} onClick={onClose} /> }} />
           </>
         )}
       </p>

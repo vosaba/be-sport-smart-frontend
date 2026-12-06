@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
@@ -8,20 +8,23 @@ import type { AthleteSummaryDto } from '../../api/types';
 import { resetClock, setClock } from '../../domain/clock';
 import { AthleteSync } from '../../routing/AthleteSync';
 import { useAthleteStore } from '../../stores/AthleteStore';
-import { httpError, mockCommands } from '../../test/apiMock';
+import { bodiesFor, httpError, mockCommands } from '../../test/apiMock';
 import { athletesResponse, ava, evaluationResponse, leo, mia, valuesResponse } from '../../test/athleteFixtures';
 import i18nForTests from '../../test/i18nForTests';
 import { setAccount, type TestAccount } from '../../test/sessions';
 import { openEntrySlip } from '../scorecard/entrySlipStore';
 import { AppShell } from '../shell/AppShell';
 
-import { notificationReadStorageKey, useNotificationsStore } from './notificationsStore';
+import { useNotificationsStore } from './notificationsStore';
+import { resetServerSource } from './serverSource';
 import { DEFAULT_NOTIFICATION_SOURCES } from './sources';
 import { useNotificationsBell } from './useNotificationsBell';
 
-// The bell and its panel inside shell B (G1-C7), against a mocked API and a fixed clock (5 Dec 2026). Fixtures:
-// Ava's last height 5 Sep (due), Leo's and Mia's 12 Sep (not due). The entry slip itself is G1-C5's; here we check
-// that "measure again" asks for Ava's Height slip after switching to her on /scorecard.
+// The bell and its panel inside shell B (G1-C7), against a mocked API and a fixed clock (5 Dec 2026), with the
+// sources the app registers: since G5-C4 the server's (GetNotifications; a small fake server below keeps read state).
+// Fixtures: Ava's last height 5 Sep (due 4 Dec: the server has her MeasureAgain item), Leo's and Mia's 12 Sep (not
+// due). The entry slip itself is G1-C5's; here we check that "measure again" asks for Ava's Height slip after
+// switching to her on /scorecard.
 
 vi.mock('../scorecard/entrySlipStore', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../scorecard/entrySlipStore')>();
@@ -51,11 +54,36 @@ function setPhone(phone: boolean) {
   })) as unknown as typeof window.matchMedia;
 }
 
-const api = (athletes: AthleteSummaryDto[] = [leo, mia, ava], remeasureAfterDays = 90) => mockCommands({
-  'athletes/getAthletes': () => athletesResponse(athletes, remeasureAfterDays),
-  'athletes/getAthleteValues': (b) => valuesResponse(b.athleteId as string),
-  'athletes/evaluateAthlete': (b) => evaluationResponse(b.athleteId as string),
+/** What G5-C3's MeasureAgainJob wrote for Ava (due 4 Dec, the job ran on 5 Dec). */
+const avaMeasureAgain = () => ({
+  id: 'n-ava', key: 'measure-again:ava-id:2026-09-05', type: 'MeasureAgain', kind: 'measureAgain', category: 'MeasureAgain',
+  athleteId: 'ava-id', createdAt: '2026-12-05T14:00:05Z', read: false, data: { lastMeasuredOn: '2026-09-05', dueOn: '2026-12-04' },
 });
+type FakeItem = ReturnType<typeof avaMeasureAgain>;
+/** The fake server's notifications and read state (it outlives a "reload"). */
+const server = { items: [] as FakeItem[], fail: false };
+
+const notificationHandlers = {
+  'notifications/getNotifications': () => {
+    if (server.fail) throw httpError(500);
+    return { unreadCount: server.items.filter((i) => !i.read).length, items: server.items.map((i) => ({ ...i })) };
+  },
+  'notifications/markNotificationsRead': (b: Record<string, unknown>) => {
+    const keys = (b.keys as string[] | undefined) ?? [];
+    server.items = server.items.map((i) => (keys.length === 0 || keys.includes(i.key) ? { ...i, read: true } : i));
+    return undefined;
+  },
+};
+
+const api = (athletes: AthleteSummaryDto[] = [leo, mia, ava], remeasureAfterDays = 90) => {
+  server.items = athletes.includes(ava) ? [avaMeasureAgain()] : [];
+  return mockCommands({
+    'athletes/getAthletes': () => athletesResponse(athletes, remeasureAfterDays),
+    'athletes/getAthleteValues': (b) => valuesResponse(b.athleteId as string),
+    'athletes/evaluateAthlete': (b) => evaluationResponse(b.athleteId as string),
+    ...notificationHandlers,
+  });
+};
 
 function renderAt(path = '/scorecard', account: TestAccount = 'parent') {
   setAccount(account);
@@ -76,6 +104,9 @@ beforeEach(() => {
   setPhone(false);
   useNotificationsStore.getState().stop();
   useNotificationsStore.getState().setSources(DEFAULT_NOTIFICATION_SOURCES);
+  resetServerSource();
+  server.items = [];
+  server.fail = false;
   vi.mocked(openEntrySlip).mockClear();
 });
 afterEach(() => {
@@ -96,6 +127,17 @@ describe('the bell', () => {
     api([leo, mia]);
     renderAt();
     expect(await findBell('Notifications')).toHaveTextContent('');
+  });
+
+  it('guests and staff: GetNotifications is never called (G5-C4)', async () => {
+    const spy = api();
+    renderAt('/scorecard', 'guest');
+    expect(await screen.findByRole('link', { name: 'Sign in' })).toBeInTheDocument();
+    cleanup();
+    renderAt('/sport-score-data', 'staff');
+    await act(() => new Promise((resolve) => setTimeout(resolve, 20)));
+    expect(bodiesFor(spy, 'notifications/getNotifications')).toEqual([]);
+    expect(useNotificationsStore.getState().status).toBe('idle');
   });
 
   it('no bell for guests and staff', async () => {
@@ -123,9 +165,9 @@ describe('the panel (desktop)', () => {
     expect(within(item).getByText('Fri')).toHaveAttribute('dateTime', '2026-12-04'); // due 4 Dec, a Friday
     expect(within(dialog).queryByRole('region', { name: 'Leo' })).toBeNull();
     expect(dialog).toHaveTextContent('Tapping one switches to that athlete. No alerts for ranking changes: they would only echo what you typed.');
-    // The settings sentence and its link wait for G5-C4's settings card (README decision 9).
-    expect(dialog).not.toHaveTextContent('Email and in-app settings');
-    expect(within(dialog).queryByRole('link')).toBeNull();
+    // The settings sentence and its link, since G5-C4 shows the settings card (README decision 9).
+    expect(dialog).toHaveTextContent('Email and in-app settings are in Family.');
+    expect(within(dialog).getByRole('link', { name: 'Family' })).toHaveAttribute('href', '/family#notifications');
   });
 
   it('tapping Ava\'s item: marks it read, switches to Ava ("Now showing Ava"), goes to /scorecard and opens her Height slip', async () => {
@@ -144,8 +186,8 @@ describe('the panel (desktop)', () => {
     expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument();
   });
 
-  it('Mark all read: the count goes to 0, "You\'re all caught up", and it survives a reload', async () => {
-    api();
+  it('Mark all read: the count goes to 0, "You\'re all caught up", and it survives a reload (read state on the server)', async () => {
+    const spy = api();
     const view = renderAt();
     const user = userEvent.setup();
     await user.click(await findBell('Notifications, 1 new'));
@@ -156,7 +198,8 @@ describe('the panel (desktop)', () => {
     expect(panel()).toHaveFocus();
     await user.keyboard('{Escape}');
     expect(screen.getByRole('button', { name: 'Notifications' })).toBeInTheDocument();
-    expect(localStorage.getItem(notificationReadStorageKey('parent-a'))).toContain('measure-again:ava-id:2026-09-05');
+    await waitFor(() => expect(bodiesFor(spy, 'notifications/markNotificationsRead')).toEqual([{ ids: [], keys: [] }]));
+    expect(server.items[0].read).toBe(true);
 
     // Reload: a fresh app on the same device.
     view.unmount();
@@ -178,11 +221,13 @@ describe('the panel (desktop)', () => {
 
   it('failed (the athlete list did not load): "Couldn\'t load notifications." and Try again, which loads it again', async () => {
     let fail = true;
+    server.items = [avaMeasureAgain()];
     const spy = mockCommands({
       'athletes/getAthletes': () => {
         if (fail) throw httpError(500);
         return athletesResponse([leo, mia, ava]);
       },
+      ...notificationHandlers,
     });
     renderAt();
     const user = userEvent.setup();
@@ -201,10 +246,8 @@ describe('the panel (desktop)', () => {
     renderAt();
     const user = userEvent.setup();
     await user.click(await findBell('Notifications, 1 new'));
-    act(() => useNotificationsStore.getState().setSources([
-      ...DEFAULT_NOTIFICATION_SOURCES,
-      { id: 'server', load: () => Promise.reject(new Error('offline')) },
-    ]));
+    server.fail = true;
+    await act(() => useNotificationsStore.getState().refresh());
     const alert = await within(panel()).findByRole('alert');
     expect(alert).toHaveTextContent('Couldn’t load new notifications. These are the last ones we had.');
     expect(within(alert).getByRole('button', { name: 'Retry' })).toBeInTheDocument();

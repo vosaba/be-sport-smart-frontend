@@ -3,6 +3,7 @@
 import { useAccountStore } from '../../../stores/AccountStore';
 import { useAthleteStore } from '../../../stores/AthleteStore';
 import { useUserStore } from '../../../stores/UserStore';
+import { useNotificationPreferencesStore } from '../../notifications/notificationPreferencesStore';
 import { useNotificationsStore } from '../../notifications/notificationsStore';
 import { clearPendingStamps } from '../../scorecard/pendingStampsStore';
 
@@ -32,6 +33,7 @@ export function forgetDeletedAccount(): void {
   const { userId } = useUserStore.getState();
   clearPendingStamps();
   useNotificationsStore.getState().stop();
+  useNotificationPreferencesStore.getState().reset();
   clearParentDeviceKeys(userId);
   useAccountStore.getState().reset();
   useAthleteStore.getState().reset();

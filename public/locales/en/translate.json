@@ -598,9 +598,32 @@
     },
     "note": "Tapping one switches to that athlete. No alerts for ranking changes: they would only echo what you typed.",
     "noteShort": "Tapping one switches to that athlete. No alerts for ranking changes.",
-    "settings": "Email and in-app settings are in <link>{{page}}</link>.",
-    "settingsFamily": "Family",
-    "settingsProfile": "Profile",
+    "settingsFamily": "Email and in-app settings are in <settings>Family</settings>.",
+    "settingsProfile": "Email and in-app settings are in <settings>Profile</settings>.",
+    "combineDayRequested": {
+      "title": "Combine Day request received",
+      "body": "We’ll contact you within 2 days."
+    },
+    "combineDayConfirmed": {
+      "title": "Combine Day confirmed",
+      "body": "{{date}}, {{time}} · {{place}}"
+    },
+    "combineDayMoved": {
+      "title": "Combine Day moved",
+      "body": "New date: {{date}}, {{time}} · {{place}}"
+    },
+    "combineDayCancelled": {
+      "title": "Combine Day cancelled",
+      "body": "You can request it again any time."
+    },
+    "combineDayReminder": {
+      "title": "Combine Day is tomorrow",
+      "body": "{{time}} · {{place}}. What to bring is on the ticket."
+    },
+    "combineDayResultsIn": {
+      "title": "{{name}}’s results are in",
+      "body": "Shuttle run, throw and kick are on {{possessive}} card."
+    },
     "measureAgain": {
       "title": "Time to measure {{name}} again",
       "body": "{{Possessive}} last height is from {{date}}. Kids grow; the card should too."
@@ -886,6 +909,12 @@
       },
       "rows": {
         "profile": "Profile",
+        "notifications": "Notifications",
+        "notificationsSummary": "In app: {{inApp}} · Email: {{email}}",
+        "notificationsAll": "all",
+        "notificationsNone": "off",
+        "notificationsCombineDay": "Combine Day",
+        "notificationsMeasureAgain": "measure again",
         "privacy": "Privacy & data",
         "privacySub": "Download · delete · notices",
         "signOut": "Sign out"
@@ -902,6 +931,22 @@
         "offline": "Couldn’t reach Be Sport Smart. Check the connection and try again.",
         "unauthorized": "You were signed out. Sign in again, then try once more.",
         "server": "Something went wrong on our side. Try again."
+      },
+      "notifications": {
+        "title": "Notifications",
+        "inApp": "In app",
+        "email": "Email",
+        "combineDay": "Combine Day",
+        "combineDaySub": "request, reminder, results",
+        "measureAgain": "Time to measure again",
+        "measureAgainSub": "every few months, per athlete",
+        "switchInApp": "{{category}}, in the app",
+        "switchEmail": "{{category}}, by email",
+        "fine": "No alerts for ranking changes: they would only echo what you typed.",
+        "loading": "Loading your settings",
+        "loadFailed": "Couldn’t load your settings.",
+        "retry": "Try again",
+        "saveFailed": "Couldn’t save the setting."
       }
     }
   },
@@ -1096,5 +1141,26 @@
       "toScorecard": "Open {{name}}’s scorecard",
       "toScorecardNoName": "Open the scorecard"
     }
+  },
+  "unsubscribe": {
+    "home": "Be Sport Smart, home",
+    "working": "Turning these emails off…",
+    "doneTitle": "Done.",
+    "done": {
+      "measureAgain": "No more “Time to measure again” emails. Change this any time on your Family page.",
+      "combineDay": "No more Combine Day emails. Change this any time on your Family page.",
+      "other": "No more of these emails. Change this any time on your Family page."
+    },
+    "expiredTitle": "This link has expired.",
+    "expired": "Unsubscribe links work for 6 months. You can still turn emails off on your Family page, under Notifications.",
+    "offlineTitle": "Couldn’t reach Be Sport Smart.",
+    "offline": "Check the connection and try again.",
+    "rateLimitedTitle": "Too many tries.",
+    "rateLimited": "Wait a minute, then try again.",
+    "serverTitle": "Something went wrong on our side.",
+    "server": "Your emails are unchanged. Try again in a moment.",
+    "retry": "Try again",
+    "toFamily": "Go to the Family page",
+    "signIn": "Sign in"
   }
 }

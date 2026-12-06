@@ -9,6 +9,7 @@ import { create } from 'zustand';
 import type { Athlete } from '../../domain/athlete';
 
 import { DEFAULT_NOTIFICATION_SOURCES } from './sources';
+import { notificationReadStorageKey } from './storageKeys';
 import { itemDay } from './timeLabel';
 import type { NotificationContext, NotificationItem, NotificationSource, SourceItem } from './types';
 
@@ -50,12 +51,11 @@ type Actions = {
 
 export type NotificationsStore = State & Actions;
 
-const READ_KEY = 'bss.notifications.read.';
 /** Device-kept read ids are capped; the oldest go first. */
 export const MAX_READ_IDS = 200;
 
-/** The per-parent localStorage key of the device-kept read ids. G5-C4 hands these over to the server once. */
-export const notificationReadStorageKey = (parentUserId: string): string => `${READ_KEY}${parentUserId}`;
+/** The per-parent localStorage key of the device-kept read ids (G5-C4's server source hands these over once). */
+export { notificationReadStorageKey };
 
 function readStoredIds(parentUserId: string): string[] {
   try {

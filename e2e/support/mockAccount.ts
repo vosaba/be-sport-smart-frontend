@@ -13,7 +13,11 @@ export const EMAIL = 'dana@parker.test'
 
 export type MockAccount =
   | { kind: 'guest' }
-  | { kind: 'parent'; athletes: AthleteSummaryDto[]; selected?: string; admin?: boolean; failAthletes?: boolean; holdAthletes?: boolean }
+  | {
+    kind: 'parent'; athletes: AthleteSummaryDto[]; selected?: string; admin?: boolean; failAthletes?: boolean; holdAthletes?: boolean
+    /** G5-C4: what GetNotifications answers (NotificationDto shape); none by default. */
+    notifications?: unknown[]
+  }
   | { kind: 'staff' }
 
 /** More made-up athletes after the Parker three, for the pill and sheet. */
@@ -58,6 +62,18 @@ export async function mockAccount(page: Page, account: MockAccount): Promise<voi
     route.fulfill(json(valuesResponse(route.request().postDataJSON()?.athleteId))))
   await page.route('**/api/v1/athletes/evaluateAthlete', (route) =>
     route.fulfill(json(evaluationResponse(route.request().postDataJSON()?.athleteId))))
+  // G5-C4: the bell's server items and the Family notification settings (the server's defaults; changes are kept).
+  const notifications = account.notifications ?? []
+  await page.route('**/api/v1/notifications/getNotifications', (route) =>
+    route.fulfill(json({ unreadCount: notifications.length, items: notifications })))
+  await page.route('**/api/v1/notifications/markNotificationsRead', (route) => route.fulfill({ status: 204, body: '' }))
+  const preferences = { combineDay: { inApp: true, email: true }, measureAgain: { inApp: true, email: false } }
+  await page.route('**/api/v1/notifications/getNotificationPreferences', (route) => route.fulfill(json(preferences)))
+  await page.route('**/api/v1/notifications/updateNotificationPreferences', (route) => {
+    const body = (route.request().postDataJSON() ?? {}) as Record<string, Record<string, boolean>>
+    for (const key of ['combineDay', 'measureAgain'] as const) Object.assign(preferences[key], body[key] ?? {})
+    return route.fulfill(json(preferences))
+  })
 }
 
 /** Pixels the page scrolls sideways (0 when nothing does). */

@@ -16,6 +16,7 @@ import { rankedFor } from '../../test/catalogueFixture';
 import i18nForTests from '../../test/i18nForTests';
 import { setAccount, startParentSession } from '../../test/sessions';
 import { NO_COMBINE_DAY, type CombineDayStatus } from '../combine-day/combineDayStatus';
+import { useNotificationPreferencesStore } from '../notifications/notificationPreferencesStore';
 import { AVA, AVA_LATEST, DESIGN_MEASURES, LEO, LEO_LATEST, MIA, MIA_LATEST, results } from '../scorecard/__fixtures__/designStates';
 import { AppShell } from '../shell/AppShell';
 
@@ -390,38 +391,43 @@ describe('the account (G4-C7)', () => {
   const DANA = { email: 'dana@parker.test', displayName: 'Dana Parker', hasPassword: true, isAdmin: false };
   beforeEach(() => {
     useAccountStore.getState().reset();
+    useNotificationPreferencesStore.getState().reset();
     setAccount('parent');
-    mockCommands({ 'identity/getAccount': () => DANA });
+    mockCommands({
+      'identity/getAccount': () => DANA,
+      'notifications/getNotificationPreferences': () => ({ combineDay: { inApp: true, email: true }, measureAgain: { inApp: true, email: false } }),
+    });
   });
   afterEach(() => vi.restoreAllMocks());
 
   const accountCards = () => screen.getAllByRole('region').filter((r) => r.classList.contains('acc-card'));
 
-  it('Family: h2 "Account" under the cards, then Profile, Privacy & data and Sign out in one row', async () => {
+  it('Family: h2 "Account" under the cards, then Profile, Notifications, Privacy & data and Sign out in one row', async () => {
     renderFamily();
     const heading = screen.getByRole('heading', { level: 2, name: 'Account' });
     const grid = screen.getByRole('list', { name: 'Athlete cards' });
     expect(grid.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(await screen.findByText('Dana Parker')).toBeInTheDocument();
     expect(accountCards().map((c) => c.getAttribute('aria-labelledby') && within(c).getByRole('heading', { level: 3 }).textContent))
-      .toEqual(['Profile', 'Privacy & data', 'Sign out']);
-    expect(screen.queryByRole('switch')).toBeNull();
+      .toEqual(['Profile', 'Notifications', 'Privacy & data', 'Sign out']);
+    // G5-C4 wired the settings card (README decision 9): its four switches.
+    expect(await screen.findAllByRole('switch')).toHaveLength(4);
   });
 
   it('Profile: the account sits in the right column, above "Another athlete in the family?"', async () => {
     renderFamily(familyOf([MIA]));
     const side = document.querySelector('.fam-pgrid__side') as HTMLElement;
     expect(await within(side).findByText('Dana Parker')).toBeInTheDocument();
-    expect(within(side).getAllByRole('region').filter((r) => r.classList.contains('acc-card'))).toHaveLength(3);
+    expect(within(side).getAllByRole('region').filter((r) => r.classList.contains('acc-card'))).toHaveLength(4);
     const quiet = within(side).getByText('Another athlete in the family?');
     expect(within(side).getByRole('region', { name: 'Sign out' }).compareDocumentPosition(quiet) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('no athlete: Profile, Privacy & data and Sign out under "Name your first athlete"', async () => {
+  it('no athlete: Profile, Notifications, Privacy & data and Sign out under "Name your first athlete"', async () => {
     renderFamily(familyOf([]));
     expect(screen.getByRole('heading', { level: 1, name: 'Name your first athlete' })).toBeInTheDocument();
     expect(await screen.findByText('Dana Parker')).toBeInTheDocument();
-    expect(accountCards()).toHaveLength(3);
+    expect(accountCards()).toHaveLength(4);
     expect(screen.getByRole('button', { name: 'Delete account and all cards' })).toBeInTheDocument();
   });
 
@@ -429,6 +435,7 @@ describe('the account (G4-C7)', () => {
     setPhone(true);
     renderFamily();
     expect(await screen.findByRole('button', { name: 'Profile Dana Parker · dana@parker.test' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Notifications In app: all · Email: Combine Day' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Privacy & data Download · delete · notices' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
   });
@@ -436,14 +443,18 @@ describe('the account (G4-C7)', () => {
   it('keyboard: after the cards, every account control in order', async () => {
     renderFamily();
     await screen.findByText('Dana Parker');
+    await screen.findAllByRole('switch');
     const scorecards = screen.getAllByRole('button', { name: /’s scorecard$/ });
     scorecards[scorecards.length - 1].focus();
     const user = userEvent.setup();
     const names: string[] = [];
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 11; i++) {
       await user.tab();
-      names.push((document.activeElement as HTMLElement).textContent?.trim() ?? '');
+      const el = document.activeElement as HTMLElement;
+      names.push(el.getAttribute('aria-label') ?? el.textContent?.trim() ?? '');
     }
-    expect(names).toEqual(['Edit profile', 'Change password', 'Download my data', 'Privacy notice', 'Terms', 'Delete account and all cards', 'Sign out']);
+    expect(names).toEqual(['Edit profile', 'Change password',
+      'Combine Day, in the app', 'Combine Day, by email', 'Time to measure again, in the app', 'Time to measure again, by email',
+      'Download my data', 'Privacy notice', 'Terms', 'Delete account and all cards', 'Sign out']);
   });
 });

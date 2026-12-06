@@ -13,6 +13,7 @@ import { bodiesFor, httpError, mockCommands, networkError, type CommandHandler }
 import i18nForTests from '../../../test/i18nForTests';
 import { setAccount } from '../../../test/sessions';
 import { VhThemeProvider } from '../../../theme/vh/VhThemeProvider';
+import { useNotificationPreferencesStore } from '../../notifications/notificationPreferencesStore';
 import { AVA, LEO, MIA } from '../../scorecard/__fixtures__/designStates';
 import { bindPendingStamps, pendingStorageKey, resetPendingStamps, usePendingStampsStore } from '../../scorecard/pendingStampsStore';
 import { dismissEditorToast, useAthleteEditorStore } from '../athletes/athleteEditorStore';
@@ -66,6 +67,7 @@ function mockApi(handlers: Record<string, CommandHandler> = {}) {
   api = mockCommands({
     'identity/getAccount': () => DANA,
     'identity/signOut': () => ({}),
+    'notifications/getNotificationPreferences': () => ({ combineDay: { inApp: true, email: true }, measureAgain: { inApp: true, email: false } }),
     ...handlers,
   });
   return api;
@@ -103,6 +105,7 @@ beforeEach(() => {
   localStorage.clear();
   resetPendingStamps();
   useAccountStore.getState().reset();
+  useNotificationPreferencesStore.getState().reset();
   setAccount('parent');
   dismissEditorToast();
 });
@@ -114,7 +117,7 @@ afterEach(() => {
 });
 
 describe('the cards', () => {
-  it('renders Profile, Privacy & data and Sign out from the account; no Notifications card until G5-C4', async () => {
+  it('renders Profile, Notifications, Privacy & data and Sign out from the account', async () => {
     mockApi();
     renderAccount();
     expect(screen.getByRole('heading', { level: 2, name: 'Account' })).toBeVisible();
@@ -135,10 +138,11 @@ describe('the cards', () => {
     expect(within(card('Sign out')).getByText('Signed in as dana@parker.test on this device.')).toBeInTheDocument();
     expect(within(card('Sign out')).getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
 
-    // Three cards in the grid, no switch anywhere (README decision 9).
-    expect(document.querySelectorAll('.acc-grid > .acc-card')).toHaveLength(3);
-    expect(screen.queryByRole('region', { name: 'Notifications' })).toBeNull();
-    expect(screen.queryByRole('switch')).toBeNull();
+    // Four cards in the grid since G5-C4 wired the Notifications card (README decision 9); it is the second.
+    expect(await within(card('Notifications')).findAllByRole('switch')).toHaveLength(4);
+    expect([...document.querySelectorAll('.acc-grid > .acc-card')].map((c) => c.querySelector('h3')?.textContent))
+      .toEqual(['Profile', 'Notifications', 'Privacy & data', 'Sign out']);
+    expect(document.querySelector('.acc-grid')).toHaveClass('acc-grid--four');
   });
 
   it('no name: the email is the big line, shown once', async () => {
@@ -570,15 +574,15 @@ describe('Sign out', () => {
 describe('phone rows', () => {
   beforeEach(() => setPhone(true));
 
-  it('Profile, Privacy & data and Sign out rows; no Notifications row until G5-C4', async () => {
+  it('Profile, Notifications, Privacy & data and Sign out rows', async () => {
     mockApi();
     renderAccount('phone');
     expect(screen.getByRole('heading', { level: 2, name: 'Account' })).toBeVisible();
     expect(await screen.findByRole('button', { name: 'Profile Dana Parker · dana@parker.test' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Privacy & data Download · delete · notices' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Notifications/ })).toBeNull();
-    expect(document.querySelectorAll('.acc-rowbtn')).toHaveLength(3);
+    expect(await screen.findByRole('button', { name: 'Notifications In app: all · Email: Combine Day' })).toBeInTheDocument();
+    expect([...document.querySelectorAll('.acc-rowbtn b')].map((b) => b.textContent)).toEqual(['Profile', 'Notifications', 'Privacy & data', 'Sign out']);
   });
 
   it('no name: the Profile row shows the email only', async () => {

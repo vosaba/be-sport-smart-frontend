@@ -9,6 +9,8 @@ import { accountService, toAccountError } from '../../../services/account-servic
 import { useAccountStore } from '../../../stores/AccountStore';
 import { useFamilyResults } from '../../../stores/athleteSource';
 import { useUserStore } from '../../../stores/UserStore';
+import { useNotificationPreferencesStore } from '../../notifications/notificationPreferencesStore';
+import { NOTIFICATION_SETTINGS_READY } from '../../notifications/sources';
 import { usePendingStampCount } from '../../scorecard/pendingStampsStore';
 import type { Translate } from '../../scorecard/translate';
 import { PHONE_QUERY } from '../../shell/useShell';
@@ -22,6 +24,8 @@ import { forgetDeletedAccount } from './accountSession';
 import { ChangePasswordDialog } from './ChangePasswordDialog';
 import { DeleteAccountDialog } from './DeleteAccountDialog';
 import { EditProfileDialog } from './EditProfileDialog';
+import { NotificationsCard } from './NotificationsCard';
+import { notificationsSummary } from './notificationsSummary';
 import { PrivacyDataCard } from './PrivacyDataCard';
 import { ProfileCard } from './ProfileCard';
 import { SignOutCard } from './SignOutCard';
@@ -38,8 +42,8 @@ type Dialog = 'edit' | 'password' | 'delete' | 'signOut' | null;
  * data and Sign out, in one row ('family', and the no-athlete page), a 2 × 2 grid beside the card ('profile'), or rows
  * that open full-screen sheets ('phone', and the no-athlete page on a phone).
  *
- * The Notifications card is G5-C4's: until it is wired the grid holds three cards and no switch is drawn (README
- * decision 9). No admin link here: admin links live in the bar (G1-C3).
+ * The Notifications card (G5-C4) is the second card, and the phone's second row; NOTIFICATION_SETTINGS_READY hid it
+ * until it was wired (README decision 9). No admin link here: admin links live in the bar (G1-C3).
  */
 export function AccountSection({ layout }: { layout: AccountLayout }) {
   const { t: ts } = useStaticTranslation();
@@ -54,6 +58,8 @@ export function AccountSection({ layout }: { layout: AccountLayout }) {
   const userEmail = useUserStore((s) => s.userEmail);
   const account = useAccountStore((s) => (s.userId === (userId ?? null) ? s.account : null));
   const status = useAccountStore((s) => s.status);
+  const notificationPrefs = useNotificationPreferencesStore();
+  const preferences = notificationPrefs.userId === (userId ?? null) ? notificationPrefs.preferences : null;
   const family = useFamilyResults();
   const pending = usePendingStampCount();
   const signOut = useSignOut();
@@ -66,6 +72,7 @@ export function AccountSection({ layout }: { layout: AccountLayout }) {
 
   useEffect(() => {
     if (userId) void useAccountStore.getState().ensureLoaded(userId);
+    if (userId && NOTIFICATION_SETTINGS_READY) void useNotificationPreferencesStore.getState().ensureLoaded(userId);
   }, [userId]);
 
   const email = account?.email ?? userEmail ?? '';
@@ -122,17 +129,26 @@ export function AccountSection({ layout }: { layout: AccountLayout }) {
       canDelete={!!account} onDelete={() => setDialog('delete')} />
   );
 
+  const notifications = (bare: boolean) => (
+    <NotificationsCard bare={bare} t={t}
+      preferences={preferences}
+      status={notificationPrefs.status} saveFailed={notificationPrefs.saveFailed}
+      onChange={(category, channel, value) => void notificationPrefs.setPreference(category, channel, value)}
+      onRetry={() => void notificationPrefs.reload()} />
+  );
+
   const profileLine = account ? [account.displayName, account.email].filter(Boolean).join(' · ') : '';
 
   return (
     <section className={`acc acc--${phone ? 'phone' : layout}`} aria-labelledby={headingId}>
       <h2 id={headingId} className={layout === 'profile' ? 'fam-sr' : phone ? 'acc-h2 acc-h2--phone' : 'acc-h2'}>{k('title')}</h2>
       {phone ? (
-        <AccountRows profileLine={profileLine} onOpen={setSheet} onSignOut={startSignOut} signingOut={signingOut} t={t} />
+        <AccountRows profileLine={profileLine} onOpen={setSheet} onSignOut={startSignOut} signingOut={signingOut} t={t}
+          notificationsLine={NOTIFICATION_SETTINGS_READY ? notificationsSummary(preferences, t) : null} />
       ) : (
-        <div className={layout === 'profile' ? 'acc-grid acc-grid--two' : 'acc-grid'}>
+        <div className={layout === 'profile' ? 'acc-grid acc-grid--two' : NOTIFICATION_SETTINGS_READY ? 'acc-grid acc-grid--four' : 'acc-grid'}>
           {profile(false)}
-          {/* G5-C4: the Notifications card goes here (second), with its props; hidden until then. */}
+          {NOTIFICATION_SETTINGS_READY && notifications(false)}
           {privacy(false)}
           <SignOutCard email={email} busy={signingOut} onSignOut={startSignOut} t={t} />
         </div>
@@ -140,6 +156,9 @@ export function AccountSection({ layout }: { layout: AccountLayout }) {
 
       {sheet === 'profile' && (
         <AccountSheetFrame title={k('rows.profile')} onClose={() => setSheet(null)} closeLabel={k('close')}>{profile(true)}</AccountSheetFrame>
+      )}
+      {sheet === 'notifications' && (
+        <AccountSheetFrame title={k('rows.notifications')} onClose={() => setSheet(null)} closeLabel={k('close')}>{notifications(true)}</AccountSheetFrame>
       )}
       {sheet === 'privacy' && (
         <AccountSheetFrame title={k('rows.privacy')} onClose={() => setSheet(null)} closeLabel={k('close')}>{privacy(true)}</AccountSheetFrame>

@@ -12,7 +12,7 @@ import MainRoutes from "./MainRoutes";
 
 import "../styles/global.css"
 
-const fullScreenPages: string[] = [routes.signIn, routes.signUp];
+const fullScreenPages: string[] = [routes.signIn, routes.signUp, routes.unsubscribe];
 
 // Development-only pages (/dev/components, the Varsity Heritage component demo). import.meta.env.DEV is false in
 // production builds, so the import below is dropped from the bundle.

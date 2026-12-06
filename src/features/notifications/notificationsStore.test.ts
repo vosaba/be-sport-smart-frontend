@@ -11,7 +11,6 @@ import { measureAgainSource } from './measureAgainSource';
 import {
   groupByAthlete, MAX_READ_IDS, notificationReadStorageKey, selectUnreadCount, useNotificationsStore,
 } from './notificationsStore';
-import { DEFAULT_NOTIFICATION_SOURCES } from './sources';
 import type { NotificationContext, NotificationSource, SourceItem } from './types';
 
 const TODAY = new Date(2026, 11, 5, 12);
@@ -42,14 +41,18 @@ function serverLike(items: SourceItem[]) {
   return source;
 }
 
+// G1's store with G1's client source (device-kept read state). The app registers G5-C4's server source instead
+// (sources.ts; serverSource.test.ts); the store's contract is the same.
+const G1_SOURCES = [measureAgainSource];
+
 beforeEach(() => {
   localStorage.clear();
   store().stop();
-  store().setSources(DEFAULT_NOTIFICATION_SOURCES);
+  store().setSources(G1_SOURCES);
 });
 afterEach(() => {
   store().stop();
-  store().setSources(DEFAULT_NOTIFICATION_SOURCES);
+  store().setSources(G1_SOURCES);
 });
 
 describe('notifications store, with G1\'s measure-again source', () => {

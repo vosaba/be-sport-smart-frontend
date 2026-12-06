@@ -70,16 +70,16 @@ const card = (page: Page, name: string) => page.getByRole('region', { name, exac
 test.describe('seed accounts (read only)', () => {
   test.skip(!hasSeed(), 'needs the dev seed (.seed-credentials)')
 
-  test('Family: "Dana Parker" and her email, three cards, no Notifications card; 1440', async ({ browser }) => {
+  test('Family: "Dana Parker" and her email, four cards with Notifications second (G5-C4); 1440', async ({ browser }) => {
     const { context, page } = await seedContext(browser, 'PARENT')
     await page.goto('/family')
     const profile = card(page, 'Profile')
     await expect(profile.getByText('Dana Parker')).toBeVisible({ timeout: 15000 })
     await expect(profile.getByText(seedEmail('PARENT'))).toBeVisible()
     await expect(page.getByRole('heading', { level: 2, name: 'Account' })).toBeVisible()
-    await expect(page.locator('.acc-grid > .acc-card')).toHaveCount(3)
-    await expect(card(page, 'Notifications')).toHaveCount(0)
-    await expect(page.getByRole('switch')).toHaveCount(0)
+    await expect(page.locator('.acc-grid > .acc-card')).toHaveCount(4)
+    await expect(page.locator('.acc-grid > .acc-card h3')).toHaveText(['Profile', 'Notifications', 'Privacy & data', 'Sign out'])
+    await expect(card(page, 'Notifications').getByRole('switch')).toHaveCount(4)
     await expect(card(page, 'Sign out')).toContainText(`Signed in as ${seedEmail('PARENT')} on this device.`)
     // The bar has no avatar menu any more.
     await expect(page.getByRole('banner').getByRole('button', { name: 'Account' })).toHaveCount(0)
@@ -97,8 +97,8 @@ test.describe('seed accounts (read only)', () => {
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
     await shot(page, 'phone-family-account')
     expect(await sidewaysScroll(page)).toBe(0)
-    for (const name of [/^Profile/, /^Privacy & data/, /^Sign out$/]) await expectHitArea(page.locator('.acc-rows').getByRole('button', { name }), `row ${name}`)
-    await expect(page.locator('.acc-rowbtn')).toHaveCount(3)
+    for (const name of [/^Profile/, /^Notifications/, /^Privacy & data/, /^Sign out$/]) await expectHitArea(page.locator('.acc-rows').getByRole('button', { name }), `row ${name}`)
+    await expect(page.locator('.acc-rowbtn')).toHaveCount(4)
 
     await profileRow.click()
     const sheet = page.getByRole('dialog', { name: 'Profile' })
@@ -127,7 +127,7 @@ test.describe('seed accounts (read only)', () => {
     const first = page.getByRole('heading', { level: 1, name: 'Name your first athlete' })
     await expect(first.or(page.getByRole('heading', { level: 1, name: /My athletes|profile/ }))).toBeVisible({ timeout: 15000 })
     test.skip(!(await first.isVisible()), 'the second seed parent has athletes right now (another agent)')
-    await expect(page.locator('.acc-grid > .acc-card')).toHaveCount(3)
+    await expect(page.locator('.acc-grid > .acc-card')).toHaveCount(4)
     const remove = card(page, 'Privacy & data').getByRole('button', { name: 'Delete account and all cards' })
     await expect(remove).toBeEnabled()
     await remove.click()
@@ -188,7 +188,7 @@ test.describe('a throwaway account: name, password, download, sign out, delete',
     await expect(page.getByRole('heading', { level: 1, name: 'Name your first athlete' })).toBeVisible({ timeout: 15000 })
     // No name yet: the email is the big line.
     await expect(card(page, 'Profile').locator('.acc-big')).toHaveText(email)
-    await expect(page.locator('.acc-grid > .acc-card')).toHaveCount(3)
+    await expect(page.locator('.acc-grid > .acc-card')).toHaveCount(4)
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
     await shot(page, 'desk-none')
     await page.setViewportSize(PHONE)
@@ -221,7 +221,7 @@ test.describe('a throwaway account: name, password, download, sign out, delete',
     await page.goto('/family')
     await expect(page.getByRole('heading', { level: 1, name: 'Testy’s profile' })).toBeVisible({ timeout: 15000 })
     const side = page.locator('.fam-pgrid__side')
-    await expect(side.locator('.acc-card')).toHaveCount(3)
+    await expect(side.locator('.acc-card')).toHaveCount(4)
     await shot(page, 'desk-profile')
 
     const edit = card(page, 'Profile').getByRole('button', { name: 'Edit profile' })

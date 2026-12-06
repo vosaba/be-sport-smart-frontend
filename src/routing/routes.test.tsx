@@ -130,12 +130,21 @@ describe('routes and redirects', () => {
   it.each([
     ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'],
     ['/shared/AbC123', 'SharedCard'], ['/forgot-password', 'ForgotPassword'], ['/terms', 'Terms'], ['/privacy', 'Privacy'],
-    ['/unsubscribe', 'Unsubscribe'], ['/admin/combine-day', 'CombineDayAdmin'],
+    ['/admin/combine-day', 'CombineDayAdmin'],
   ])('%s shows its development placeholder (%s)', async (path, page) => {
     api();
     renderAt(path, 'parent');
     await placeholder(page);
     expect(location()).toHaveAttribute('data-path', path);
+  });
+
+  it('/unsubscribe is the unsubscribe page (G5-C4), for guests too', async () => {
+    const spy = api({ 'notifications/unsubscribeEmail': () => { throw httpError(400, { errorCode: 'UnsubscribeLinkInvalid' }); } });
+    renderAt('/unsubscribe', 'guest');
+    expect(await screen.findByRole('heading', { level: 1, name: 'This link has expired.' })).toBeInTheDocument();
+    expect(screen.queryByTestId('coming-soon')).toBeNull();
+    // No token in the address: nothing to send.
+    expect(bodiesFor(spy, 'notifications/unsubscribeEmail')).toEqual([]);
   });
 
   it.each(['/standings', '/standings/volleyball'])('%s shows the standings (G2-C3)', async (path) => {

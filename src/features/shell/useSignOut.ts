@@ -5,6 +5,7 @@ import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { routes } from '../../routes';
 import { useAccountStore } from '../../stores/AccountStore';
 import { useUserStore } from '../../stores/UserStore';
+import { useNotificationPreferencesStore } from '../notifications/notificationPreferencesStore';
 import { clearPendingStamps } from '../scorecard/pendingStampsStore';
 
 /**
@@ -21,6 +22,7 @@ export function useSignOut(): () => Promise<void> {
       clearPendingStamps();
       await useUserStore.getState().signOut();
       useAccountStore.getState().reset();
+      useNotificationPreferencesStore.getState().reset();
       navigate(routes.signIn);
     } catch {
       enqueueSnackbar(t('shell.signOutFailed'), { variant: 'error' });

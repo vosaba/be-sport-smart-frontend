@@ -9,11 +9,13 @@ import type { Translate } from '../../scorecard/translate';
 import '../athletes/athletes.css';
 import './account.css';
 
-export type AccountSheet = 'profile' | 'privacy';
+export type AccountSheet = 'profile' | 'notifications' | 'privacy';
 
 export interface AccountRowsProps {
   /** "Dana Parker · dana@parker.test" (only the email when there is no name; empty while loading). */
   profileLine: string;
+  /** "In app: all · Email: Combine Day" (G5-C4); null hides the Notifications row (README decision 9). */
+  notificationsLine?: string | null;
   onOpen: (sheet: AccountSheet) => void;
   onSignOut: () => void;
   signingOut: boolean;
@@ -32,14 +34,17 @@ function Row({ icon, title, sub, onClick, disabled }: { icon: VhIconName; title:
 
 /**
  * The account on the phone (design acc_list): rows with an icon, title, subtitle and chevron. Profile and Privacy &
- * data open a full-screen sheet with that card's content; Sign out runs the sign-out flow. (G5-C4 adds the
- * Notifications row with its summary, after Profile.)
+ * data open a full-screen sheet with that card's content; Sign out runs the sign-out flow. Notifications (G5-C4), after
+ * Profile, shows the settings' summary and opens the four switches.
  */
-export function AccountRows({ profileLine, onOpen, onSignOut, signingOut, t }: AccountRowsProps) {
+export function AccountRows({ profileLine, notificationsLine = null, onOpen, onSignOut, signingOut, t }: AccountRowsProps) {
   const k = (key: string) => t(`family.account.rows.${key}`);
   return (
     <div className="acc-rows">
       <Row icon="user" title={k('profile')} sub={profileLine || undefined} onClick={() => onOpen('profile')} />
+      {notificationsLine !== null && (
+        <Row icon="bell" title={k('notifications')} sub={notificationsLine || undefined} onClick={() => onOpen('notifications')} />
+      )}
       <Row icon="shield" title={k('privacy')} sub={k('privacySub')} onClick={() => onOpen('privacy')} />
       <Row icon="signout" title={k('signOut')} onClick={onSignOut} disabled={signingOut} />
     </div>

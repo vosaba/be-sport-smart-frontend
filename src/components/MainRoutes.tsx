@@ -10,6 +10,7 @@ import { NotFoundPage } from "../features/states/NotFoundPage";
 import { useAccountKind } from "../hooks/useAccountKind";
 import { SignPage } from "../pages/SignPage";
 import SportManagerPage from "../pages/SportManager";
+import { UnsubscribePage } from "../pages/UnsubscribePage";
 import { routes } from "../routes";
 import { AthleteSync } from "../routing/AthleteSync";
 import { ComingSoon } from "../routing/ComingSoon";
@@ -57,7 +58,8 @@ const MainRoutes: FC = (): ReactElement => {
         <Route path={routes.forgotPassword} element={soon("ForgotPassword", "G6")} />
         <Route path={routes.terms} element={soon("Terms", "G6")} />
         <Route path={routes.privacy} element={soon("Privacy", "G6")} />
-        <Route path={routes.unsubscribe} element={soon("Unsubscribe", "G5")} />
+        {/* The email unsubscribe link (G5-C4): full screen, works without signing in. */}
+        <Route path={routes.unsubscribe} element={<UnsubscribePage />} />
 
         {/* Staff pages. */}
         <Route path={routes.sportScoreData} element={<SportManagerPage/>} />
