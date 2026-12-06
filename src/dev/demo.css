@@ -31,7 +31,16 @@
 .demo__toggle span { font-size: 15.5px; }
 .demo__toggle small { display: block; color: var(--ink-2); font-size: 13px; }
 .demo .vh-atabs { padding-left: 12px; padding-right: 12px; margin: 0 -18px; }
+/* /dev/growth */
+.demo__dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; font-size: 15px; }
+.demo__dl dt { font-family: var(--font-label); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 13px; color: var(--ink-2); padding-top: 2px; }
+.demo__dl dd { margin: 0; overflow-wrap: anywhere; }
+.demo__list { margin: 0; padding-left: 18px; }
+.demo__note { margin: 0 0 8px; color: var(--ink-2); }
+.demo__btn[aria-pressed="true"] { background: var(--navy-900); color: var(--cream-50); }
+.demo__btn { font: inherit; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 8px; background: var(--surface); min-height: 44px; cursor: pointer; }
 @media (max-width: 600px) {
+  .demo__dl { grid-template-columns: minmax(0, 1fr); }
   .demo { padding: 18px 12px 48px; }
   .demo__top h1 { font-size: 24px; }
   .demo__grid, .demo__grid--wide { grid-template-columns: minmax(0, 1fr); }

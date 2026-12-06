@@ -61,7 +61,21 @@
       "confirm": "Confirm"
     },
     "brand": "Be Sport Smart",
-    "brandDescription": "Be smart about your sport, use your full potential."
+    "brandDescription": "Be smart about your sport, use your full potential.",
+    "numberWords": {
+      "one": "one",
+      "two": "two",
+      "three": "three",
+      "four": "four",
+      "five": "five",
+      "six": "six",
+      "seven": "seven",
+      "eight": "eight",
+      "nine": "nine",
+      "ten": "ten",
+      "eleven": "eleven",
+      "twelve": "twelve"
+    }
   },
   "auth": {
     "fields": {
@@ -591,6 +605,21 @@
     "measureAgain": {
       "title": "Time to measure {{name}} again",
       "body": "{{Possessive}} last height is from {{date}}. Kids grow; the card should too."
+    }
+  },
+  "growth": {
+    "age": "{{years}} y {{months}} m",
+    "change": {
+      "first": "first height",
+      "short": "{{cm}} cm",
+      "thisMonth": "{{cm}} cm this month",
+      "oneMonth": "{{cm}} cm in 1 month",
+      "months": "{{cm}} cm in {{months}} months"
+    },
+    "since": {
+      "thisMonth": "{{count}} heights this month",
+      "oneMonth": "{{count}} heights in one month",
+      "months": "{{count}} heights in {{months}} months"
     }
   }
 }
