@@ -63,7 +63,7 @@ describe('who lands where on /', () => {
     api();
     renderAt('/', 'parent');
     await pathIs('/scorecard');
-    expect(screen.getByTestId('page')).toHaveTextContent('EvaluationDashboard');
+    expect(await screen.findByRole('heading', { name: 'Leo’s tryout scorecard' })).toBeInTheDocument();
     expect(store().selectedAthleteId).toBe('leo-id');
   });
 

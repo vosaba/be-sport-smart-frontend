@@ -98,7 +98,7 @@ describe('the design sample states', () => {
     expect(boxValueText(box(MEASURE.gender), t)).toBe('Girl');
     expect(boxValueText(box(MEASURE.height), t)).toBe('148 cm');
     expect(boxValueText(box(MEASURE.restingPulse), t)).toBe('78 bpm');
-    expect(boxValueText(box(MEASURE.bodyType), t)).toBe('Mesomorph');
+    expect(boxValueText(box(MEASURE.bodyType), t)).toBe('Medium build');
     expect(boxValueText(box(MEASURE.faceType), t)).toBeNull();
     expect(box(MEASURE.height)).toMatchObject({ points: 10, measuredOn: SEP_12, source: 'Home', stampable: true, readOnly: false, pending: false, active: false });
     expect(box(MEASURE.age)).toMatchObject({ stampable: false, notUsedForRanking: false });

@@ -1,8 +1,8 @@
 import { FC, ReactElement } from "react";
 import { Route, Routes } from "react-router-dom";
 
+import { ScorecardPage } from "../features/scorecard/ScorecardPage";
 import { NotFoundPage } from "../features/states/NotFoundPage";
-import EvaluationPage from "../pages/EvaluationDashboard";
 import { SignPage } from "../pages/SignPage";
 import SportManagerPage from "../pages/SportManager";
 import { routes } from "../routes";
@@ -28,13 +28,8 @@ const MainRoutes: FC = (): ReactElement => {
         <Route path={routes.home} element={<LandingRedirect />} />
         <Route path={routes.evaluation} element={<EvaluationRedirect />} />
 
-        {/* Athlete pages. Until G1, the Scorecard is today's EvaluationDashboard. */}
-        <Route path={routes.scorecard} element={
-          <AthletePage>
-            {import.meta.env.DEV && <ComingSoon page="Scorecard" chunk="G1" athletePage inline />}
-            <EvaluationPage />
-          </AthletePage>
-        } />
+        {/* Athlete pages. The Scorecard (G1-C4) keeps today's EvaluationDashboard for guests until G6. */}
+        <Route path={routes.scorecard} element={<AthletePage><ScorecardPage /></AthletePage>} />
         <Route path={routes.standings} element={<AthletePage>{soon("Standings", "G2", true)}</AthletePage>} />
         <Route path={routes.standingsSport} element={<AthletePage>{soon("StandingsSport", "G2", true)}</AthletePage>} />
         <Route path={routes.growth} element={<AthletePage>{soon("Growth", "G3", true)}</AthletePage>} />

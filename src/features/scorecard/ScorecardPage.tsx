@@ -1,0 +1,119 @@
+import useMediaQuery from '@mui/material/useMediaQuery';
+import { useCallback, useEffect } from 'react';
+
+import type { AthleteSource } from '../../domain/athlete';
+import { notifyEvaluationFailed } from '../../helpers/evaluationErrorHelpers';
+import { useSportName } from '../../hooks/useSportName';
+import { useStaticTranslation } from '../../hooks/UseTranslation';
+import EvaluationDashboard from '../../pages/EvaluationDashboard';
+import { useCurrentAthlete } from '../../stores/athleteSource';
+import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
+import { PHONE_QUERY } from '../shell/useShell';
+
+import { scorecardTitle } from './boardCopy';
+import { openEntrySlip } from './entrySlipStore';
+import { GrowthLine } from './GrowthLine';
+import type { ScoreBox } from './model';
+import { SaveBar } from './SaveBar';
+import { Scoreboard } from './Scoreboard';
+import { ScorecardCard } from './ScorecardCard';
+import { ScorecardSkeleton } from './ScorecardSkeleton';
+import { ScoreSheet } from './ScoreSheet';
+import { StickyStrip } from './StickyStrip';
+import type { Translate } from './translate';
+import { useScorecardData } from './useScorecardData';
+
+import './scorecard.css';
+
+/**
+ * `/scorecard` (G1-C4): the current athlete's scorecard, as scorecard C draws it. Reads the athlete only through
+ * useCurrentAthlete(), so signed-in parents, guests (G6) and the shared link (G6, read-only) get the same page.
+ * Until G6 fills the guest source, a signed-out visitor (guest source still empty) keeps today's dashboard.
+ */
+export function ScorecardPage() {
+  const source = useCurrentAthlete();
+  if (source.kind === 'guest' && source.athlete === null) return <EvaluationDashboard />;
+  return (
+    <VhThemeProvider className="sc-page">
+      <ScorecardView source={source} />
+    </VhThemeProvider>
+  );
+}
+
+export function ScorecardView({ source }: { source: AthleteSource }) {
+  const { t: ts } = useStaticTranslation();
+  const t: Translate = useCallback((key, options) => ts(key, options ?? {}) as string, [ts]);
+  const phone = useMediaQuery(PHONE_QUERY, { noSsr: true });
+  const { sportName } = useSportName();
+  const { model, status, board, label, retryMeasures } = useScorecardData(source);
+  const name = source.athlete?.name ?? null;
+  const readOnly = source.readOnly;
+  const { athleteId } = source;
+
+  // Evaluation failed: B0's snackbar; the band keeps the last tiles it had (or says it couldn't work them out).
+  const evaluationFailed = board === 'failed';
+  useEffect(() => {
+    if (evaluationFailed) notifyEvaluationFailed(new Error('EvaluateAthlete failed'));
+  }, [evaluationFailed, athleteId]);
+
+  const onOpenBox = useCallback((box: ScoreBox) => {
+    if (!athleteId || readOnly) return;
+    void openEntrySlip({ athleteId, measure: box.measure });
+  }, [athleteId, readOnly]);
+  const retry = useCallback(() => { source.refresh().catch(() => undefined); }, [source]);
+
+  if (status === 'loading') {
+    return <ScorecardSkeleton phone={phone} label={t('scorecard.page.loading', { defaultValue: 'Loading the scorecard' })} />;
+  }
+  if (status === 'measuresFailed' || status === 'valuesFailed') {
+    return (
+      <div className={phone ? 'sc-phone' : 'sc-pad'}>
+        <h1 className="sc-sr">{scorecardTitle(name, t)}</h1>
+        <div className="sc-problem" role="alert">
+          <p>{name
+            ? t('scorecard.page.failed', { defaultValue: 'Couldn’t load {{name}}’s card just now.', name })
+            : t('scorecard.page.failedNoName', { defaultValue: 'Couldn’t load the card just now.' })}</p>
+          <button type="button" onClick={status === 'measuresFailed' ? retryMeasures : retry}>
+            {t('scorecard.board.retry', { defaultValue: 'Try again' })}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  const shared = { model, name, athleteId, label, t, readOnly, onOpenBox };
+  const heightAt18 = source.results?.metrics.height_at_18 ?? null;
+  const end = (
+    <>
+      <GrowthLine heightAt18={heightAt18} name={name} t={t} link={!readOnly} />
+      {!readOnly && <SaveBar name={name} t={t} />}
+    </>
+  );
+
+  if (phone) {
+    const first = model.board.tiles[0];
+    return (
+      <>
+        <StickyStrip model={model} no1={board === 'ranked' && first ? sportName(first.key) : null} t={t} />
+        <div className="sc-phone">
+          <div>
+            <h1>{scorecardTitle(name, t)}</h1>
+            <p className="sc-phone__sub">{t('scorecard.page.subPhone', { defaultValue: 'One line per box.' })}</p>
+          </div>
+          <ScoreSheet {...shared} />
+          {end}
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Scoreboard model={model} name={name} colour={source.athlete?.colour ?? null} t={t} sportName={sportName} board={board} onRetry={retry} />
+      <div className="sc-pad">
+        <ScorecardCard {...shared} profileEditable={source.kind === 'signedIn'} />
+        <div className="sc-endrow">{end}</div>
+      </div>
+    </>
+  );
+}

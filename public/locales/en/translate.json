@@ -173,10 +173,17 @@
       "label": "Wing span"
     },
     "somatotype": {
-      "label": "Body type"
+      "label": "Body type",
+      "options": {
+        "Mesomorph": "Medium build",
+        "Ectomorph": "Lean build"
+      }
     },
     "jawline": {
-      "label": "Face type"
+      "label": "Face type",
+      "options": {
+        "U-shape": "Oval"
+      }
     },
     "blood_type": {
       "label": "Blood type"
@@ -303,6 +310,60 @@
         "booked": "Booked",
         "resultsPending": "Results on their way",
         "results": "{{done}} of {{total}} · by a coach"
+      },
+      "box": {
+        "none": "At a facility",
+        "requested": "Requested · {{date}}",
+        "requestedNoDate": "Requested",
+        "booked": "Booked · {{date}}",
+        "bookedNoDate": "Booked",
+        "resultsPending": "Measured · {{date}}",
+        "resultsPendingNoDate": "Measured"
+      },
+      "boxAria": {
+        "none": "{{measure}}, measured at a facility",
+        "requested": "{{measure}}, Combine Day requested on {{date}}",
+        "requestedNoDate": "{{measure}}, Combine Day requested",
+        "booked": "{{measure}}, Combine Day booked for {{date}}",
+        "bookedNoDate": "{{measure}}, Combine Day booked",
+        "resultsPending": "{{measure}}, measured at Combine Day on {{date}}, result on its way",
+        "resultsPendingNoDate": "{{measure}}, measured at Combine Day, result on its way"
+      },
+      "foot": {
+        "none": "A coach measures these three at a Combine Day.",
+        "requested": "Requested {{date}}.",
+        "requestedNoDate": "Requested.",
+        "booked": "Booked for {{date}}.",
+        "bookedNoDate": "Booked.",
+        "resultsPending": "Measured {{date}}. Results are on their way.",
+        "resultsPendingNoDate": "Measured. Results are on their way.",
+        "results": "Measured by a coach on {{date}}.",
+        "resultsNoDate": "Measured by a coach.",
+        "requestOne": "Request one",
+        "combineDay": "Combine Day"
+      },
+      "phone": {
+        "none": "At a facility",
+        "requested": "Requested",
+        "booked": "Booked",
+        "resultsPending": "Results soon"
+      },
+      "slipBadge": {
+        "none": "At a facility",
+        "requested": "Requested",
+        "booked": "Booked",
+        "resultsPending": "Results soon"
+      },
+      "slipText": {
+        "none": "A coach measures {{measure}} at a Combine Day, with the other two timed events.",
+        "requested": "Requested on {{date}}. We’ll contact you within 2 days.",
+        "requestedNoDate": "Requested. We’ll contact you within 2 days.",
+        "booked": "Booked for {{date}}.",
+        "bookedNoDate": "Booked.",
+        "resultsPending": "Measured on {{date}}. Results are on their way.",
+        "resultsPendingNoDate": "Measured. Results are on their way.",
+        "results": "Measured by a coach on {{date}}.",
+        "resultsNoDate": "Measured by a coach."
       }
     },
     "value": {
@@ -310,7 +371,25 @@
       "Male": "Boy"
     },
     "box": {
-      "notUsedForRanking": "not used for ranking"
+      "notUsedForRanking": "not used for ranking",
+      "tapToFill": "Tap to fill",
+      "points": "+{{points}}",
+      "notSure": "not sure",
+      "didntTest": "didn’t test",
+      "coach": "COACH",
+      "aria": {
+        "profile": "{{measure}}, {{value}}, from {{name}}’s profile",
+        "profileNoName": "{{measure}}, {{value}}, from the profile",
+        "empty": "{{measure}}, empty",
+        "filled": "{{measure}}, {{value}}, stamped",
+        "readOnly": "{{measure}}, {{value}}, locked",
+        "readOnlyEmpty": "{{measure}}, locked",
+        "notSure": "{{measure}}, marked not sure",
+        "didntTest": "{{measure}}, marked didn’t test",
+        "coach": "{{measure}}, {{value}}, measured by a coach",
+        "notUsedForRanking": "not used for ranking",
+        "pending": "not saved yet"
+      }
     },
     "rightChild": {
       "shrink": "{{name}}’s last {{measure}} was {{last}} {{unit}}. {{value}} {{unit}} is {{diff}} {{unit}} less, and kids don’t shrink. Is this box for {{name}}?",
@@ -321,6 +400,60 @@
       "outsideAgeRange": "{{value}} {{unit}} is unusual for a {{age}}-year-old. Is this box for {{name}}?",
       "outsideAgeRangeAn": "{{value}} {{unit}} is unusual for an {{age}}-year-old. Is this box for {{name}}?",
       "wingVsHeight": "{{name}}’s height is {{height}} cm. A wing span of {{value}} cm is {{diff}} cm away from it. Is this box for {{name}}?"
+    },
+    "page": {
+      "title": "{{name}}’s tryout scorecard",
+      "titleNoName": "Your tryout scorecard",
+      "sub": "Fill any box, in any order. The scoreboard above the card moves with every stamp.",
+      "subPhone": "One line per box.",
+      "loading": "Loading the scorecard",
+      "failed": "Couldn’t load {{name}}’s card just now.",
+      "failedNoName": "Couldn’t load the card just now."
+    },
+    "board": {
+      "sharpness": "Ranking sharpness",
+      "legendHome": "home boxes: up to {{homeMax}}",
+      "legendRest": "Combine Day adds the rest",
+      "sharpnessAria": "{{label}} {{value}} out of 100. Home boxes add up to {{homeMax}}, Combine Day adds the rest.",
+      "label": "Standings · top 5 of {{total}}",
+      "labelNoTotal": "Standings · top 5",
+      "noteHome": "Built from home boxes so far. The timed events at Combine Day will sharpen it.",
+      "noteCoach": "Sharpened by the timed events from Combine Day.",
+      "listName": "Sports ranked for {{name}}. A lower score is a closer match.",
+      "you": "you",
+      "tileAria": "No. {{rank}}, {{sport}}{{plays}}. {{tier}}. Score {{score}}",
+      "plays": "Plays",
+      "playsAria": "{{name}} plays it",
+      "all": "All {{total}}",
+      "allNoTotal": "All",
+      "sports": "sports",
+      "empty": "Stamp a few boxes and the top 5 appears here.",
+      "notRanked": "Fill a few more boxes to see {{name}}’s standings.",
+      "notRankedNoName": "Fill a few more boxes to see the standings.",
+      "failed": "Couldn’t work out the standings just now.",
+      "retry": "Try again"
+    },
+    "card": {
+      "profileNote": "From {{name}}’s profile.",
+      "profileNoteNoName": "From the profile.",
+      "editProfile": "Edit profile"
+    },
+    "growth": {
+      "title": "Projected height at 18: about {{cm}} cm",
+      "estimate": "Estimate",
+      "from": "From {{name}}’s age, gender and height today.",
+      "fromNoName": "From age, gender and height today.",
+      "go": "Growth",
+      "none": "Projected height at 18 appears once Height is stamped."
+    },
+    "save": {
+      "resting": "Stamps save to {{name}}’s card by themselves.",
+      "restingNoName": "Stamps save to the card by themselves."
+    },
+    "strip": {
+      "no1": "No. 1 so far",
+      "sharpness": "Sharpness",
+      "patches": "Letter patches"
     }
   }
 }

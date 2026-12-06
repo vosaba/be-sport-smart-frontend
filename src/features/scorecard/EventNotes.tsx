@@ -1,0 +1,43 @@
+import { Link } from 'react-router-dom';
+
+import { VhIcon } from '../../components/vh';
+import { paths, routes } from '../../routes';
+
+import { combineDayFoot, combineDayIcon } from './combineDayCopy';
+import type { CombineDayPhaseInfo } from './combineDayPhase';
+import type { Translate } from './translate';
+
+/** Event S's end: "From Mia’s profile. Edit profile" (link to /family; G4-C3 turns it into the edit dialog). */
+export function ProfileNote({ name, t, editable }: { name: string | null; t: Translate; editable: boolean }) {
+  const text = name
+    ? t('scorecard.card.profileNote', { defaultValue: 'From {{name}}’s profile.', name })
+    : t('scorecard.card.profileNoteNoName', { defaultValue: 'From the profile.' });
+  return (
+    <p className="sc-note">
+      <VhIcon name="lock" />
+      <span>
+        {text}
+        {editable && <> <Link className="sc-lk" to={routes.family}>{t('scorecard.card.editProfile', { defaultValue: 'Edit profile' })}</Link></>}
+      </span>
+    </p>
+  );
+}
+
+/**
+ * Event T's foot line by Combine Day phase (C4's copy table): "A coach measures these three at a Combine Day.
+ * Request one" (to /combine-day?a={id}, which only preselects), "Requested 5 Dec. Combine Day", "Booked for Sat
+ * 13 Mar. Combine Day", "Measured 13 Mar. Results are on their way. Combine Day", "Measured by a coach on 13 Mar.".
+ */
+export function CombineDayFootLine({ info, athleteId, t, links }: { info: CombineDayPhaseInfo; athleteId: string | null; t: Translate; links: boolean }) {
+  const foot = combineDayFoot(info, t);
+  const to = foot.link?.kind === 'request' && athleteId ? paths.forAthlete(routes.combineDay, athleteId) : routes.combineDay;
+  return (
+    <p className={foot.waiting ? 'sc-foot sc-foot--wait' : 'sc-foot'}>
+      <VhIcon name={combineDayIcon(info.phase)} />
+      <span>
+        {foot.text}
+        {links && foot.link && <> <Link className="sc-lk" to={to}>{foot.link.text}</Link></>}
+      </span>
+    </p>
+  );
+}
