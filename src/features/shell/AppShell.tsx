@@ -1,6 +1,7 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { type ReactNode, useEffect } from 'react';
 
+import { OfflineBanner } from '../../components/common/OfflineBanner';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
 import { AthleteEditorHost } from '../family/athletes/AthleteEditorHost';
@@ -65,8 +66,14 @@ export function AppShell({ children, notifications }: AppShellProps) {
           </>
         )}
         {parent && !phone && <SwitchToast athletes={shell.athletes} />}
+        {/* G6-C7: "You're offline…" under the bar on every page: on phones it sticks with the top bar. */}
+        {phone && <OfflineBanner />}
       </VhThemeProvider>
-      <main className="shell-main">{children}</main>
+      <main className="shell-main">
+        {/* On the desktop the bar scrolls away; the banner sticks to the top of the window instead. */}
+        {!phone && <OfflineBanner className="vh-offline-live--sticky" />}
+        {children}
+      </main>
       {/* The entry slip, opened from any page with openEntrySlip (G1-C5). */}
       <EntrySlipHost />
       {/* Add, edit and delete an athlete, opened from any page with openAdd / openEdit (G4-C3). */}

@@ -14,11 +14,12 @@ import { GoogleLogo } from "@phosphor-icons/react/dist/ssr/GoogleLogo";
 import { GithubLogo } from "@phosphor-icons/react/dist/ssr/GithubLogo";
 import * as React from "react";
 import { Controller, useForm } from "react-hook-form";
-import { Link as RouterLink, useNavigate } from "react-router-dom";
+import { Link as RouterLink, useLocation, useNavigate } from "react-router-dom";
 import { z as zod } from "zod";
 
 import { useStaticTranslation } from "../../hooks/UseTranslation";
 import { routes } from "../../routes";
+import { afterSignInPath } from "../../routing/returnPath";
 import { IdentityService } from "../../services/identity-service/IdentityService";
 import { ServerErrorResponse } from "../../stores/interfaces/ServerError";
 import { useUserStore } from "../../stores/UserStore";
@@ -43,6 +44,8 @@ export function SignInForm(): React.JSX.Element {
   // } satisfies Values;
 
   const navigate = useNavigate();
+  // G6-C7: `?next=<path>` (the session-expired dialog) brings the parent back to that page; only a path of this app.
+  const { search } = useLocation();
   const { signIn } = useUserStore();
   const { checkSession } = { checkSession: () => Promise.resolve() };
   const [showPassword, setShowPassword] = React.useState<boolean>();
@@ -62,7 +65,7 @@ export function SignInForm(): React.JSX.Element {
       try {
         await signIn(undefined, values.email, values.password);
 
-        navigate(routes.home);
+        navigate(afterSignInPath(search));
       } catch (error: unknown) {
         const knownError = error as ServerErrorResponse;
         const message = knownError.response?.data?.detail;
@@ -73,7 +76,7 @@ export function SignInForm(): React.JSX.Element {
       setIsPending(false);
       await checkSession?.();
     },
-    [checkSession, setError]
+    [checkSession, setError, search]
   );
 
   const handleOAuthLogin = (provider: string) => {

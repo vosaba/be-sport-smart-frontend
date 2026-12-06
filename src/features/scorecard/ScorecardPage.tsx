@@ -1,14 +1,15 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useCallback, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import type { AthleteSource } from '../../domain/athlete';
 import { notifyEvaluationFailed } from '../../helpers/evaluationErrorHelpers';
 import { useSportName } from '../../hooks/useSportName';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import EvaluationDashboard from '../../pages/EvaluationDashboard';
-import { routes } from '../../routes';
+import { signInPath } from '../../routing/returnPath';
 import { useCurrentAthlete } from '../../stores/athleteSource';
+import { useAthleteStore } from '../../stores/AthleteStore';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
 import { PHONE_QUERY } from '../shell/useShell';
 
@@ -66,14 +67,18 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
   const readOnly = source.readOnly;
   const { athleteId } = source;
   const navigate = useNavigate();
-  // The signed-out save bar's "Sign in" (G1-C6; G6-C7's session-expired dialog replaces it): kept stamps flush after.
-  const signIn = useCallback(() => navigate(routes.signIn), [navigate]);
+  // The signed-out save bar's "Sign in" (G1-C6): back to this page after signing in (G6-C7); kept stamps flush after.
+  const { pathname, search } = useLocation();
+  const signIn = useCallback(() => navigate(signInPath({ next: `${pathname}${search}` })), [navigate, pathname, search]);
 
-  // Evaluation failed: B0's snackbar; the band keeps the last tiles it had (or says it couldn't work them out).
+  // Evaluation failed: the short message for the failure (G6-C7, apiErrors); the band keeps the last tiles it had (B0),
+  // or says it couldn't work them out. A re-evaluation that failed after a save keeps the last results and their error.
+  const evaluationError = useAthleteStore((s) => (given.kind === 'signedIn' && athleteId ? s.results[athleteId]?.error ?? null : null));
   const evaluationFailed = board === 'failed';
   useEffect(() => {
-    if (evaluationFailed) notifyEvaluationFailed(new Error('EvaluateAthlete failed'));
-  }, [evaluationFailed, athleteId]);
+    if (evaluationError) notifyEvaluationFailed(evaluationError);
+    else if (evaluationFailed) notifyEvaluationFailed(new Error('EvaluateAthlete failed'));
+  }, [evaluationError, evaluationFailed, athleteId]);
 
   const onOpenBox = useCallback((box: ScoreBox) => {
     if (!athleteId || readOnly) return;

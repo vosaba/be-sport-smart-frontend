@@ -1,4 +1,91 @@
-import axios, { AxiosInstance } from 'axios';
+import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestConfig, isAxiosError } from 'axios';
+
+// ------------------------------------------------------------------------------------------------ shared states (G6-C7)
+//
+// Every axios instance of the app (the typed apiClient in src/api/client.ts and the services below) gets the same
+// response interceptor. It only reports; the app wires the reports to its stores (src/features/states/SharedStates):
+// - a call that got no answer at all (network error, not a cancel) → onNetworkError (the offline banner);
+// - any answer, success or error → onReachable (the banner hides once the server answers again);
+// - a 401 on a call sent and answered while signed in → onSessionExpired, except for the sign-in family of calls
+//   (a wrong password is a 401 too) and calls made as a guest. The error still rejects as before, so every caller
+//   keeps its own handling (G1's queue keeps the stamp as 'unauthorized').
+// This module imports no store, so the stores' own API modules can use it without an import cycle.
+
+export interface ApiSessionHooks {
+  /** True while the app holds a signed-in user. */
+  isSignedIn: () => boolean;
+  onSessionExpired: () => void;
+  onNetworkError: () => void;
+  onReachable: () => void;
+}
+
+let hooks: Partial<ApiSessionHooks> = {};
+
+/** Wires the interceptors to the app (SharedStates). Returns the function that unwires them. */
+export function setApiSessionHooks(next: Partial<ApiSessionHooks>): () => void {
+  hooks = next;
+  return () => {
+    if (hooks === next) hooks = {};
+  };
+}
+
+/** Calls whose 401 means "wrong email or password" or "not signed in yet", never "the session ran out". */
+const SIGN_IN_CALLS = /(?:^|\/)identity\/+(?:signIn|signUp|signOut|signInOAuth|requestPasswordReset|resetPassword)(?:$|[/?#])/i;
+
+const SENT_SIGNED_IN = Symbol.for('bss.sentSignedIn');
+type MarkedConfig = InternalAxiosRequestConfig & { [SENT_SIGNED_IN]?: boolean };
+
+function callPath(config: InternalAxiosRequestConfig | undefined): string {
+  if (!config) return '';
+  const base = (config.baseURL ?? '').replace(/\/+$/, '');
+  const url = (config.url ?? '').replace(/^\/+/, '');
+  return base && url ? `${base}/${url}` : base || url;
+}
+
+/** True when a 401 on this call is a sign-in matter, not an expired session. */
+export function isSignInCall(config: InternalAxiosRequestConfig | undefined): boolean {
+  return SIGN_IN_CALLS.test(callPath(config));
+}
+
+function reportError(error: unknown): void {
+  if (!isAxiosError(error)) return;
+  const e = error as AxiosError;
+  if (!e.response) {
+    if (e.code !== 'ERR_CANCELED') hooks.onNetworkError?.();
+    return;
+  }
+  hooks.onReachable?.();
+  if (e.response.status !== 401) return;
+  const config = e.config as MarkedConfig | undefined;
+  // A guest call (sent signed out), the sign-in calls, and a 401 after the app already signed out are not expiry.
+  if (!config?.[SENT_SIGNED_IN] || isSignInCall(config) || !hooks.isSignedIn?.()) return;
+  hooks.onSessionExpired?.();
+}
+
+const attached = new WeakSet<AxiosInstance>();
+
+/** Adds the shared-states interceptors to an axios instance (once). */
+export function attachApiInterceptors(instance: AxiosInstance): AxiosInstance {
+  if (attached.has(instance)) return instance;
+  attached.add(instance);
+  instance.interceptors.request.use((config) => {
+    (config as MarkedConfig)[SENT_SIGNED_IN] = hooks.isSignedIn?.() ?? false;
+    return config;
+  });
+  instance.interceptors.response.use(
+    (response) => {
+      hooks.onReachable?.();
+      return response;
+    },
+    (error: unknown) => {
+      reportError(error);
+      return Promise.reject(error);
+    },
+  );
+  return instance;
+}
+
+// ------------------------------------------------------------------------------------------------ services
 
 export interface QueryOptions {
   top?: number;
@@ -15,9 +102,9 @@ export abstract class RestServiceBase {
   protected client: AxiosInstance;
 
   public constructor(baseUrl: string, baseRoute: string) {
-    this.client = axios.create({
+    this.client = attachApiInterceptors(axios.create({
       baseURL: `${baseUrl}${baseRoute}`
-    });
+    }));
   }
 
   public async post<T>(url: string, data?: object): Promise<T> {

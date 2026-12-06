@@ -5,9 +5,13 @@ import { useLocation } from "react-router-dom";
 
 import { useNotificationsBell } from "../features/notifications";
 import { AppShell } from "../features/shell/AppShell";
+import { SharedStates } from "../features/states/SharedStates";
+import { useAccountKind } from "../hooks/useAccountKind";
 import { routes } from "../routes";
+import { isKnownPath } from "../routing/knownPath";
 
 import { AuthProvider } from "./common/AuthProvider";
+import { OfflineBanner } from "./common/OfflineBanner";
 import MainRoutes from "./MainRoutes";
 
 import "../styles/global.css"
@@ -22,6 +26,10 @@ const MainLayout: FC = (): ReactElement => {
   const { pathname } = useLocation();
   // The bell and its panel for signed-in parents (G1-C7); undefined (no bell) for guests and staff.
   const notifications = useNotificationsBell();
+  const account = useAccountKind();
+  // A guest on an unknown address gets the 404 full screen, without the shell (G6-C7; the 404 page draws its own
+  // logo and offline banner).
+  const guestNotFound = account === "guest" && !isKnownPath(pathname);
   const fullScreenPage = () => fullScreenPages.find((page) => page === pathname);
 
   if (DevRoutes && pathname.startsWith("/dev/")) {
@@ -32,30 +40,47 @@ const MainLayout: FC = (): ReactElement => {
     );
   }
 
+  if (guestNotFound) {
+    return (
+      <AuthProvider>
+        <>
+          <MainRoutes />
+          <SharedStates />
+        </>
+      </AuthProvider>);
+  }
+
   if (fullScreenPage()) {
     return (
       <AuthProvider>
-        <MainRoutes />
+        <>
+          <OfflineBanner />
+          <MainRoutes />
+          <SharedStates />
+        </>
       </AuthProvider>);
   }
 
   // Shell B (G1-C3) around every other page. The page area keeps today's container, so today's pages sit as before.
   return (
     <AuthProvider>
-      <AppShell notifications={notifications}>
-        <Grid
-          container
-          spacing={0}
-          direction="column"
-          alignItems="center"
-          justifyContent="center"
-          sx={{ flex: 1 }}
-        >
-          <Container maxWidth="xl">
-            <MainRoutes />
-          </Container>
-        </Grid>
-      </AppShell>
+      <>
+        <AppShell notifications={notifications}>
+          <Grid
+            container
+            spacing={0}
+            direction="column"
+            alignItems="center"
+            justifyContent="center"
+            sx={{ flex: 1 }}
+          >
+            <Container maxWidth="xl">
+              <MainRoutes />
+            </Container>
+          </Grid>
+        </AppShell>
+        <SharedStates />
+      </>
     </AuthProvider>
   );
 };

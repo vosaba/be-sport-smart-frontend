@@ -6,3 +6,45 @@
 .vh-soon h1 { font-family: var(--font-display); font-size: 22px; font-weight: 400; margin: 0 0 6px; overflow-wrap: anywhere; }
 .vh-soon p { margin: 4px 0; color: var(--ink-2); overflow-wrap: anywhere; }
 .vh-soon--inline { margin: 12px auto 0; }
+
+/* ---------- G6-C7: offline banner ---------- */
+.vh-offline-live:empty { display: none; }
+.vh-offline-live--sticky { position: sticky; top: 0; z-index: 6; }
+.vh-root.vh-offline { background: var(--navy-900); color: var(--cream-50); border-bottom: 3px solid var(--gold-400); }
+.vh-offline__in { display: flex; align-items: center; gap: 10px; max-width: 1360px; margin: 0 auto; padding: 9px 40px; min-height: 44px;
+  box-sizing: border-box; font-size: 15px; line-height: 1.35; }
+.vh-offline__in > .vh-ico { color: var(--gold-400); flex: none; }
+.vh-offline__in b { font-weight: 700; }
+.shell--phone .vh-offline__in, .vh-state--full .vh-offline__in { padding: 8px 16px; font-size: 14.5px; }
+
+/* ---------- G6-C7: 404 ---------- */
+.vh-state__act { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; }
+.vh-state__act .MuiButton-root { min-height: 44px; }
+.vh-root.vh-state--full { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; min-height: 100vh;
+  padding: 0; background: var(--page); }
+.vh-state__top { display: flex; justify-content: center; padding: 28px 16px 0; }
+.vh-state__logo { display: inline-flex; min-height: 44px; align-items: center; border-radius: var(--radius-sm); }
+.vh-state__logo img { height: 64px; width: auto; display: block; }
+.vh-state--full .vh-state__card { margin: 24px auto 40px; padding: 0 16px; }
+.vh-state--full .vh-empty { background: var(--surface); border: 2px solid var(--ink); border-radius: var(--radius-md);
+  box-shadow: var(--shadow-twill); padding: 28px 22px 30px; }
+.vh-state .vh-empty__title { font-size: 26px; line-height: 1.2; }
+@media (max-width: 599.95px) {
+  .vh-state__top { padding-top: 18px; }
+  .vh-state__logo img { height: 48px; }
+  .vh-state .vh-empty__title { font-size: 22px; }
+  .vh-state__act { flex-direction: column; align-items: stretch; width: 100%; }
+}
+
+/* ---------- G6-C7: page skeleton ---------- */
+.vh-skel-page { width: 100%; max-width: 1360px; margin: 0 auto; padding: 28px 40px; box-sizing: border-box; min-height: 30vh; }
+.vh-skel { display: block; border-radius: 6px; background: var(--cream-300, #E3D6B8); }
+.vh-skel--title { height: 30px; width: 420px; max-width: 70%; }
+.vh-skel--line { height: 16px; width: 560px; max-width: 85%; margin-top: 10px; }
+.vh-skel-page__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 24px; }
+.vh-skel--card { height: 160px; border-radius: 10px; }
+@media (max-width: 599.95px) { .vh-skel-page { padding: 18px 16px; } .vh-skel--card { height: 110px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .vh-skel { animation: vh-skel-pulse 1.4s ease-in-out infinite; }
+  @keyframes vh-skel-pulse { 50% { opacity: .55; } }
+}
