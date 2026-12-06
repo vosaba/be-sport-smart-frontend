@@ -5,6 +5,8 @@ import { defineConfig, devices } from '@playwright/test'
 // Chromium only. Another address: E2E_BASE_URL=http://host:port npm run e2e
 export default defineConfig({
   testDir: './e2e',
+  // Loads / and /scorecard once before the tests, so a cold Vite (after code changes) doesn't time out the first test.
+  globalSetup: './e2e/global-setup.ts',
   fullyParallel: false,
   workers: 1,
   retries: 0,
