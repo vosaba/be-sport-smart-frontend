@@ -60,6 +60,13 @@ async function expectHitArea(locator: Locator, what: string) {
   expect(size.height, `${what} height`).toBeGreaterThanOrEqual(44)
 }
 
+/** Scrolls so `target` sits just under the phone's top bar (the design's "Scrolled down"). */
+async function scrollToTop(page: Page, target: Locator) {
+  const top = await target.evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
+  await page.evaluate((y) => window.scrollTo(0, y), top - 64)
+  await page.waitForTimeout(100)
+}
+
 const chart = (page: Page) => page.getByTestId('height-chart')
 const marks = (page: Page, name: string) => chart(page).locator(`[data-mark="${name}"]`)
 const logCount = (page: Page) => page.getByTestId('growth-log-count')
@@ -185,7 +192,7 @@ test.describe('read only', () => {
       await expect(page.locator('#heights li')).toHaveCount(name === 'Ava' ? 4 : 2)
       await shot(page, `app-375-${name.toLowerCase()}-1`)
       // Phone 2, "Scrolled down": the log at the top, then BMI and the meaning.
-      await page.evaluate(() => { document.querySelector('#heights')!.closest('.vh-card')!.scrollIntoView({ block: 'start' }); window.scrollBy(0, -64) })
+      await scrollToTop(page, page.locator('#heights').locator('xpath=ancestor::*[contains(@class,"vh-card")][1]'))
       await shot(page, `app-375-${name.toLowerCase()}-2`)
       await noSidewaysScroll(page)
     })
@@ -231,7 +238,7 @@ test.describe('states the seed has no athlete for (answers edited in the browser
       await page.mouse.move(0, 0)
       await shot(page, `app-${label}-ava-no-weight`, label === '1440')
       if (label === '375') {
-        await page.getByTestId('growth-bmi-today').scrollIntoViewIfNeeded()
+        await scrollToTop(page, page.locator('#heights').locator('xpath=ancestor::*[contains(@class,"vh-card")][1]'))
         await shot(page, 'app-375-ava-no-weight-2')
       }
     })

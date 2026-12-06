@@ -40,11 +40,14 @@ test.describe('Dana (parent with athletes)', () => {
   })
 
   test('?a= with a real id selects that athlete, is removed, and the choice is kept per parent', async ({ page }) => {
-    await page.goto(`/growth?a=${seed.athletes.Mia}`)
-    await expect(page).toHaveURL(/\/growth$/)
+    await page.goto(`/standings?a=${seed.athletes.Mia}`)
+    await expect(page).toHaveURL(/\/standings$/)
     await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Mia)
     expect(await page.evaluate((key) => localStorage.getItem(key), `bss.selectedAthlete.${seed.parentUserId}`)).toBe(seed.athletes.Mia)
 
+    // Kept on another athlete page: the Growth page (G3-C3) shows Mia's growth.
+    await page.goto('/growth')
+    await expect(page.getByRole('heading', { level: 1, name: 'Mia’s growth' })).toBeVisible()
     await page.goto('/standings')
     await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Mia)
 
@@ -54,15 +57,15 @@ test.describe('Dana (parent with athletes)', () => {
   })
 
   test('?a= with an id that is not hers is removed and ignored', async ({ page }) => {
-    await page.goto(`/growth?a=${seed.athletes.Leo}`)
+    await page.goto(`/standings?a=${seed.athletes.Leo}`)
     await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Leo)
-    await page.goto('/growth?a=00000000-0000-0000-0000-000000000001')
-    await expect(page).toHaveURL(/\/growth$/)
+    await page.goto('/standings?a=00000000-0000-0000-0000-000000000001')
+    await expect(page).toHaveURL(/\/standings$/)
     await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Leo)
   })
 
   test('?a= on a family-wide page does not switch the athlete', async ({ page }) => {
-    await page.goto(`/growth?a=${seed.athletes.Leo}`)
+    await page.goto(`/standings?a=${seed.athletes.Leo}`)
     await expect(currentAthlete(page)).toHaveAttribute('data-athlete-id', seed.athletes.Leo)
     await page.goto(`/family?a=${seed.athletes.Ava}`)
     await expect(page).toHaveURL(/\/family$/)
