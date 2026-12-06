@@ -99,6 +99,14 @@
 .es--phone .es-acts .es-stamp { flex: 1; }
 .es--phone .es-acts .MuiButton-root { padding: 0 10px; }
 
+/* "Right child?" (G1-C6; design .rchild): gold edge and wash, title in the display face, two small buttons */
+.es-rchild { border: 2px solid var(--gold-600); background: var(--gold-100); border-radius: 10px; padding: 9px 12px 11px; display: grid; gap: 6px; min-width: 0; }
+.es-rchild__t { font-family: var(--font-display); font-weight: 400; font-size: 17px; display: flex; gap: 8px; align-items: center; }
+.es-rchild__t .vh-ico { color: var(--gold-700); width: 20px; height: 20px; flex: none; }
+.es-rchild p { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--ink); }
+.es-rchild__acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
+.es-rchild__acts .MuiButton-root { white-space: normal; text-align: left; }
+
 /* the save bar's states (C4 drew the resting one) */
 .sc-savebar b { font-weight: 700; }
 .sc-savebar__sp { flex: 1; }

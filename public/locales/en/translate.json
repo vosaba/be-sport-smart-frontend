@@ -251,7 +251,9 @@
     "signIn": "Sign in",
     "createAccount": "Create free account",
     "signOut": "Sign out",
-    "signOutFailed": "Couldn't sign out. Try again."
+    "signOutFailed": "Couldn't sign out. Try again.",
+    "slipClosed": "{{name}}’s open slip was closed. Nothing was stamped.",
+    "slipClosedNoName": "The open slip was closed. Nothing was stamped."
   },
   "sports": {
     "groups": {
@@ -389,7 +391,8 @@
         "coach": "{{measure}}, {{value}}, measured by a coach",
         "notUsedForRanking": "not used for ranking",
         "pending": "not saved yet"
-      }
+      },
+      "pending": "Not saved yet"
     },
     "rightChild": {
       "shrink": "{{name}}’s last {{measure}} was {{last}} {{unit}}. {{value}} {{unit}} is {{diff}} {{unit}} less, and kids don’t shrink. Is this box for {{name}}?",
@@ -399,7 +402,15 @@
       "bigChangeNoDate": "{{name}}’s last {{measure}} was {{last}} {{unit}}. {{value}} {{unit}} is a big change. Is this box for {{name}}?",
       "outsideAgeRange": "{{value}} {{unit}} is unusual for a {{age}}-year-old. Is this box for {{name}}?",
       "outsideAgeRangeAn": "{{value}} {{unit}} is unusual for an {{age}}-year-old. Is this box for {{name}}?",
-      "wingVsHeight": "{{name}}’s height is {{height}} cm. A wing span of {{value}} cm is {{diff}} cm away from it. Is this box for {{name}}?"
+      "wingVsHeight": "{{name}}’s height is {{height}} cm. A wing span of {{value}} cm is {{diff}} cm away from it. Is this box for {{name}}?",
+      "ui": {
+        "title": "Right child?",
+        "yes": "Yes, stamp it for {{name}}",
+        "yesNoName": "Yes, stamp it",
+        "noName": "this child",
+        "switch": "No, switch athlete",
+        "close": "No, close the slip"
+      }
     },
     "page": {
       "title": "{{name}}’s tryout scorecard",
@@ -458,7 +469,22 @@
       "minutesAgo": "{{n}} minutes ago",
       "hourAgo": "1 hour ago",
       "hoursAgo": "{{n}} hours ago",
-      "byThemselves": "Stamps save by themselves."
+      "byThemselves": "Stamps save by themselves.",
+      "retry": "Retry",
+      "signIn": "Sign in",
+      "kept": {
+        "couldntSave": "Couldn’t save.",
+        "paused": "Saving is paused for a moment.",
+        "offline": "You look offline. The last {{n}} stamps are kept on this device and nothing is lost.",
+        "offlineOne": "You look offline. The last stamp is kept on this device and nothing is lost.",
+        "server": "The server didn’t answer. The last {{n}} stamps are kept on this device.",
+        "serverOne": "The server didn’t answer. The last stamp is kept on this device.",
+        "rateLimited": "The last {{n}} stamps are kept on this device and save by themselves.",
+        "rateLimitedOne": "The last stamp is kept on this device and saves by itself.",
+        "unauthorized": "Please sign in again. The last {{n}} stamps are kept on this device.",
+        "unauthorizedOne": "Please sign in again. The last stamp is kept on this device.",
+        "dropped": "Couldn’t save {{measure}}."
+      }
     },
     "strip": {
       "no1": "No. 1 so far",

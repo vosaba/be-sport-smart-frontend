@@ -25,6 +25,7 @@ import { coachValues, DESIGN_MEASURES, MIA, MIA_LATEST, results, TODAY } from '.
 import { EntrySlipHost } from './EntrySlipHost';
 import { closeEntrySlip, openEntrySlip, resetEntrySlip, useEntrySlipStore } from './entrySlipStore';
 import { MEASURE } from './events';
+import { resetPendingStamps } from './pendingStampsStore';
 import { ScorecardPage } from './ScorecardPage';
 
 // G1-C5: the entry slip, saving and openEntrySlip. Design fixtures (Mia, the design's points: Height +10, a top
@@ -102,6 +103,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   resetEntrySlip();
+  resetPendingStamps();
   resetClock();
   useMeasuresStore.getState().reset();
   vi.restoreAllMocks();
@@ -300,9 +302,9 @@ describe('saving', () => {
     [saveError('invalid'), 'That value can’t be saved. Check it and try again.'],
     [saveError('server'), 'Couldn’t save. Try again.'],
     [saveError('offline'), 'Couldn’t save. Try again.'],
-  ])('a refused save keeps the slip open with its text (%s)', async (error, text) => {
+  ])('a refused save keeps the slip open with its text (%s; server and offline: a guest, which never queues)', async (error, text) => {
     const u = user();
-    renderScorecard(miaSource({ save: () => Promise.reject(error) }));
+    renderScorecard(miaSource({ kind: error.kind === 'invalid' ? 'signedIn' : 'guest', save: () => Promise.reject(error) }));
     await u.click(screen.getByRole('button', { name: 'Height, 148 cm, stamped' }));
     await u.type(within(slip()).getByRole('textbox', { name: 'Value in cm' }), '150');
     await u.click(screen.getByRole('button', { name: 'Stamp it' }));

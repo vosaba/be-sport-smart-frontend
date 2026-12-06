@@ -26,6 +26,8 @@ const TEXT = {
   notSure: 'not sure',
   didntTest: 'didn’t test',
   coach: 'COACH',
+  // proposed (G1-C6): a stamp kept on this device until it saves; the design draws no queued box
+  pending: 'Not saved yet',
 } as const;
 
 const aria = (key: keyof typeof ARIA, t: Translate, options: Record<string, unknown> = {}) =>

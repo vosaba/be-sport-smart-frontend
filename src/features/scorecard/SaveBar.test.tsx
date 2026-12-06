@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import { describe, expect, it, vi } from 'vitest';
 
 import { SaveBar } from './SaveBar';
 import { savedAgo } from './slipCopy';
@@ -27,5 +27,25 @@ describe('the save bar', () => {
     expect(screen.getByRole('status')).toHaveTextContent('Saved to Mia’s card · a moment agoStamps save by themselves.');
     rerender(<SaveBar name="Mia" athleteId="mia-id" t={t} phone state={{ athleteId: 'mia-id', status: 'saved', at: Date.now() }} />);
     expect(screen.getByRole('status')).toHaveTextContent(/^Saved to Mia’s card · a moment ago$/);
+  });
+
+  it.each([
+    ['offline', 2, 'Couldn’t save. You look offline. The last 2 stamps are kept on this device and nothing is lost.', ['Retry']],
+    ['offline', 1, 'Couldn’t save. You look offline. The last stamp is kept on this device and nothing is lost.', ['Retry']],
+    ['server', 3, 'Couldn’t save. The server didn’t answer. The last 3 stamps are kept on this device.', ['Retry']],
+    ['server', 1, 'Couldn’t save. The server didn’t answer. The last stamp is kept on this device.', ['Retry']],
+    ['rateLimited', 2, 'Saving is paused for a moment. The last 2 stamps are kept on this device and save by themselves.', []],
+    ['unauthorized', 2, 'Couldn’t save. Please sign in again. The last 2 stamps are kept on this device.', ['Sign in']],
+  ] as const)('kept on this device, %s (%i): a red alert with its words and button', (kind, count, text, buttons) => {
+    const onRetry = vi.fn();
+    const onSignIn = vi.fn();
+    render(<SaveBar name="Mia" athleteId="mia-id" t={t} onRetry={onRetry} onSignIn={onSignIn} state={{ athleteId: 'mia-id', status: 'kept', kind, count }} />);
+    const bar = screen.getByRole('alert');
+    expect(bar).toHaveClass('sc-savebar--off');
+    expect(bar).toHaveTextContent(text);
+    expect(within(bar).queryAllByRole('button').map((b) => b.textContent)).toEqual(buttons);
+    within(bar).queryAllByRole('button').forEach((b) => b.click());
+    expect(onRetry).toHaveBeenCalledTimes(buttons[0] === 'Retry' ? 1 : 0);
+    expect(onSignIn).toHaveBeenCalledTimes(buttons[0] === 'Sign in' ? 1 : 0);
   });
 });

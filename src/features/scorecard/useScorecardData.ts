@@ -11,6 +11,7 @@ import { useCombineDayStatus } from '../combine-day/combineDayStatus';
 import type { BoardState } from './boardCopy';
 import { useOpenSlipMeasure } from './entrySlipStore';
 import { buildScorecard, type ScorecardModel } from './model';
+import { usePendingStampsFor } from './pendingStampsStore';
 
 export interface ScorecardData {
   model: ScorecardModel;
@@ -33,6 +34,8 @@ export function useScorecardData(source: AthleteSource): ScorecardData {
   const helpers = useMeasureHelpers();
   const combineDayStatus = useCombineDayStatus(source.athleteId);
   const active = useOpenSlipMeasure(source.athleteId);
+  // Stamps kept on this device until they save (G1-C6): only the signed-in source queues.
+  const queued = usePendingStampsFor(source.kind === 'signedIn' ? source.athleteId : null);
   const { measures } = helpers;
 
   const model = useMemo(() => buildScorecard({
@@ -41,9 +44,10 @@ export function useScorecardData(source: AthleteSource): ScorecardData {
     athlete: source.athlete,
     results: source.results,
     combineDayStatus,
+    pending: queued,
     active,
     today: now(),
-  }), [measures, source.latest, source.athlete, source.results, combineDayStatus, active]);
+  }), [measures, source.latest, source.athlete, source.results, combineDayStatus, queued, active]);
 
   // Values failed when the source answered with an error and holds no values at all (profile values come with them).
   const valuesFailed = source.status === 'error' && Object.keys(source.latest).length === 0;
