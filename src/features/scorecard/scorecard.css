@@ -90,7 +90,13 @@ button.sc-box:hover { border-color: var(--navy-800); }
 .sc-box--coach .vh-stamp--coach { position: static; transform: rotate(-3deg); justify-self: start; height: 16px; margin-top: 3px; }
 .sc-box--coach .sc-box__v { padding-right: 0; }
 .sc-box--active, button.sc-box--active:hover { border: 3px solid var(--navy-950); padding: 6px 8px 7px; box-shadow: 0 4px 0 var(--gold-400); background: var(--surface); }
-.sc-box--pending { border-style: dashed; }
+/* G1-C6: a stamp kept on this device until it saves: the value, a dashed red edge and the "not saved yet" mark. */
+.sc-box--pending { border-style: dashed; border-color: var(--red-600); background: #FFF6F3; }
+button.sc-box--pending:hover { border-color: var(--red-700); }
+.sc-box__pend { position: absolute; right: 6px; bottom: 6px; display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px 1px 4px; border-radius: 999px;
+  background: var(--surface); border: 1.5px dashed var(--red-600); color: var(--red-700); font-family: var(--font-label); font-weight: 700; font-size: 11px;
+  letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; }
+.sc-box__pend .vh-ico { width: 14px; height: 14px; flex: none; }
 
 /* ---------- notes under the columns ---------- */
 .sc-note, .sc-foot { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.35; color: var(--ink-2); margin: 0; }
@@ -116,6 +122,10 @@ button.sc-box:hover { border-color: var(--navy-800); }
 .sc-savebar { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 10px; background: var(--green-100); border: 1.5px solid var(--green-600); color: var(--ink);
   font-size: 14.5px; min-width: 0; min-height: 44px; }
 .sc-savebar > .vh-ico { color: var(--green-600); flex: none; }
+/* G1-C6: stamps kept on this device (scorecard C state 2). */
+.sc-savebar--off { background: #FFF6F3; border: 2px solid var(--red-600); }
+.sc-savebar--off > .vh-ico { color: var(--red-700); }
+.sc-savebar__btn { flex: none; }
 
 /* ---------- loading ---------- */
 .sc-skel { display: block; border-radius: 6px; background: var(--cream-300); }
@@ -191,6 +201,8 @@ button.sc-line { cursor: pointer; }
 .sc-line__mk { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--green-600); color: var(--green-600); display: grid; place-items: center; }
 .sc-line__mk .vh-ico { width: 14px; height: 14px; }
 .sc-line__mk--none { border: 0; }
+.sc-line--pending { background: #FFF6F3; }
+.sc-line--pending .sc-line__mk { border-color: var(--red-600); color: var(--red-700); border-style: dashed; }
 .sc-line--ns .sc-line__mk { border-color: var(--slate-500); color: var(--slate-600); border-style: dashed; }
 .sc-line--profile .sc-line__mk { border-color: var(--navy-300); color: var(--navy-800); }
 .sc-line--req .sc-line__mk { border-color: var(--gold-700); color: var(--gold-700); }

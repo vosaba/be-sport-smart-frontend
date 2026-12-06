@@ -1,6 +1,7 @@
 import { FC, ReactElement } from "react";
 import { Route, Routes } from "react-router-dom";
 
+import { PendingStampsSync } from "../features/scorecard/PendingStampsSync";
 import { ScorecardPage } from "../features/scorecard/ScorecardPage";
 import { NotFoundPage } from "../features/states/NotFoundPage";
 import { SignPage } from "../pages/SignPage";
@@ -23,6 +24,7 @@ const MainRoutes: FC = (): ReactElement => {
   return (
     <>
       <AthleteSync />
+      <PendingStampsSync />
       <DocumentTitle />
       <Routes>
         <Route path={routes.home} element={<LandingRedirect />} />

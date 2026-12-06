@@ -66,8 +66,10 @@ function valueAndMark(box: ScoreBoxModel, t: Translate): [JSX.Element, JSX.Eleme
 function ScoreLine({ box, label, name, t, readOnly, onOpen }: { box: ScoreBoxModel; label: string; name: string | null; t: Translate; readOnly: boolean; onOpen?: (box: ScoreBoxModel) => void }) {
   const interactive = !readOnly && opensSlip(box);
   const points = boxPoints(box, t);
-  const [value, mark] = valueAndMark(box, t);
-  const cls = ['sc-line', LINE_CLASS[box.state], box.active && interactive && 'sc-line--active'].filter(Boolean).join(' ');
+  const [value, drawnMark] = valueAndMark(box, t);
+  // A stamp kept on this device (G1-C6): the "not saved" mark instead of the check.
+  const mark = box.pending ? <span className="sc-line__mk" title={boxText('pending', t)}><VhIcon name="offline" /></span> : drawnMark;
+  const cls = ['sc-line', LINE_CLASS[box.state], box.active && interactive && 'sc-line--active', box.pending && 'sc-line--pending'].filter(Boolean).join(' ');
   const content = (
     <>
       <span className="sc-line__i" aria-hidden="true"><VhIcon name={measureIcon(box.measure)} /></span>

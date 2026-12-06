@@ -1,5 +1,6 @@
 // The scorecard's public surface for other features and groups. G1-C2: model, events, checks, copy helpers.
 // G1-C4: the page and its copy. G1-C5: openEntrySlip (the cross-group contract), the slip's host and the save path.
+// G1-C6: the stamps kept on this device (usePendingStampCount for G4's sign out, clearPendingStamps after it).
 export { buildScorecard, isBoxDone, playedSportKeys, scoreboardTiles, topMoversOf, TOP_MOVERS_COUNT, TOP_SPORTS_COUNT } from './model';
 export type { BoxDisplay, BoxState, EventCount, PendingValue, ScoreBox, ScoreboardModel, ScorecardEvent, ScorecardInput, ScorecardModel, SportTile } from './model';
 export { EVENT_LETTERS, EVENT_MEASURES, eventName, eventNameKey, eventOf, groupByEvent, MEASURE } from './events';
@@ -17,6 +18,9 @@ export { closeEntrySlip, openEntrySlip, useEntrySlipStore } from './entrySlipSto
 export type { EntrySlipRequest, EntrySlipResult, OpenSlip, SaveBarState } from './entrySlipStore';
 export { EntrySlipHost } from './EntrySlipHost';
 export { useStampSave } from './useStampSave';
+export { clearPendingStamps, flushPendingStamps, queuePolicy, usePendingStampCount, usePendingStampsFor } from './pendingStampsStore';
+export type { PendingStamp, QueueKind, QueuePolicy } from './pendingStampsStore';
+export { PendingStampsSync } from './PendingStampsSync';
 export { ScorecardCard } from './ScorecardCard';
 export { ScorecardPage, ScorecardView } from './ScorecardPage';
 export { ScoreSheet } from './ScoreSheet';

@@ -83,7 +83,38 @@ export const SAVE_BAR = {
   hourAgo: '1 hour ago',
   hoursAgo: '{{n}} hours ago',
   byThemselves: 'Stamps save by themselves.',
+  retry: 'Retry',
+  signIn: 'Sign in',
 } as const;
+
+/**
+ * The red bar while stamps are kept on this device (G1-C6). `lead` is bold. Offline is the design's (scorecard C
+ * state 2); server, rate limited and signed out are proposed (README architect decision 13).
+ */
+export const KEPT = {
+  couldntSave: 'Couldn’t save.',
+  paused: 'Saving is paused for a moment.',
+  offline: 'You look offline. The last {{n}} stamps are kept on this device and nothing is lost.',
+  offlineOne: 'You look offline. The last stamp is kept on this device and nothing is lost.',
+  server: 'The server didn’t answer. The last {{n}} stamps are kept on this device.',
+  serverOne: 'The server didn’t answer. The last stamp is kept on this device.',
+  rateLimited: 'The last {{n}} stamps are kept on this device and save by themselves.',
+  rateLimitedOne: 'The last stamp is kept on this device and saves by itself.',
+  unauthorized: 'Please sign in again. The last {{n}} stamps are kept on this device.',
+  unauthorizedOne: 'Please sign in again. The last stamp is kept on this device.',
+  // proposed: the snackbar for a kept stamp the server refused later (invalid) or whose athlete is gone (notFound)
+  dropped: 'Couldn’t save {{measure}}.',
+} as const;
+
+export const keptCopy = (key: keyof typeof KEPT, t: Translate, options: Record<string, unknown> = {}) =>
+  t(`scorecard.save.kept.${key}`, { defaultValue: KEPT[key], ...options });
+
+/** The kept bar's words: bold lead and the rest. */
+export function keptText(kind: 'offline' | 'server' | 'rateLimited' | 'unauthorized', count: number, t: Translate): { lead: string; rest: string } {
+  const lead = keptCopy(kind === 'rateLimited' ? 'paused' : 'couldntSave', t);
+  const rest = keptCopy(count === 1 ? `${kind}One` : kind, t, { n: count });
+  return { lead, rest };
+}
 
 export const slipText = (key: keyof typeof SLIP, t: Translate, options: Record<string, unknown> = {}) =>
   t(`scorecard.slip.${key}`, { defaultValue: SLIP[key], ...options });

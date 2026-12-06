@@ -40,6 +40,8 @@ function inner(box: ScoreBoxModel, t: Translate) {
         </>
       );
     case 'filled':
+      // A stamp kept on this device shows its value with the "not saved yet" mark instead of the check (G1-C6).
+      if (box.pending) return <BoxValue box={box} t={t} />;
       return <><BoxValue box={box} t={t} />{box.readOnly ? <LockMark decorative /> : <CheckMark decorative />}</>;
     case 'notSure':
       return <span className="sc-box__v" aria-hidden="true">NS<em>{boxText('notSure', t)}</em></span>;
@@ -79,6 +81,7 @@ export function ScoreBox({ box, label, name, t, readOnly = false, onOpen }: Scor
     <>
       <span className="sc-box__l" aria-hidden="true"><span>{label}</span>{points && <i>{points}</i>}</span>
       {inner(box, t)}
+      {box.pending && <span className="sc-box__pend" aria-hidden="true"><VhIcon name="offline" />{boxText('pending', t)}</span>}
     </>
   );
   if (!interactive) {

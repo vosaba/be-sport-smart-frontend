@@ -1,11 +1,13 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useCallback, useEffect, useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 import type { AthleteSource } from '../../domain/athlete';
 import { notifyEvaluationFailed } from '../../helpers/evaluationErrorHelpers';
 import { useSportName } from '../../hooks/useSportName';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import EvaluationDashboard from '../../pages/EvaluationDashboard';
+import { routes } from '../../routes';
 import { useCurrentAthlete } from '../../stores/athleteSource';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
 import { PHONE_QUERY } from '../shell/useShell';
@@ -63,6 +65,9 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
   const name = source.athlete?.name ?? null;
   const readOnly = source.readOnly;
   const { athleteId } = source;
+  const navigate = useNavigate();
+  // The signed-out save bar's "Sign in" (G1-C6; G6-C7's session-expired dialog replaces it): kept stamps flush after.
+  const signIn = useCallback(() => navigate(routes.signIn), [navigate]);
 
   // Evaluation failed: B0's snackbar; the band keeps the last tiles it had (or says it couldn't work them out).
   const evaluationFailed = board === 'failed';
@@ -100,7 +105,7 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
   const end = (
     <>
       <GrowthLine heightAt18={heightAt18} name={name} t={t} link={!readOnly} />
-      {!readOnly && <SaveBar name={name} athleteId={athleteId} t={t} phone={phone} />}
+      {!readOnly && <SaveBar name={name} athleteId={athleteId} t={t} phone={phone} onSignIn={signIn} />}
     </>
   );
 
