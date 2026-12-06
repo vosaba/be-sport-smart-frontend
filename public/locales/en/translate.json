@@ -61,7 +61,21 @@
       "confirm": "Confirm"
     },
     "brand": "Be Sport Smart",
-    "brandDescription": "Be smart about your sport, use your full potential."
+    "brandDescription": "Be smart about your sport, use your full potential.",
+    "numberWords": {
+      "one": "one",
+      "two": "two",
+      "three": "three",
+      "four": "four",
+      "five": "five",
+      "six": "six",
+      "seven": "seven",
+      "eight": "eight",
+      "nine": "nine",
+      "ten": "ten",
+      "eleven": "eleven",
+      "twelve": "twelve"
+    }
   },
   "auth": {
     "fields": {
@@ -705,6 +719,49 @@
         "other": "Something went wrong on our side. Nothing was saved. Try again.",
         "deleteFailed": "The card couldn’t be deleted. Try again."
       }
+    }
+  },
+  "growth": {
+    "age": "{{years}} y {{months}} m",
+    "change": {
+      "first": "first height",
+      "short": "{{cm}} cm",
+      "thisMonth": "{{cm}} cm this month",
+      "oneMonth": "{{cm}} cm in 1 month",
+      "months": "{{cm}} cm in {{months}} months"
+    },
+    "since": {
+      "thisMonth": "{{count}} heights this month",
+      "oneMonth": "{{count}} heights in one month",
+      "months": "{{count}} heights in {{months}} months"
+    },
+    "chart": {
+      "legendTitle": "Height in cm, by age",
+      "measuredAtHome": "Measured at home",
+      "estimatedPath": "Estimated path to 18",
+      "measured": "Measured",
+      "estimate": "Estimate",
+      "showTable": "Show as a table",
+      "today": "today",
+      "ageInYears": "age in years",
+      "endLabel": "about {{cm}} cm",
+      "endSub": "at 18 · estimate",
+      "endLabelSmall": "about {{cm}}",
+      "endSubSmall": "cm at 18",
+      "latestLabel": "{{cm}} cm",
+      "latestOf": "{{date}} · latest of {{count}}",
+      "onlyHeight": "{{date}} · the only height so far",
+      "point": "{{cm}} cm on {{date}}",
+      "pointCoach": "{{cm}} cm on {{date}}, measured by a coach",
+      "aria": "{{name}}’s height by age: {{points}}.",
+      "ariaNoName": "Height by age: {{points}}.",
+      "ariaNone": "no heights yet",
+      "ariaEstimate": "Estimated height at 18: about {{cm}} cm.",
+      "oneHeightTitle": "Measure again around {{date}} to see the line.",
+      "oneHeightTitleNoDate": "Measure again in a few months to see the line.",
+      "oneHeightTitleDue": "Measure again now to see the line.",
+      "oneHeightBody": "One height gives the estimate at 18; two or more draw how {{subject}} is growing.",
+      "oneHeightBodyThey": "One height gives the estimate at 18; two or more draw how they are growing."
     }
   }
 }

@@ -7,6 +7,16 @@ export function ageInMonths(birthYear: number, birthMonth: number, today: Date):
   return (today.getFullYear() - birthYear) * 12 + (today.getMonth() + 1 - birthMonth);
 }
 
+/**
+ * Age in years to the day, for placing a dated value on a chart (G3's height chart): the whole months of
+ * `ageInMonths` plus the share of the current month gone (the 1st counts as 0), so two heights a week apart don't
+ * sit on one spot. `floor` of it is always the whole-year age.
+ */
+export function ageInYearsExact(birthYear: number, birthMonth: number, date: Date): number {
+  const daysInMonth = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  return (ageInMonths(birthYear, birthMonth, date) + (date.getDate() - 1) / daysInMonth) / 12;
+}
+
 /** Whole years, as pages show it ("11 yrs"). */
 export function ageOn(birthYear: number, birthMonth: number, today: Date): number {
   return Math.floor(ageInMonths(birthYear, birthMonth, today) / 12);
