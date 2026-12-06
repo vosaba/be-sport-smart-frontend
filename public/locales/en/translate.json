@@ -592,5 +592,119 @@
       "title": "Time to measure {{name}} again",
       "body": "{{Possessive}} last height is from {{date}}. Kids grow; the card should too."
     }
+  },
+  "family": {
+    "athletes": {
+      "addTitle": "Add athlete",
+      "editTitle": "Edit {{name}}",
+      "close": "Close",
+      "cancel": "Cancel",
+      "saveAdd": "Save athlete",
+      "saveEdit": "Save changes",
+      "saving": "Saving…",
+      "name": {
+        "label": "Name",
+        "placeholder": "First name or nickname",
+        "hint": "A first name or a nickname. It shows on the cards and never in a web address."
+      },
+      "birth": {
+        "label": "Birth month and year",
+        "month": "Month",
+        "year": "Year",
+        "monthLabel": "Birth month",
+        "yearLabel": "Birth year",
+        "hint": "Month and year are enough; no day needed.",
+        "ageAdd": "Age {{age}} today. Fills the Age box in Event S.",
+        "ageEdit": "Age {{age}} today. Changing the birth date or gender re-ranks all {{total}} sports.",
+        "ageEditNoTotal": "Age {{age}} today. Changing the birth date or gender re-ranks every sport."
+      },
+      "gender": {
+        "label": "Gender",
+        "girl": "Girl",
+        "boy": "Boy",
+        "hint": "The formulas rank sports separately for girls and boys."
+      },
+      "plays": {
+        "label": "Plays",
+        "optional": "optional",
+        "hint": "Sports this athlete plays now, each with a position if you know it. They are marked in the standings.",
+        "position": "Position (optional)",
+        "positionLabel": "{{sport}} position",
+        "noPositions": "no positions in this sport",
+        "remove": "Remove {{sport}}",
+        "add": "Add a sport",
+        "max": "Five sports at most.",
+        "loading": "Loading the sports…",
+        "search": "Find a sport",
+        "closePicker": "Close",
+        "pickerLabel": "Sports to add",
+        "none": "No sport matches “{{query}}”.",
+        "positionsOf": "Positions: {{list}}",
+        "positionOption": "{{position}} ({{sport}})"
+      },
+      "colour": {
+        "label": "Colour",
+        "hint": "Marks this athlete’s cards and entry slips, so you always see whose box you are filling.",
+        "taken": "{{colour}}, taken by {{names}}",
+        "used": "{{colour}}, also used by {{names}}",
+        "names": "{{first}} and {{last}}"
+      },
+      "consent": {
+        "linePLACEHOLDER": "I’m this child’s parent or guardian and agree to the <terms>Terms</terms> and the <privacy>Privacy notice</privacy>.",
+        "tag": "placeholder text",
+        "given": "Consent given on {{date}}."
+      },
+      "note": {
+        "named": "Saving fills <b>Event S</b> (age and gender) and earns {{name}} the <b>S</b> patch.",
+        "unnamed": "Saving fills <b>Event S</b> (age and gender) and earns the athlete the <b>S</b> patch."
+      },
+      "delete": {
+        "title": "Delete {{name}}’s card",
+        "text": "Removes {{possessive}} scorecard, standings and growth history for good.",
+        "button": "Delete {{name}}’s card",
+        "confirm": "Delete {{name}}’s card for good?",
+        "cancel": "Cancel",
+        "yes": "Delete",
+        "deleting": "Deleting…",
+        "warn": "<b>{{name}} has a Combine Day request ({{date}}).</b> Deleting {{possessive}} card cancels the request.",
+        "warnNoDate": "<b>{{name}} has a Combine Day request.</b> Deleting {{possessive}} card cancels the request.",
+        "toast": "{{name}}’s card was deleted."
+      },
+      "errors": {
+        "nameRequired": "Add a first name or a nickname.",
+        "nameTooLong": "At most {{max}} characters.",
+        "monthRequired": "Pick the birth month.",
+        "yearRequired": "Pick the birth year.",
+        "yearRange": "Pick a year from the list.",
+        "birthInFuture": "That month hasn’t come yet. Pick the month the athlete was born.",
+        "genderRequired": "Pick Girl or Boy.",
+        "playsMax": "Five sports at most.",
+        "playsDuplicate": "This sport is in the list twice. Remove one.",
+        "playsUnknown": "This sport isn’t in the list any more. Remove it.",
+        "positionUnknown": "Pick a position from the list.",
+        "colour": "Pick one of the six colours.",
+        "consent": "Tick the box to add the athlete."
+      },
+      "server": {
+        "ageOutOfRange": "The rankings cover ages {{min}} to {{max}}. Check the birth month and year.",
+        "birthInFuture": "That birth month hasn’t come yet. Check the month and year.",
+        "birthInvalid": "Pick a birth year from {{min}} to {{max}}.",
+        "nameInvalid": "A name needs 1 to {{max}} characters.",
+        "genderInvalid": "Pick Girl or Boy.",
+        "colourInvalid": "Pick one of the six colours.",
+        "unknownSport": "{{sport}} isn’t one of the sports we rank. Remove it and add the sport from the list.",
+        "unknownPosition": "{{position}} isn’t a position in {{sport}}. Pick one from the list.",
+        "playsShape": "Plays holds up to five sports, each once. Check the list.",
+        "consentRequired": "Tick the consent box to add an athlete.",
+        "limit": "An account holds at most {{limit}} athletes.",
+        "catalogNotReady": "The sport list is still loading. Try again in a moment.",
+        "offline": "You’re offline, so nothing was saved. Try again when you’re back online.",
+        "unauthorized": "You’ve been signed out. Sign in again, then save.",
+        "notFound": "This athlete isn’t on your account any more.",
+        "rateLimited": "Too many tries. Wait a moment, then try again.",
+        "other": "Something went wrong on our side. Nothing was saved. Try again.",
+        "deleteFailed": "The card couldn’t be deleted. Try again."
+      }
+    }
   }
 }
