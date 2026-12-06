@@ -25,6 +25,7 @@ export type GetAvailableMeasuresRequest = S['GetAvailableMeasuresRequest'];
 export type SportCatalogDto = S['SportCatalogDto'];
 export type SportCatalogSportDto = S['SportCatalogSportDto'];
 export type SportCatalogPositionDto = S['SportCatalogPositionDto'];
+export type SportUseDto = S['SportUseDto'];
 export type UserInfoDto = S['UserInfo'];
 export type ReseedResponse = S['ReseedResponse'];
 

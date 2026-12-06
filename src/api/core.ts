@@ -1,10 +1,10 @@
 // Core commands used by new code, typed from the generated schema.
-import { slugOf, type CatalogueSport, type SportCatalogue } from '../domain/sports/catalogue';
+import { slugOf, type CatalogueSport, type SportCatalogue, type SportUse } from '../domain/sports/catalogue';
 
 import { command } from './client';
 import { saveError, toSaveError } from './errors';
 import type { components } from './schema';
-import type { AvailableMeasureDto, GetAvailableMeasuresRequest, SportCatalogDto, SportCatalogSportDto } from './types';
+import type { AvailableMeasureDto, GetAvailableMeasuresRequest, SportCatalogDto, SportCatalogSportDto, SportUseDto } from './types';
 
 type Schemas = components['schemas'];
 export type MeasureType = Schemas['MeasureType'];
@@ -42,21 +42,34 @@ export function toMeasure(m: AvailableMeasureDto): Measure {
 /** The code GetSportCatalog answers (503, retryable) while its cache warms; also used for an empty answer. */
 export const CATALOG_NOT_READY = 'CatalogNotReady';
 
+/** `uses` as sent (levels 1 to 3, server order); null stays null (not profiled). */
+const toUses = (uses: SportUseDto[] | null | undefined): SportUse[] | null => (uses
+  ? uses
+    .filter((u): u is SportUseDto & { measure: string } => !!u.measure && (u.level === 1 || u.level === 2 || u.level === 3))
+    .map((u) => ({ measure: u.measure, level: u.level as SportUse['level'] }))
+  : null);
+
+const toProfile = (e: { uses?: SportUseDto[] | null; countsMost?: string[] | null }) => {
+  const uses = toUses(e.uses);
+  return { uses, countsMost: uses ? (e.countsMost ?? []) : [] };
+};
+
 const toCatalogueSport = (s: SportCatalogSportDto & { key: string }): CatalogueSport => ({
   key: s.key,
   slug: s.slug || slugOf(s.key),
   computation: s.computation ?? null,
   requires: s.requires ?? [],
+  ...toProfile(s),
   positions: (s.positions ?? [])
     .filter((p): p is typeof p & { key: string } => !!p.key)
-    .map((p) => ({ key: p.key, slug: p.slug || slugOf(p.key), requires: p.requires ?? [] })),
+    .map((p) => ({ key: p.key, slug: p.slug || slugOf(p.key), requires: p.requires ?? [], ...toProfile(p) })),
 });
 
 /** GetSportCatalog's answer → the catalogue. An empty answer is "not ready", never a catalogue. */
 export function toSportCatalogue(dto: SportCatalogDto): SportCatalogue {
   const sports = (dto.sports ?? []).filter((s): s is typeof s & { key: string } => !!s.key).map(toCatalogueSport);
   if (sports.length === 0) throw saveError('server', { code: CATALOG_NOT_READY });
-  return { total: dto.total > 0 ? dto.total : sports.length, sports };
+  return { total: dto.total > 0 ? dto.total : sports.length, sports, profilesReady: dto.profilesReady === true };
 }
 
 export const coreApi = {

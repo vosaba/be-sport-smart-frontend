@@ -2674,11 +2674,14 @@ export interface components {
             /** Format: int32 */
             total: number;
             sports: components["schemas"]["SportCatalogSportDto"][] | null;
+            profilesReady: boolean;
         };
         SportCatalogPositionDto: {
             key: string | null;
             slug: string | null;
             requires: string[] | null;
+            uses: components["schemas"]["SportUseDto"][] | null;
+            countsMost: string[] | null;
         };
         SportCatalogSportDto: {
             key: string | null;
@@ -2686,6 +2689,8 @@ export interface components {
             computation: string | null;
             requires: string[] | null;
             positions: components["schemas"]["SportCatalogPositionDto"][] | null;
+            uses: components["schemas"]["SportUseDto"][] | null;
+            countsMost: string[] | null;
         };
         SportDto: {
             type?: components["schemas"]["ComputationType"];
@@ -2695,6 +2700,11 @@ export interface components {
             } | null;
             formula?: string | null;
             disabled?: boolean;
+        };
+        SportUseDto: {
+            measure: string | null;
+            /** Format: int32 */
+            level: number;
         };
         /** @enum {string} */
         SupportedOAuthProviders: "Github" | "Google";
