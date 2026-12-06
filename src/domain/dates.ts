@@ -75,6 +75,11 @@ export function shortDateYear(date: DateInput): string {
   return `${shortDate(date)} ${y}`;
 }
 
+/** "March 2012": a birth month and year (Family cards: "born March 2012"). */
+export function monthYear(year: number, month: number): string {
+  return `${MONTHS_LONG[month - 1] ?? ''} ${year}`.trim();
+}
+
 /** True for a well-formed YYYY-MM-DD that names a real day. */
 export function isIsoDate(value: unknown): value is string {
   if (typeof value !== 'string') return false;

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -71,7 +71,8 @@ describe('who lands where on /', () => {
     api({ 'athletes/getAthletes': () => athletesResponse([]) });
     renderAt('/', 'parent');
     await pathIs('/family');
-    await placeholder('Family');
+    // G4-C5's Family page with no athlete (G4-C4's first-athlete page replaces it).
+    expect(await screen.findByRole('heading', { level: 1, name: 'Name your first athlete' })).toBeInTheDocument();
   });
 
   it('an Admin-only account goes to /sport-score-data and loads no athletes', async () => {
@@ -128,7 +129,7 @@ describe('routes and redirects', () => {
 
   it.each([
     ['/standings', 'Standings'], ['/standings/volleyball', 'StandingsSport'], ['/growth', 'Growth'],
-    ['/family', 'Family'], ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'],
+    ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'],
     ['/shared/AbC123', 'SharedCard'], ['/forgot-password', 'ForgotPassword'], ['/terms', 'Terms'], ['/privacy', 'Privacy'],
     ['/unsubscribe', 'Unsubscribe'], ['/admin/combine-day', 'CombineDayAdmin'],
   ])('%s shows its development placeholder (%s)', async (path, page) => {
@@ -173,6 +174,16 @@ describe('routes and redirects', () => {
       await pathIs('/sport-score-data');
     },
   );
+
+  it('/family is the Family page for a parent (G4-C5), the placeholder for a guest (G6)', async () => {
+    api();
+    renderAt('/family', 'parent');
+    expect(await screen.findByRole('heading', { level: 1, name: 'My athletes' })).toBeInTheDocument();
+    expect(screen.queryByTestId('coming-soon')).toBeNull();
+    cleanup();
+    renderAt('/family', 'guest');
+    await placeholder('Family');
+  });
 
   it('/family shows Retry when GetAthletes failed', async () => {
     api({ 'athletes/getAthletes': () => { throw httpError(503); } });

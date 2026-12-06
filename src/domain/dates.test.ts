@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { addDays, daysBetween, isIsoDate, isoDate, localDate, longDate, shortDate, shortDateYear, weekdayShortDate } from './dates';
+import { addDays, daysBetween, isIsoDate, isoDate, localDate, longDate, monthYear, shortDate, shortDateYear, weekdayShortDate } from './dates';
 
 describe('dates', () => {
   it('adds and counts days across month, year and daylight-saving changes', () => {
@@ -17,6 +17,11 @@ describe('dates', () => {
     expect(shortDate('2026-09-12')).toBe('12 Sep');
     expect(longDate('2026-12-05')).toBe('5 December');
     expect(weekdayShortDate('2027-03-13')).toBe('Sat 13 Mar');
+  });
+
+  it('formats a birth month and year (Family cards)', () => {
+    expect(monthYear(2012, 3)).toBe('March 2012');
+    expect(monthYear(2015, 8)).toBe('August 2015');
   });
 
   it('reads a Date as its local day', () => {

@@ -1,9 +1,11 @@
-import { FC, lazy, ReactElement, Suspense } from "react";
+import { FC, ReactElement } from "react";
 import { Route, Routes } from "react-router-dom";
 
+import { FamilyPage } from "../features/family/FamilyPage";
 import { PendingStampsSync } from "../features/scorecard/PendingStampsSync";
 import { ScorecardPage } from "../features/scorecard/ScorecardPage";
 import { NotFoundPage } from "../features/states/NotFoundPage";
+import { useAccountKind } from "../hooks/useAccountKind";
 import { SignPage } from "../pages/SignPage";
 import SportManagerPage from "../pages/SportManager";
 import { routes } from "../routes";
@@ -15,13 +17,13 @@ import { AthletePage, EvaluationRedirect, FamilyWidePage, LandingRedirect } from
 import { SignInForm } from "./account/SignInForm";
 import { SignUpForm } from "./account/SignUpForm";
 
-// /dev/athletes (G4-C3): the parent's athletes with Edit and Add, inside the shell, until Family (G4-C5) replaces it.
-const AthleteEditorDevPage = import.meta.env.DEV ? lazy(() => import("../features/family/athletes/AthleteEditorDevPage")) : null;
-
 // Routes for pages not built yet show a "Coming soon" placeholder in development builds only; production builds
 // answer them with the 404 page (01-base B3b item 4).
 const soon = (page: string, chunk: string, athletePage = false): ReactElement =>
   import.meta.env.DEV ? <ComingSoon page={page} chunk={chunk} athletePage={athletePage} /> : <NotFoundPage />;
+
+/** /family: the Family page (G4-C5) for parents; guests keep the placeholder until G6 decides what they see. */
+const FamilyRoute: FC = (): ReactElement => (useAccountKind() === "guest" ? soon("Family", "G6") : <FamilyPage />);
 
 const MainRoutes: FC = (): ReactElement => {
   return (
@@ -40,7 +42,7 @@ const MainRoutes: FC = (): ReactElement => {
         <Route path={routes.growth} element={<AthletePage>{soon("Growth", "G3", true)}</AthletePage>} />
 
         {/* Family-wide pages. */}
-        <Route path={routes.family} element={<FamilyWidePage needsAthletes>{soon("Family", "G4")}</FamilyWidePage>} />
+        <Route path={routes.family} element={<FamilyWidePage needsAthletes><FamilyRoute /></FamilyWidePage>} />
         <Route path={routes.combineDay} element={<FamilyWidePage>{soon("CombineDay", "G5")}</FamilyWidePage>} />
 
         {/* Public pages. */}
@@ -56,10 +58,6 @@ const MainRoutes: FC = (): ReactElement => {
         {/* Staff pages. */}
         <Route path={routes.sportScoreData} element={<SportManagerPage/>} />
         <Route path={routes.adminCombineDay} element={soon("CombineDayAdmin", "G5")} />
-
-        {AthleteEditorDevPage && (
-          <Route path="/dev/athletes" element={<Suspense fallback={null}><AthleteEditorDevPage /></Suspense>} />
-        )}
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

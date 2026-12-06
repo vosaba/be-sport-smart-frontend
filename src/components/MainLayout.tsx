@@ -24,8 +24,7 @@ const MainLayout: FC = (): ReactElement => {
   const notifications = useNotificationsBell();
   const fullScreenPage = () => fullScreenPages.find((page) => page === pathname);
 
-  // /dev/athletes (G4-C3) needs the signed-in parent and the shell, so it is one of MainRoutes' pages.
-  if (DevRoutes && pathname.startsWith("/dev/") && pathname !== "/dev/athletes") {
+  if (DevRoutes && pathname.startsWith("/dev/")) {
     return (
       <Suspense fallback={null}>
         <DevRoutes />

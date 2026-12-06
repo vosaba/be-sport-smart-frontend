@@ -75,6 +75,30 @@ describe('useFamilyResults', () => {
     const { result } = renderHook(() => useFamilyResults());
     await waitFor(() => expect(result.current.status).toBe('error'));
     expect(Object.keys(result.current.resultsById).sort()).toEqual(['leo-id', 'mia-id']);
+    // Per athlete (G4-C5): only Ava's card shows the error; the list itself answered.
+    expect(result.current.statusById).toEqual({ 'leo-id': 'ready', 'mia-id': 'ready', 'ava-id': 'error' });
+    expect(result.current.listStatus).toBe('ready');
+  });
+
+  it('carries GetAthletes\' per-athlete summary and the re-measure interval from the list, before any evaluation', async () => {
+    api({ 'athletes/getAthletes': () => athletesResponse([mia, ava, leo], 120) });
+    setAccount('parent');
+    await startParentSession();
+    const { result } = renderHook(() => useFamilyResults());
+    expect(result.current.summaryById['leo-id']).toEqual(leo.latest);
+    expect(result.current.summaryById['ava-id']).toEqual(ava.latest);
+    expect(result.current.remeasureAfterDays).toBe(120);
+    expect(result.current.statusById['mia-id']).toBe('loading');
+    await waitFor(() => expect(result.current.statusById['mia-id']).toBe('ready'));
+  });
+
+  it('reports a failed GetAthletes as listStatus error', async () => {
+    api({ 'athletes/getAthletes': () => { throw httpError(500); } });
+    setAccount('parent');
+    await startParentSession().catch(() => undefined);
+    const { result } = renderHook(() => useFamilyResults());
+    await waitFor(() => expect(result.current.listStatus).toBe('error'));
+    expect(result.current.athletes).toEqual([]);
   });
 
   it('is empty for a guest', () => {
