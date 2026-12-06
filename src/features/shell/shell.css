@@ -7,6 +7,8 @@
 .shell { min-height: 100vh; display: flex; flex-direction: column; background: var(--page);
   background-image: radial-gradient(rgba(20, 33, 61, .045) 1px, transparent 1.2px); background-size: 7px 7px; }
 .vh-root.shell-top { position: relative; z-index: 7; background: transparent; background-image: none; }
+/* Phone: the top bar stays on screen while the page scrolls (the Scorecard's strip sticks under it, G1-C4). */
+.shell--phone .vh-root.shell-top { position: sticky; top: 0; }
 .shell-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .shell--tabbar .shell-main { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
 .shell-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
