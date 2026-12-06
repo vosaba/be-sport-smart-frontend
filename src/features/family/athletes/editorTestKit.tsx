@@ -1,3 +1,4 @@
+/* eslint-disable react-refresh/only-export-components -- test helpers, never hot-reloaded */
 // Test helpers for the athlete editor's C4 tests (live preview, phone steps, first-athlete page): a small stateful
 // mocked server, the session and the clock. Made-up Parker fixtures only. Not a test file itself.
 import { act, render, screen, waitFor, within } from '@testing-library/react';
