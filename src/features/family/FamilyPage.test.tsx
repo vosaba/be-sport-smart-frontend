@@ -482,10 +482,13 @@ describe('the account (G4-C7)', () => {
     scorecards[scorecards.length - 1].focus();
     const user = userEvent.setup();
     const names: string[] = [];
-    for (let i = 0; i < 7; i++) {
+    for (let i = 0; i < 16 && names[names.length - 1] !== 'Sign out'; i++) {
       await user.tab();
       names.push((document.activeElement as HTMLElement).textContent?.trim() ?? '');
     }
-    expect(names).toEqual(['Edit profile', 'Change password', 'Download my data', 'Privacy notice', 'Terms', 'Delete account and all cards', 'Sign out']);
+    // G4-C6's shared-sport hint links sit between the cards and the account; then the account, in order.
+    const start = names.indexOf('Edit profile');
+    expect(names.slice(0, start).every((name) => /’s /.test(name))).toBe(true);
+    expect(names.slice(start)).toEqual(['Edit profile', 'Change password', 'Download my data', 'Privacy notice', 'Terms', 'Delete account and all cards', 'Sign out']);
   });
 });
