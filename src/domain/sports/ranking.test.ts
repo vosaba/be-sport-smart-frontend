@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ENTRY_NAMES, testCatalogue } from '../../test/catalogueFixture';
+import { ENTRY_NAMES, rankedFor, testCatalogue } from '../../test/catalogueFixture';
 import type { Play, RankedSportRow } from '../athlete';
 
 import { bySlug, byKey, entryKeys, groupOfPosition, requiresFor } from './catalogue';
@@ -263,5 +263,16 @@ describe('toScore, withRanking', () => {
     expect(ranked.rows.slice(0, 2)).toMatchObject([{ key: 'tennis', rank: 1, tier: 'top1' }, { key: 'golf', rank: 2, tier: 'top2', played: true }]);
     expect(withRanking(base, null)).toBe(base);
     expect(withRanking(ranked, null)).toMatchObject({ rows: [], total: null, sharpness: 10 });
+  });
+});
+
+describe('rankedFor (test fixture for mocked sources)', () => {
+  it('gives ranked rows from a few scores', () => {
+    const ranked = rankedFor({ volleyball: 1.2, swimming: 2.5 }, [{ sport: 'swimming', position: null }]);
+    expect(ranked.total).toBe(33);
+    expect(ranked.sports).toHaveLength(48);
+    expect(topSports(ranked.rows, 5).map((r) => [r.key, r.rank, r.tier, r.played])).toEqual([
+      ['volleyball', 1, 'top1', false], ['swimming', 2, 'top2', true],
+    ]);
   });
 });

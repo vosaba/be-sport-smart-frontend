@@ -89,24 +89,39 @@ export interface SportResult {
   result: number | null;
 }
 
-/** B4's ranked row (G2-C1 "What other chunks read from B4"). B3b only types it; B4 fills `rows`. */
+/**
+ * B4's ranked row (G2-C1 "What other chunks read from B4"), built by src/domain/sports/ranking.ts. Rows come in rank
+ * order (ties by key, rows without a score last). When nothing is ranked (README decision 15: all finite results
+ * equal) every `rank` and `rankInGroup` is null and every `tier` is 'unknown'; see `isRanked(rows)`.
+ */
 export interface RankedSportRow {
+  /** Catalogue key: the computation name (`team_handball`) or the group key (`football`). */
   key: string;
+  /** For addresses: `/standings/{slug}` (never the key). */
   slug: string;
+  /** Lower is a closer match. Null when not a finite number. A group without its own computation: its best position. */
   score: number | null;
+  /** Competition rank "of {total}" (1, 2, 2, 4); null without a score or when nothing is ranked. */
   rank: number | null;
   tier: RankTier;
+  /** The athlete's plays name this sport. */
   played: boolean;
+  /** Ascending score within the sport (ties by key), positions without a score last. */
   positions: RankedPositionRow[];
 }
 
 export interface RankedPositionRow {
+  /** The position's computation name (`volleyball_setter`, `libero`). */
   key: string;
   slug: string;
   score: number | null;
+  /** Competition rank within the sport ("1st", "1st", "3rd of 6 positions"); null without a score. */
   rankInGroup: number | null;
+  /** The number of positions of the sport ("of 6 positions"). */
   groupSize: number;
+  /** From its own score. */
   tier: RankTier;
+  /** A plays entry names this position. */
   played: boolean;
 }
 
@@ -117,9 +132,9 @@ export interface AthleteResults {
   /** 0 to 100: the points of the measures that have a value. */
   sharpness: number;
   profileWarnings: ProfileWarning[];
-  /** B4's ranked rows; empty until B4. */
+  /** B4's 33 ranked rows; [] while the catalogue is not loaded (signed-in sources are 'loading' until it is). */
   rows: RankedSportRow[];
-  /** The catalogue length ("of 33"); null until B4. Never hard-code it. */
+  /** The catalogue length ("of 33"); null while the catalogue is not loaded. Never hard-code it. */
   total: number | null;
 }
 

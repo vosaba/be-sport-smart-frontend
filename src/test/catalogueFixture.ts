@@ -2,7 +2,9 @@
 // entries. Names only (public), no formulas. Tests use it through mockCommands (a default handler) or directly.
 import { toSportCatalogue } from '../api/core';
 import type { SportCatalogDto } from '../api/types';
+import type { AthleteResults, Play } from '../domain/athlete';
 import type { SportCatalogue } from '../domain/sports/catalogue';
+import { rankSports } from '../domain/sports/ranking';
 
 /** The 29 sports without positions (Volleyball has its own computation and positions). */
 export const STANDALONE_SPORTS = [
@@ -47,3 +49,13 @@ export const ENTRY_NAMES: string[] = [
   ...STANDALONE_SPORTS,
   ...Object.values(SPORT_GROUPS).flatMap((g) => [...(g.computation ? [g.computation] : []), ...g.positions]),
 ];
+
+/**
+ * Ranked rows for a mocked source: `makeAthleteResults({ ...rankedFor({ volleyball: 1.2, swimming: 2.5 }) })`.
+ * Entries not given have no score (Unknown rows).
+ */
+export function rankedFor(scores: Record<string, number | null>, plays: Play[] = []): Pick<AthleteResults, 'sports' | 'rows' | 'total'> {
+  const sports = ENTRY_NAMES.map((name) => ({ name, result: scores[name] ?? null }));
+  const { rows, total } = rankSports(testCatalogue(), sports, plays);
+  return { sports, rows, total };
+}
