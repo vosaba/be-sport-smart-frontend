@@ -196,5 +196,54 @@
     "kick": {
       "label": "Kick speed"
     }
+  },
+  "shell": {
+    "brand": "Be Sport Smart",
+    "logoTitle": "To {{name}}’s scorecard",
+    "logoTitleFamily": "To Family",
+    "logoTitleGuest": "To the scorecard",
+    "logoTitleStaff": "To Sport score data",
+    "productNav": "Product",
+    "nav": {
+      "scorecard": "Scorecard",
+      "standings": "Standings",
+      "growth": "Growth",
+      "combineDay": "Combine Day",
+      "combine": "Combine",
+      "family": "Family",
+      "profile": "Profile"
+    },
+    "athletesNav": "Athletes and family",
+    "athletesLoading": "Loading your athletes",
+    "athleteTab": "{{name}}, {{age}}",
+    "pill": "Athlete: {{name}}, {{age}}. Switch athlete",
+    "pillFamily": "Family. Switch athlete",
+    "menu": {
+      "label": "Switch athlete",
+      "athletes": "Athletes",
+      "family": "Family",
+      "familySub": "my athletes and account",
+      "note": "Switching closes any open entry slip and says who is showing now."
+    },
+    "sheet": {
+      "title": "Who are we looking at?",
+      "family": "Family",
+      "note": "Switching closes any open entry slip."
+    },
+    "switchTo": "Switch to {{name}}",
+    "nowShowing": "Now showing {{name}}",
+    "close": "Close",
+    "notifications": "Notifications",
+    "notificationsNew": "Notifications, {{count}} new",
+    "admin": {
+      "menu": "Admin",
+      "sportScoreData": "Sport score data",
+      "combineDayAdmin": "Combine Day admin"
+    },
+    "account": "Account",
+    "signIn": "Sign in",
+    "createAccount": "Create free account",
+    "signOut": "Sign out",
+    "signOutFailed": "Couldn't sign out. Try again."
   }
 }

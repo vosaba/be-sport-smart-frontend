@@ -1,14 +1,12 @@
-
 import { Grid } from "@mui/material";
-import Box from "@mui/material/Box";
 import Container from "@mui/material/Container";
 import { FC, lazy, ReactElement, Suspense } from "react";
 import { useLocation } from "react-router-dom";
 
+import { AppShell } from "../features/shell/AppShell";
 import { routes } from "../routes";
 
 import { AuthProvider } from "./common/AuthProvider";
-import { MainNav } from "./common/MainNav";
 import MainRoutes from "./MainRoutes";
 
 import "../styles/global.css"
@@ -38,29 +36,23 @@ const MainLayout: FC = (): ReactElement => {
       </AuthProvider>);
   }
 
+  // Shell B (G1-C3) around every other page. The page area keeps today's container, so today's pages sit as before.
   return (
     <AuthProvider>
-      <Box
-        sx={{
-          backgroundImage: "url(/assets/cool-background.svg)",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "cover",
-        }}
-      >
-        <MainNav />
+      <AppShell>
         <Grid
           container
           spacing={0}
           direction="column"
           alignItems="center"
           justifyContent="center"
-          sx={{ minHeight: "calc(100vh - 65px)" }}
+          sx={{ flex: 1 }}
         >
           <Container maxWidth="xl">
             <MainRoutes />
           </Container>
         </Grid>
-      </Box>
+      </AppShell>
     </AuthProvider>
   );
 };

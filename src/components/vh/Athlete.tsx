@@ -62,6 +62,11 @@ export interface AthleteTabProps {
   age?: number;
   /** The athlete on screen: the raised tab, filled with their colour. */
   active?: boolean;
+  /** The aria-current value of the raised tab: 'page' (default), or 'true' where the tab names an athlete or the
+   * family rather than a page (the shell's tab row). */
+  current?: 'page' | 'true';
+  /** Tooltip, e.g. the full name when a long one is cut short. */
+  title?: string;
   /** Renders a link; otherwise a button. */
   href?: string;
   onClick?: MouseEventHandler<HTMLElement>;
@@ -69,7 +74,7 @@ export interface AthleteTabProps {
 }
 
 /** One athlete's tab in the shell's tab row (shell B). */
-export function AthleteTab({ name, colour, age, active = false, href, onClick, className }: AthleteTabProps) {
+export function AthleteTab({ name, colour, age, active = false, current = 'page', title, href, onClick, className }: AthleteTabProps) {
   const cls = ['vh-atab', active && 'vh-atab--on', className].filter(Boolean).join(' ');
   const content: ReactNode = (
     <>
@@ -82,7 +87,8 @@ export function AthleteTab({ name, colour, age, active = false, href, onClick, c
     className: cls,
     style: athleteColourStyle(colour),
     'aria-label': age !== undefined ? `${name}, ${age}` : undefined,
-    'aria-current': active ? ('page' as const) : undefined,
+    'aria-current': active ? current : undefined,
+    title,
     onClick,
   };
   return href ? <a href={href} {...common}>{content}</a> : <button type="button" {...common}>{content}</button>;
