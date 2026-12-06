@@ -138,13 +138,13 @@ function PreviewColumn({ form, facts, taken, label, patches, sharpness, homeMax,
     <div className="ap-col" role="group" aria-labelledby={labelId} style={athleteColourStyle(facts.colour)} data-testid="athlete-card-preview">
       <p className="ap-lab" id={labelId}>{label}</p>
       <article className="fam-card ap-card" role="img" aria-label={summary(facts, line, patches, sharpness, playsText, t)}>
-        <header className="fam-card__head ap-card__head">
+        <div className="fam-card__head ap-card__head">
           <AthleteAvatar name={facts.name ?? ''} colour={facts.colour} size="xl" />
           <div className="fam-card__who">
             <b className="ap-card__name">{facts.name ?? k('unnamed')}</b>
             <p>{line ?? k('noProfile')}</p>
           </div>
-        </header>
+        </div>
         <div className="fam-card__body ap-card__body">
           <div className="ap-card__p">
             {patches ? <LetterPatches states={patches} size="sm" /> : <span className="fam-skel fam-skel--patches" />}
