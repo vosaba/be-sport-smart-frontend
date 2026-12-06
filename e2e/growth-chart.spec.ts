@@ -71,9 +71,7 @@ test.describe('chart states on the design numbers', () => {
             .filter((r) => r.left < over.right && over.left < r.right && r.top < over.bottom && over.top < r.bottom).length
         })
         expect(clash).toBe(0)
-        // "Show as a table" moves focus to the log.
-        await history.getByRole('link', { name: 'Show as a table' }).click()
-        await expect(page.locator('#heights')).toBeFocused()
+        // "Show as a table" (focus moves to the heights log) is checked on the Growth page: e2e/growth.spec.ts.
       }
     })
   }

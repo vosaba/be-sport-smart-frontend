@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import MainRoutes from '../components/MainRoutes';
 import { resetClock, setClock } from '../domain/clock';
 import { useAthleteStore } from '../stores/AthleteStore';
-import { type CommandHandler, httpError, mockCommands } from '../test/apiMock';
+import { bodiesFor, type CommandHandler, httpError, mockCommands } from '../test/apiMock';
 import { athletesResponse, evaluationResponse, valuesResponse } from '../test/athleteFixtures';
 import i18nForTests from '../test/i18nForTests';
 import { setAccount, type TestAccount } from '../test/sessions';
@@ -127,7 +127,7 @@ describe('routes and redirects', () => {
   });
 
   it.each([
-    ['/standings', 'Standings'], ['/standings/volleyball', 'StandingsSport'], ['/growth', 'Growth'],
+    ['/standings', 'Standings'], ['/standings/volleyball', 'StandingsSport'],
     ['/family', 'Family'], ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'],
     ['/shared/AbC123', 'SharedCard'], ['/forgot-password', 'ForgotPassword'], ['/terms', 'Terms'], ['/privacy', 'Privacy'],
     ['/unsubscribe', 'Unsubscribe'], ['/admin/combine-day', 'CombineDayAdmin'],
@@ -211,8 +211,23 @@ describe('?a= on athlete pages', () => {
 
   it('the placeholder then shows the selected athlete', async () => {
     api();
-    renderAt('/growth?a=ava-id', 'parent');
+    renderAt('/standings?a=ava-id', 'parent');
     await waitFor(() => expect(screen.getByTestId('current-athlete')).toHaveAttribute('data-athlete-id', 'ava-id'));
+  });
+
+  it('/growth?a=<id> shows that athlete\'s growth (G3-C3), and every call names only that athlete', async () => {
+    const spy = api();
+    renderAt('/growth?a=ava-id', 'parent');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Ava’s growth' })).toBeInTheDocument();
+    const ids = spy.mock.calls.map(([, body]) => (body as { athleteId?: string } | undefined)?.athleteId).filter((id) => id !== undefined);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids)).toEqual(new Set(['ava-id']));
+    expect(bodiesFor(spy, 'athletes/getAthleteValues').some((b) => b.includeHistory === true)).toBe(true);
+  });
+
+  it('a guest on /growth keeps the placeholder until G6 builds the guest teaser', async () => {
+    renderAt('/growth', 'guest');
+    await placeholder('Growth');
   });
 
   it('a guest\'s ?a= is removed', async () => {

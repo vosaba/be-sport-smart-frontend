@@ -1,0 +1,125 @@
+/* The Growth page (G3-C3), p08 Growth C "Road to 18". Shapes and values from the design:
+   redesign/03-varsity-heritage-individual-layouts/_src/d_g3.py (growth_c; CSS .gc-over, .gC, .bmi-r, .mlog,
+   table.glog, .means) and assets/vh-kit.css (.d-head, .card-h, .m-h, .m-sub). The chart's own rules are in
+   heightChart.css; tokens from theme/vh/tokens.css; cards, tags, stamps and toasts are B3a's. */
+
+/* The page uses the full width of the shell (as the Scorecard does). */
+.shell-main:has(.gr-page) > .MuiGrid-container { justify-content: flex-start; }
+.shell-main:has(.gr-page) .MuiContainer-root { max-width: none; padding: 0; }
+
+.vh-root.gr-page { font-size: 15px; line-height: 1.45; color: var(--ink); }
+.gr-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.gr-muted { color: var(--ink-2); }
+.gr-fine { font-size: 13.5px; color: var(--ink-2); margin: 8px 0 0; line-height: 1.4; }
+.gr-page .gr-lab { font-family: var(--font-label); font-weight: 700; font-size: 14.5px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 8px; line-height: 1.2; }
+
+/* A text link as a button, drawn small, with a 44 px hit area. */
+.gr-page button.gr-lkbtn { position: relative; background: none; border: 0; padding: 0; font: 600 14px var(--font-body); color: var(--link);
+  text-decoration: underline; text-underline-offset: 3px; cursor: pointer; align-self: start; justify-self: start; }
+.gr-page button.gr-lkbtn::before { content: ""; position: absolute; left: 50%; top: 50%; width: max(100%, 44px); height: 44px; transform: translate(-50%, -50%); }
+.gr-page button.gr-lkbtn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 2px; }
+
+/* ---------- layouts ---------- */
+.gr-pad { padding: 22px 40px 34px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; min-width: 0; }
+.gr-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .8fr) minmax(0, 1fr); gap: 18px; align-items: start; min-width: 0; }
+.gr-grid--tablet { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gr-grid--tablet > :first-child { grid-column: 1 / -1; }
+@media (max-width: 1099.95px) { .gr-pad { padding-left: 24px; padding-right: 24px; } }
+.gr-phone { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; min-width: 0; }
+.gr-phone .vh-card__body { padding: 12px; }
+.gr-phone .gr-grid--tablet { grid-template-columns: minmax(0, 1fr); }
+
+/* ---------- header (.d-head; phone .m-h / .m-sub) ---------- */
+.gr-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; }
+.gr-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 30px; letter-spacing: .01em; line-height: 1.12; margin: 0; }
+.gr-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 16px; }
+.gr-head--phone { grid-template-columns: minmax(0, 1fr); }
+.gr-head--phone h1 { font-size: 21px; }
+.gr-head--phone p { margin: 0; font-size: 14.5px; }
+
+/* ---------- the numbers (.gc-over on the chart; a card above it from 600 px; .gc-over.m on phones) ---------- */
+.gr-nums { display: flex; gap: 30px; align-items: flex-end; flex-wrap: wrap; min-width: 0; }
+.gr-num { min-width: 0; }
+.gr-num__k { display: flex; gap: 6px; align-items: center; font-family: var(--font-label); font-weight: 700; font-size: 13px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); line-height: 1.3; }
+.gr-num__v { display: block; font-family: var(--font-num); font-weight: 700; font-size: 54px; line-height: 1; margin-top: 4px; color: var(--ink); white-space: nowrap; }
+.gr-num__v--s { font-size: 30px; }
+.gr-num__v small { font-family: var(--font-label); font-size: 16px; letter-spacing: .04em; color: var(--ink-2); margin-left: 5px; }
+.gr-num__ab { font-family: var(--font-label); font-weight: 700; font-size: .46em; letter-spacing: .04em; color: var(--ink-2); margin-right: .4em; text-transform: uppercase; }
+.gr-num__d { display: block; font-size: 13.5px; color: var(--ink-2); margin-top: 3px; }
+.gr-nums__adult { margin: 0; font-size: 15px; color: var(--ink-2); align-self: center; }
+.gr-nums--overlay { flex-wrap: nowrap; }
+.gr-nums-card .vh-card__body { padding: 14px 18px; }
+.gr-nums--phone { gap: 6px 16px; justify-content: space-between; }
+.gr-nums--phone .gr-num__k { font-size: 12px; gap: 5px; }
+.gr-nums--phone .vh-tag { font-size: 10.5px; height: 17px; padding: 0 4px; }
+.gr-nums--phone .gr-num__v { font-size: 34px; }
+.gr-nums--phone .gr-num__v--s { font-size: 22px; }
+.gr-nums--phone .gr-num__v small { font-size: 13px; }
+.gr-nums--phone .gr-num__d { font-size: 12.5px; }
+/* G6's samples: hatched, greyed figure, dashed edge. */
+.gr-num--sample, .gr-bmi__half--sample { padding: 4px 8px; border: 1.5px dashed var(--line-strong); border-radius: 6px;
+  background: repeating-linear-gradient(135deg, var(--surface) 0 10px, var(--surface-sunken) 10px 20px); }
+.gr-num--sample .gr-num__v, .gr-bmi__half--sample .gr-bmi__v { color: #6B7388; }
+
+/* ---------- the chart without a height ---------- */
+.gr-empty { display: grid; gap: 10px; justify-items: center; max-width: 380px; padding: 12px 16px; background: var(--surface); border-radius: 8px; }
+.gr-empty p { margin: 0; font-size: 15.5px; font-weight: 600; line-height: 1.35; }
+
+/* ---------- heights so far (table.glog; phone ul.mlog) ---------- */
+.gr-log__line { margin: 0 0 6px; font-size: 14.5px; color: var(--ink-2); }
+.gr-log__line--due { color: var(--ink); font-weight: 600; }
+.gr-log .vh-card__head .gr-muted { font-size: 15px; white-space: nowrap; }
+table.gr-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+table.gr-table:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.gr-table th, .gr-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.gr-table thead th { font-family: var(--font-label); font-weight: 700; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); border-bottom: 2px solid var(--ink); }
+.gr-table tbody th { font-weight: 600; white-space: nowrap; }
+.gr-table td:nth-child(2) { white-space: nowrap; }
+.gr-table__num { font-family: var(--font-num); font-weight: 700; white-space: nowrap; }
+.gr-table tr.gr-table__today th, .gr-table tr.gr-table__today td { background: var(--gold-100); }
+.gr-table td .MuiButton-root { margin: 2px 0; }
+.gr-log__coach { margin-left: 8px; vertical-align: middle; }
+ul.gr-mlog { list-style: none; margin: 0; padding: 0; }
+ul.gr-mlog:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.gr-mlog li { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14.5px; }
+.gr-mlog li:last-child { border-bottom: 0; }
+.gr-mlog li b { font-family: var(--font-num); white-space: nowrap; }
+.gr-mlog li span { color: var(--ink-2); text-align: right; }
+.gr-mlog li.gr-mlog__add { padding: 0 0 10px; }
+.gr-mlog li.gr-mlog__today b, .gr-mlog li.gr-mlog__today span { color: var(--ink); }
+
+/* ---------- BMI (.bmi-r) ---------- */
+.gr-bmi__row { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: start; }
+.gr-bmi__row--one { grid-template-columns: minmax(0, 1fr); }
+.gr-bmi__half { display: grid; justify-items: start; min-width: 0; }
+.gr-bmi__half .gr-lkbtn { margin-top: 4px; }
+.gr-bmi__k { display: flex; gap: 6px; align-items: center; min-height: 20px; font-family: var(--font-label); font-weight: 700; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); }
+.gr-bmi__v { display: block; font-family: var(--font-num); font-weight: 700; font-size: 32px; line-height: 1.1; color: var(--ink); }
+.gr-bmi__d { display: block; font-size: 13.5px; color: var(--ink-2); }
+.gr-bmi__arrow { color: var(--ink-2); align-self: center; }
+
+/* ---------- what it means (.means) ---------- */
+.gr-means p { margin: 0 0 8px; font-size: 15.5px; line-height: 1.45; }
+.gr-means p:last-child { margin-bottom: 0; }
+.gr-means ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14.5px; color: var(--ink-2); }
+.gr-means ul b { color: var(--ink); }
+
+/* ---------- states ---------- */
+.gr-skel { display: block; border-radius: 8px; background: var(--cream-300); }
+.gr-skel--title { height: 30px; width: 320px; max-width: 70%; }
+.gr-skel--line { height: 16px; width: 420px; max-width: 80%; margin-top: 8px; }
+.gr-skel--nums { height: 72px; width: 640px; max-width: 100%; }
+.gr-skel--chart { height: 430px; border-radius: 12px; }
+.gr-skel--chart-sm { height: 260px; border-radius: 12px; }
+.gr-skel--log { height: 260px; border-radius: 12px; }
+.gr-skel--card { height: 180px; border-radius: 12px; }
+@media (prefers-reduced-motion: no-preference) {
+  .gr-skel { animation: gr-pulse 1.4s ease-in-out infinite; }
+  @keyframes gr-pulse { 50% { opacity: .55; } }
+}
+.gr-problem { display: grid; gap: 10px; justify-items: start; padding: 18px; border: 2px dashed var(--line-strong); border-radius: 12px; background: var(--surface); }
+.gr-problem p { margin: 0; }
+.gr-toast { position: fixed; right: 24px; bottom: 24px; z-index: 1200; width: max-content; max-width: min(440px, calc(100vw - 32px)); }
+.gr-toast .vh-toast { box-shadow: 0 6px 18px rgba(12, 21, 40, .28); font-size: 15.5px; line-height: 1.35; }
+.gr-toast .vh-toast__body { display: grid; gap: 6px; justify-items: start; }
+.gr-toast--phone { left: 12px; right: 12px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; }
