@@ -245,5 +245,47 @@
     "createAccount": "Create free account",
     "signOut": "Sign out",
     "signOutFailed": "Couldn't sign out. Try again."
+  },
+  "scorecard": {
+    "events": {
+      "S": "Sign-in",
+      "M": "Measure",
+      "A": "About me",
+      "R": "Ready, set",
+      "T": "Timed events"
+    },
+    "count": {
+      "profile": "From {{name}}’s profile",
+      "profileNoName": "From the profile",
+      "done": "{{done}} of {{total}}",
+      "notSure": "{{count}} not sure",
+      "didntTest": "{{count}} didn’t test"
+    },
+    "combineDay": {
+      "count": {
+        "none": "At a facility",
+        "requested": "Requested",
+        "booked": "Booked",
+        "resultsPending": "Results on their way",
+        "results": "{{done}} of {{total}} · by a coach"
+      }
+    },
+    "value": {
+      "Female": "Girl",
+      "Male": "Boy"
+    },
+    "box": {
+      "notUsedForRanking": "not used for ranking"
+    },
+    "rightChild": {
+      "shrink": "{{name}}’s last {{measure}} was {{last}} {{unit}}. {{value}} {{unit}} is {{diff}} {{unit}} less, and kids don’t shrink. Is this box for {{name}}?",
+      "tooFast": "{{name}}’s last {{measure}} was {{last}} {{unit}} on {{date}}. {{value}} {{unit}} is {{diff}} {{unit}} more since then. Is this box for {{name}}?",
+      "tooFastNoDate": "{{name}}’s last {{measure}} was {{last}} {{unit}}. {{value}} {{unit}} is {{diff}} {{unit}} more. Is this box for {{name}}?",
+      "bigChange": "{{name}}’s last {{measure}} was {{last}} {{unit}} on {{date}}. {{value}} {{unit}} is a big change since then. Is this box for {{name}}?",
+      "bigChangeNoDate": "{{name}}’s last {{measure}} was {{last}} {{unit}}. {{value}} {{unit}} is a big change. Is this box for {{name}}?",
+      "outsideAgeRange": "{{value}} {{unit}} is unusual for a {{age}}-year-old. Is this box for {{name}}?",
+      "outsideAgeRangeAn": "{{value}} {{unit}} is unusual for an {{age}}-year-old. Is this box for {{name}}?",
+      "wingVsHeight": "{{name}}’s height is {{height}} cm. A wing span of {{value}} cm is {{diff}} cm away from it. Is this box for {{name}}?"
+    }
   }
 }
