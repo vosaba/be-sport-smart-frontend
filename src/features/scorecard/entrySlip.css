@@ -67,6 +67,8 @@
 .es-link .vh-ico { width: 18px; height: 18px; }
 .es-fac p { margin: 0; }
 .es-fac__go { justify-self: start; }
+/* A button drawn as a link: keep the button's own text colour over tokens.css' ".vh-root a" rule. */
+.vh-root a.es-fac__go { color: var(--cream-50); text-decoration: none; }
 
 /* the tray under the card (design mode h3): three columns from 1100 px, one stacked column below */
 .es--tray .es-b { grid-template-columns: 410px minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; }
