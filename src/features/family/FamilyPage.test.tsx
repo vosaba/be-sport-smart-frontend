@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { AthleteLatestSummary, AthleteResults, AthleteView, SourceStatus } from '../../domain/athlete';
 import { resetClock, setClock } from '../../domain/clock';
+import { useAccountStore } from '../../stores/AccountStore';
 import type { FamilyResults } from '../../stores/athleteSource';
 import { useAthleteStore } from '../../stores/AthleteStore';
 import { useMeasuresStore } from '../../stores/MeasuresStore';
@@ -26,7 +27,6 @@ import { FamilyPage } from './FamilyPage';
 
 vi.mock('../../i18', () => import('../../test/i18nForTests'));
 vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div data-testid="old-dashboard" /> }));
-vi.mock('../../components/account/CuteAvatar', () => ({ CuteAvatar: () => <span>avatar</span> }));
 
 const fam = vi.hoisted(() => ({ value: null as FamilyResults | null }));
 vi.mock('../../stores/athleteSource', async (importOriginal) => ({
@@ -383,5 +383,67 @@ describe('keyboard', () => {
     expect(document.activeElement).toHaveAccessibleName('Open Leo’s scorecard');
     await user.tab();
     expect(document.activeElement).toHaveAccessibleName('Edit Leo');
+  });
+});
+
+describe('the account (G4-C7)', () => {
+  const DANA = { email: 'dana@parker.test', displayName: 'Dana Parker', hasPassword: true, isAdmin: false };
+  beforeEach(() => {
+    useAccountStore.getState().reset();
+    setAccount('parent');
+    mockCommands({ 'identity/getAccount': () => DANA });
+  });
+  afterEach(() => vi.restoreAllMocks());
+
+  const accountCards = () => screen.getAllByRole('region').filter((r) => r.classList.contains('acc-card'));
+
+  it('Family: h2 "Account" under the cards, then Profile, Privacy & data and Sign out in one row', async () => {
+    renderFamily();
+    const heading = screen.getByRole('heading', { level: 2, name: 'Account' });
+    const grid = screen.getByRole('list', { name: 'Athlete cards' });
+    expect(grid.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(await screen.findByText('Dana Parker')).toBeInTheDocument();
+    expect(accountCards().map((c) => c.getAttribute('aria-labelledby') && within(c).getByRole('heading', { level: 3 }).textContent))
+      .toEqual(['Profile', 'Privacy & data', 'Sign out']);
+    expect(screen.queryByRole('switch')).toBeNull();
+  });
+
+  it('Profile: the account sits in the right column, above "Another athlete in the family?"', async () => {
+    renderFamily(familyOf([MIA]));
+    const side = document.querySelector('.fam-pgrid__side') as HTMLElement;
+    expect(await within(side).findByText('Dana Parker')).toBeInTheDocument();
+    expect(within(side).getAllByRole('region').filter((r) => r.classList.contains('acc-card'))).toHaveLength(3);
+    const quiet = within(side).getByText('Another athlete in the family?');
+    expect(within(side).getByRole('region', { name: 'Sign out' }).compareDocumentPosition(quiet) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('no athlete: Profile, Privacy & data and Sign out under "Name your first athlete"', async () => {
+    renderFamily(familyOf([]));
+    expect(screen.getByRole('heading', { level: 1, name: 'Name your first athlete' })).toBeInTheDocument();
+    expect(await screen.findByText('Dana Parker')).toBeInTheDocument();
+    expect(accountCards()).toHaveLength(3);
+    expect(screen.getByRole('button', { name: 'Delete account and all cards' })).toBeInTheDocument();
+  });
+
+  it('phone: the account rows under the list', async () => {
+    setPhone(true);
+    renderFamily();
+    expect(await screen.findByRole('button', { name: 'Profile Dana Parker · dana@parker.test' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Privacy & data Download · delete · notices' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
+  });
+
+  it('keyboard: after the cards, every account control in order', async () => {
+    renderFamily();
+    await screen.findByText('Dana Parker');
+    const scorecards = screen.getAllByRole('button', { name: /’s scorecard$/ });
+    scorecards[scorecards.length - 1].focus();
+    const user = userEvent.setup();
+    const names: string[] = [];
+    for (let i = 0; i < 7; i++) {
+      await user.tab();
+      names.push((document.activeElement as HTMLElement).textContent?.trim() ?? '');
+    }
+    expect(names).toEqual(['Edit profile', 'Change password', 'Download my data', 'Privacy notice', 'Terms', 'Delete account and all cards', 'Sign out']);
   });
 });
