@@ -80,11 +80,11 @@ async function clearAthletes(context: BrowserContext) {
 const dialog = (page: Page, name: string | RegExp = /^Add athlete$|^Edit /) => page.getByRole('dialog', { name })
 const saveButton = (page: Page, name = 'Save athlete') => page.getByRole('button', { name, exact: true })
 
-async function openDevPage(page: Page, size = DESK) {
+/** The Family page (G4-C5), where Add athlete and each card's Edit live (C3's /dev/athletes until C5). */
+async function openFamily(page: Page, size = DESK) {
   await page.setViewportSize(size)
-  await page.goto('/dev/athletes')
-  await expect(page.getByTestId('dev-athletes')).toBeVisible()
-  await expect(page.getByRole('status').filter({ hasText: /^Athletes:/ })).toHaveCount(0)
+  await page.goto('/family')
+  await expect(page.getByRole('heading', { level: 1, name: /^Name your first athlete$|^My athletes$|’s profile$/ })).toBeVisible()
 }
 
 async function fill(page: Page, v: { name: string; month: string; year: string; gender: 'Girl' | 'Boy' }, consent = true) {
@@ -116,8 +116,8 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
   })
 
   test('1440: add Noah (March 2020, Boy, soccer) → his scorecard shows 6 and Boy, Event S stamped', async ({ page, context }) => {
-    await openDevPage(page)
-    await expect(page.getByText('No athletes yet.')).toBeVisible()
+    await openFamily(page)
+    await expect(page.getByRole('heading', { level: 1, name: 'Name your first athlete' })).toBeVisible()
     const opener = page.getByRole('button', { name: 'Add athlete', exact: true })
     await opener.click()
     const d = dialog(page, 'Add athlete')
@@ -156,7 +156,7 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
       name: 'Noah', birthYear: 2020, birthMonth: 3, gender: 'Male', colour: 'purple', plays: [{ sport: 'soccer', position: null }], consentVersion: 'placeholder',
     })
     expect(created.ok()).toBe(true)
-    await openDevPage(page)
+    await openFamily(page)
     await page.getByRole('button', { name: 'Edit Noah' }).click()
     const d = dialog(page, 'Edit Noah')
     await expect(d).toBeVisible()
@@ -181,13 +181,13 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
       name: 'Nolan', birthYear: 2019, birthMonth: 4, gender: 'Male', colour: 'teal',
       plays: [{ sport: 'volleyball', position: 'volleyball_setter' }, { sport: 'football', position: 'football_quarterback' }],
     })
-    await expect(page.getByRole('list', { name: 'Athletes' })).toContainText('Nolan')
+    await expect(page.getByRole('heading', { level: 1, name: 'Nolan’s profile' })).toBeVisible()
     await page.goto('/scorecard')
     await expect(page.getByRole('group', { name: 'Age, 7, from Nolan’s profile' })).toBeVisible()
   })
 
   test('the server’s refusals show at the top of the form (real API answers)', async ({ page, context }) => {
-    await openDevPage(page)
+    await openFamily(page)
     const alert = () => dialog(page).getByRole('alert').first()
 
     // Half-year age outside the formulas' range: January 2022 is 4 years 11 months today → 4.5 → refused.
@@ -248,7 +248,7 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
       const r = await command(context.request, 'athletes/createAthlete', { name, birthYear: 2020, birthMonth: 3, gender: 'Male', colour, plays: [], consentVersion: 'placeholder' })
       expect(r.ok()).toBe(true)
     }
-    await openDevPage(page)
+    await openFamily(page)
     await page.getByRole('button', { name: 'Edit Noah' }).click()
     const d = dialog(page, 'Edit Noah')
     const section = d.getByRole('region', { name: 'Delete Noah’s card' })
@@ -267,7 +267,7 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
     await page.goto('/scorecard')
     await expect(page.getByRole('heading', { level: 1, name: 'Sam’s tryout scorecard' })).toBeVisible()
 
-    await page.goto('/dev/athletes')
+    await page.goto('/family')
     await page.getByRole('button', { name: 'Edit Sam' }).click()
     await page.getByRole('button', { name: 'Delete Sam’s card' }).click()
     await page.getByRole('button', { name: 'Delete', exact: true }).click()
@@ -278,7 +278,7 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
 
   test('a Combine Day request made since the page loaded: the warning shows and Delete asks again (answer mocked: G5 is not built)', async ({ page, context }) => {
     await command(context.request, 'athletes/createAthlete', { name: 'Noah', birthYear: 2020, birthMonth: 3, gender: 'Male', colour: 'purple', plays: [], consentVersion: 'placeholder' })
-    await openDevPage(page)
+    await openFamily(page)
     const sent: unknown[] = []
     await page.route('**/api/v1/athletes/deleteAthlete', async (route) => {
       if (route.request().method() !== 'POST') return route.fallback()
@@ -304,7 +304,7 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
   })
 
   test('keyboard: the fields in order, Escape closes and focus returns to Add athlete', async ({ page }) => {
-    await openDevPage(page)
+    await openFamily(page)
     const opener = page.getByRole('button', { name: 'Add athlete', exact: true })
     await opener.focus()
     await page.keyboard.press('Enter')
@@ -326,7 +326,7 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
 
   test('375: the full-screen sheet: Cancel on top, Save pinned, no sideways scroll, 44 px hit areas', async ({ page, context }) => {
     await command(context.request, 'athletes/createAthlete', { name: 'Sam', birthYear: 2016, birthMonth: 5, gender: 'Male', colour: 'blue', plays: [], consentVersion: 'placeholder' })
-    await openDevPage(page, PHONE)
+    await openFamily(page, PHONE)
     await page.getByRole('button', { name: 'Add athlete', exact: true }).click()
     const d = dialog(page, 'Add athlete')
     await expect(d).toBeVisible()
@@ -365,8 +365,8 @@ test.describe('second seed parent (new.parent): add, edit, delete through the re
     await expect(page.getByRole('group', { name: 'Age, 6, from Noah’s profile' })).toBeVisible()
     await closeToasts(page)
 
-    // Edit, with delete, as a sheet.
-    await page.goto('/dev/athletes')
+    // Edit, with delete, as a sheet (from the compact card's pencil on Family).
+    await page.goto('/family')
     await page.getByRole('button', { name: 'Edit Noah' }).click()
     const e = dialog(page, 'Edit Noah')
     await expect(e.getByRole('button', { name: 'Cancel' })).toBeInViewport()
@@ -442,8 +442,8 @@ test.describe('seed parent (Dana), read only: Edit Mia from her scorecard, then 
     for (const [size, name] of [[DESK, 'app-1440-edit-mia-combine-day'], [PHONE, 'app-375-edit-mia-combine-day']] as const) {
       await openMia(page, size)
       if (size === PHONE) {
-        // The phone scorecard has no "Edit profile" line (as drawn); the dev page opens the same editor.
-        await page.goto('/dev/athletes')
+        // The phone scorecard has no "Edit profile" line (as drawn); Family's compact card opens the same editor.
+        await page.goto('/family')
         await page.getByRole('button', { name: 'Edit Mia' }).click()
       } else {
         await page.getByRole('button', { name: 'Edit profile' }).click()

@@ -78,7 +78,8 @@
 .fam-pgrid__side { display: grid; gap: 0; align-content: start; min-width: 0; }
 @media (max-width: 1099.95px) { .fam-pgrid { grid-template-columns: minmax(0, 1fr); } }
 .fam-addquiet { display: flex; gap: 4px 8px; align-items: center; flex-wrap: wrap; margin: 14px 0 0; font-size: 15px; color: var(--ink-2); }
-.fam-addquiet .MuiButton-root { text-transform: none; letter-spacing: 0; font: 600 15px var(--font-body); color: var(--link); padding: 0 4px; }
+.fam-addquiet .MuiButton-root, .fam-addquiet .MuiButton-root:hover { text-transform: none; letter-spacing: 0; font: 600 15px var(--font-body); color: var(--link); padding: 0 4px;
+  box-shadow: none; border-color: transparent; transform: none; }
 
 /* ---------- phone ---------- */
 .fam-phone { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; min-width: 0; }
