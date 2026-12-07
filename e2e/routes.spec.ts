@@ -6,11 +6,11 @@ import { expect, type Page, test } from '@playwright/test'
 const PLACEHOLDERS: [string, string][] = [
   ['/growth', 'Growth'], ['/family', 'Family'],
   ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'], ['/shared/AbC123', 'SharedCard'],
-  ['/forgot-password', 'ForgotPassword'], ['/terms', 'Terms'], ['/privacy', 'Privacy'], ['/unsubscribe', 'Unsubscribe'],
+  ['/unsubscribe', 'Unsubscribe'],
   ['/admin/combine-day', 'CombineDayAdmin'],
 ]
 
-const ALL_ROUTES = ['/', '/scorecard', '/standings', '/standings/volleyball', '/sign-in', '/sign-up', '/sport-score-data', '/no-such-page', ...PLACEHOLDERS.map(([p]) => p)]
+const ALL_ROUTES = ['/', '/scorecard', '/standings', '/standings/volleyball', '/sign-in', '/sign-up', '/forgot-password', '/terms', '/privacy', '/sport-score-data', '/no-such-page', ...PLACEHOLDERS.map(([p]) => p)]
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = []

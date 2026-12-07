@@ -327,7 +327,7 @@ test.describe('a throwaway account: name, password, download, sign out, delete',
     const { context, page } = await throwawayContext(browser)
     await page.goto('/family')
     await card(page, 'Sign out').getByRole('button', { name: 'Sign out' }).click()
-    await expect(page).toHaveURL(/\/sign-in$/)
+    await expect(page).toHaveURL(/\/sign-in(\?reason=signed-out)?$/)
     expect((await command(context.request, 'identity/getAccount', {})).status()).toBe(401)
     await context.close()
   })
