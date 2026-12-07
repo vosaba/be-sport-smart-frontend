@@ -140,7 +140,7 @@ for (const viewport of [DESK, PHONE]) {
 
       await answer(page, 'signIn', 429, { code: 'RateLimited' }, { 'retry-after': '60' })
       await page.getByRole('button', { name: 'Sign in', exact: true }).click()
-      await expect(page.getByRole('alert')).toContainText('Too many tries. Wait a minute and try again.')
+      await expect(page.getByRole('alert')).toContainText('Too many tries. Try again in 60 seconds.')
       await noSideways(page)
       await shot(page, 'sign-in-too-many')
       await page.unroute('**/api/v1/identity/signIn')
@@ -219,7 +219,7 @@ for (const viewport of [DESK, PHONE]) {
       await page.getByLabel('Email').fill('dana@parker.test')
       await answer(page, 'requestPasswordReset', 429, { code: 'RateLimited' }, { 'retry-after': '900' })
       await page.getByRole('button', { name: 'Send link' }).click()
-      await expect(page.getByRole('alert')).toContainText('Too many tries. Wait 15 minutes and try again.')
+      await expect(page.getByRole('alert')).toContainText('Too many tries. Try again in 15 minutes.')
       await shot(page, 'forgot-too-many')
       await page.unroute('**/api/v1/identity/requestPasswordReset')
 

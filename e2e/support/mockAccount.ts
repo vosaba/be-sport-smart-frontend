@@ -44,10 +44,14 @@ export async function mockAccount(page: Page, account: MockAccount): Promise<voi
   await page.route('**/api/v1/identity/getAccount', (route) => account.kind === 'guest'
     ? route.fulfill({ status: 401, body: '' })
     : route.fulfill(json({ email: EMAIL, displayName: 'Dana Parker', hasPassword: true, isAdmin: account.kind === 'staff' || (account.kind === 'parent' && !!account.admin) })))
+  // Sport score data (today's admin page) lists no sports here: the page only needs to open. Every admin call it makes
+  // is answered here, because an unanswered one reaches the real API without a session, gets 401, and G6-C7's
+  // session-expired handling then signs the mocked account out.
+  if (account.kind === 'staff' || (account.kind === 'parent' && account.admin)) {
+    await page.route('**/api/v1/core/admin/sportManager/**', (route) => route.fulfill(json([])))
+  }
   if (account.kind !== 'parent') {
     await page.route('**/api/v1/athletes/**', (route) => route.fulfill({ status: 403, body: '' }))
-    // Sport score data (today's admin page) lists no sports here: the page only needs to open.
-    if (account.kind === 'staff') await page.route('**/api/v1/core/admin/sportManager/getSports', (route) => route.fulfill(json([])))
     return
   }
   await page.route('**/api/v1/athletes/getAthletes', (route) => {

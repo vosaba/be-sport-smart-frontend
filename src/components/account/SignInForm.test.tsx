@@ -71,7 +71,7 @@ describe('Sign in', () => {
     renderAuthAt(page, '/sign-in');
     const user = await fill();
     await user.click(submit());
-    expect(await screen.findByRole('alert')).toHaveTextContent('Too many tries. Wait a minute and try again.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Too many tries. Try again in 60 seconds.');
   });
 
   it('offline and a server failure have their own short notes, and Retry sends it again', async () => {

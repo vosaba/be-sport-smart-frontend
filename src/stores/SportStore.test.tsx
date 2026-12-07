@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { CoreService } from "../services/core-service/CoreService";
 import { ComputationResult, MeasureAvailability } from "../services/core-service/interfaces";
+import { httpError, networkError } from "../test/apiMock";
 
 import { MeasureValue } from "./interfaces/MeasureValue";
 import { useSportStore } from "./SportStore";
@@ -54,5 +55,37 @@ describe("SportStore.rankSports", () => {
 
     expect(useSportStore.getState()).toMatchObject({ loading: false, initialized: true, sports: ranked });
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
+  // G6-C7: the short message for the failure, never the server's text; the last results stay.
+  describe("server errors (G6-C7)", () => {
+    const RAW = "System.InvalidOperationException: Computation cache is empty";
+    const fail = async (error: unknown) => {
+      vi.spyOn(CoreService.prototype, "evaluateSports").mockRejectedValue(error);
+      vi.spyOn(console, "error").mockImplementation(() => undefined);
+      await act(async () => {
+        await useSportStore.getState().rankSports([height]);
+      });
+    };
+
+    it("a 500: the short message, never the server's text, and the last results stay", async () => {
+      await fail(httpError(500, { errorCode: "InternalError", errorMessage: RAW, detail: RAW }));
+      expect(await screen.findByText("Could not update your results. Please try again.")).toBeInTheDocument();
+      expect(document.body).not.toHaveTextContent("InvalidOperationException");
+      expect(useSportStore.getState()).toMatchObject({ loading: false, sports: lastResults });
+    });
+
+    it("a 429: when to try again, from errorData", async () => {
+      await fail(httpError(429, { errorCode: "RateLimited", errorMessage: RAW, errorData: { retryAfterSeconds: "20" } }));
+      expect(await screen.findByText("Too many tries. Try again in 20 seconds.")).toBeInTheDocument();
+      expect(useSportStore.getState().sports).toEqual(lastResults);
+    });
+
+    it("no answer: no snackbar (the offline banner says it), the last results stay", async () => {
+      await fail(networkError());
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+      expect(screen.queryByText(/Could not update/)).not.toBeInTheDocument();
+      expect(useSportStore.getState()).toMatchObject({ loading: false, sports: lastResults });
+    });
   });
 });

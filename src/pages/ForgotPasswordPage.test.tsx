@@ -86,7 +86,7 @@ describe('Forgot password: the request', () => {
     const u = user();
     await u.type(screen.getByLabelText('Email'), 'dana@parker.test');
     await u.click(screen.getByRole('button', { name: 'Send link' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Too many tries. Wait 14 minutes and try again.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Too many tries. Try again in 14 minutes.');
     expect(screen.getByLabelText('Email')).toHaveValue('dana@parker.test');
   });
 
@@ -189,7 +189,7 @@ describe('Forgot password: a new password from the emailed link', () => {
     await u.type(screen.getByLabelText('New password'), NEW_PASSWORD);
     await u.type(screen.getByLabelText('Confirm'), NEW_PASSWORD);
     await u.click(screen.getByRole('button', { name: 'Save password' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('Too many tries. Wait 15 minutes and try again.');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Too many tries. Try again in 15 minutes.');
     await u.click(screen.getByRole('button', { name: 'Save password' }));
     await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('You’re offline.'));
     expect(reset).toHaveBeenCalledTimes(2);

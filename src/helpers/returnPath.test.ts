@@ -5,7 +5,7 @@ import { clearReturnTo, peekReturnTo, RETURN_TO_KEY, returnPath, storeReturnTo }
 afterEach(() => sessionStorage.clear());
 
 describe('returnPath (G6-C2)', () => {
-  it.each(['/standings', '/standings/volleyball?x=1', '/family#privacy', '/combine-day', '/'])('keeps %s', (path) => {
+  it.each(['/standings', '/standings/volleyball?x=1', '/family?x=1', '/combine-day', '/'])('keeps %s', (path) => {
     expect(returnPath(path)).toBe(path);
   });
 
@@ -40,5 +40,11 @@ describe('returnPath (G6-C2)', () => {
   it('never trusts a stored value that is not valid any more', () => {
     sessionStorage.setItem(RETURN_TO_KEY, '//evil.com');
     expect(peekReturnTo()).toBeNull();
+  });
+});
+
+describe('returnPath drops the fragment (G6-C7 rule: reset tokens live there)', () => {
+  it('keeps path and query only', () => {
+    expect(returnPath('/family?x=1#privacy')).toBe('/family?x=1');
   });
 });

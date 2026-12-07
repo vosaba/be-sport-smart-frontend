@@ -20,6 +20,8 @@ export interface AuthError extends Error {
   /** Identity's messages for a refused password (errorDetails). */
   details?: string[];
   retryAfterSeconds?: number;
+  /** The failed call itself, for the shared wording of src/helpers/apiErrors.ts (G6-C7). */
+  source?: unknown;
 }
 
 function authError(kind: AuthErrorKind, extra: Partial<Omit<AuthError, 'kind'>> = {}): AuthError {
@@ -47,6 +49,12 @@ const isDuplicate = (code: string | undefined, body: ApiErrorBody): boolean =>
 /** Any failure of a sign-in, sign-up or reset call → AuthError. */
 export function toAuthError(error: unknown): AuthError {
   if (isAuthError(error)) return error;
+  const made = toKind(error);
+  made.source = error;
+  return made;
+}
+
+function toKind(error: unknown): AuthError {
   if (!isAxiosError(error)) return authError('server');
   if (!error.response) return authError('offline');
   const { status, headers } = error.response;

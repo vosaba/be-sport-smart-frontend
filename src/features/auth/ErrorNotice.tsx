@@ -2,6 +2,7 @@
 // Pages pass their own text for the kinds that mean something particular there (wrong pair, email used).
 import type { ReactNode } from 'react';
 
+import { apiErrorMessage } from '../../helpers/apiErrors';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 
 import type { AuthError } from './authErrors';
@@ -21,11 +22,12 @@ export function ErrorNotice({ error, onRetry, own }: ErrorNoticeProps) {
   if (mine) return <Notice tone="red" icon="info" role="alert" focus>{mine}</Notice>;
   switch (error.kind) {
     case 'tooManyTries': {
-      const minutes = error.retryAfterSeconds ? Math.max(1, Math.ceil(error.retryAfterSeconds / 60)) : 0;
+      // The shared line (apiErrors: "Too many tries. Try again in 2 minutes."); its first sentence is the bold lead.
+      const line = apiErrorMessage(error.source ?? error, (key, options) => t(key, options ?? {}) as string);
+      const [, lead, rest] = /^(.+?[.!?])\s+(.*)$/.exec(line) ?? [];
       return (
         <Notice tone="red" icon="clock" role="alert" focus>
-          <b>{t('auth.common.errors.tooManyTries')}</b>{' '}
-          {minutes > 1 ? t('auth.common.errors.tooManyTriesIn', { count: minutes }) : t('auth.common.errors.tooManyTriesWait')}
+          {lead ? <><b>{lead}</b> {rest}</> : line}
         </Notice>
       );
     }
@@ -39,7 +41,7 @@ export function ErrorNotice({ error, onRetry, own }: ErrorNoticeProps) {
     default:
       return (
         <Notice tone="red" icon="info" role="alert" focus>
-          <b>{t('auth.common.errors.serverTitle')}</b> {t('auth.common.errors.serverText')}
+          {apiErrorMessage(error.source ?? error, (key, options) => t(key, options ?? {}) as string)}
         </Notice>
       );
   }
