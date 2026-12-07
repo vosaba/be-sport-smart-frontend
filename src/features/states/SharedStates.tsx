@@ -9,7 +9,6 @@ import {
 import { useUserStore } from '../../stores/UserStore';
 
 import { retryAfterReconnect } from './reconnectRetry';
-import { SessionExpiredDialog } from './SessionExpiredDialog';
 import { expireSession } from './sessionExpiry';
 
 /** Any answer from the server counts (a 401 for a guest too). Not through axios, so it reports nothing itself. */
@@ -19,8 +18,8 @@ const probeServer = (): Promise<unknown> => fetch(`${config.backend.baseUrl}iden
 
 /**
  * The app-wide states of G6-C7, mounted once inside the router: wires the API interceptors (RestService) to the
- * connection store (offline banner) and to the session-expired dialog, watches the browser's online state, and runs the
- * stores' retries when the connection comes back. Renders the dialog.
+ * connection store and to the session-expired state (both are shown by the announcer strip), watches the browser's
+ * online state, and runs the stores' retries when the connection comes back. Renders nothing.
  */
 export function SharedStates() {
   const { pathname, search } = useLocation();
@@ -45,5 +44,5 @@ export function SharedStates() {
     };
   }, []);
 
-  return <SessionExpiredDialog />;
+  return null;
 }

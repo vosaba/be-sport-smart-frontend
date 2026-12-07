@@ -3,15 +3,16 @@ import { useCallback, useEffect, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import type { AthleteSource } from '../../domain/athlete';
-import { notifyEvaluationFailed } from '../../helpers/evaluationErrorHelpers';
 import { useSportName } from '../../hooks/useSportName';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import EvaluationDashboard from '../../pages/EvaluationDashboard';
 import { signInPath } from '../../routing/returnPath';
 import { useCurrentAthlete } from '../../stores/athleteSource';
 import { useAthleteStore } from '../../stores/AthleteStore';
+import { announceServerError, clearServerError } from '../../stores/ConnectionStore';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
 import { PHONE_QUERY } from '../shell/useShell';
+import { announceFailure } from '../states/serverErrorStrip';
 
 import { scorecardTitle } from './boardCopy';
 import { openEntrySlip, setTraySlot, useEntrySlipStore } from './entrySlipStore';
@@ -71,20 +72,25 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
   const { pathname, search } = useLocation();
   const signIn = useCallback(() => navigate(signInPath({ next: `${pathname}${search}` })), [navigate, pathname, search]);
 
-  // Evaluation failed: the short message for the failure (G6-C7, apiErrors); the band keeps the last tiles it had (B0),
-  // or says it couldn't work them out. A re-evaluation that failed after a save keeps the last results and their error.
+  const retry = useCallback(() => { source.refresh().catch(() => undefined); }, [source]);
+
+  // Evaluation failed: the announcer strip says so with Retry (G6-C7, p14 B; the short message for the failure from
+  // apiErrors, never the server's text); the band keeps the last tiles it had (B0), or says it couldn't work them
+  // out. A re-evaluation that failed after a save keeps the last results and their error.
   const evaluationError = useAthleteStore((s) => (given.kind === 'signedIn' && athleteId ? s.results[athleteId]?.error ?? null : null));
   const evaluationFailed = board === 'failed';
+  const failedLead = t('states.serverError.scorecard');
+  const keptLast = t('states.serverError.keptLast');
   useEffect(() => {
-    if (evaluationError) notifyEvaluationFailed(evaluationError);
-    else if (evaluationFailed) notifyEvaluationFailed(new Error('EvaluateAthlete failed'));
-  }, [evaluationError, evaluationFailed, athleteId]);
+    if (evaluationError) announceFailure(evaluationError, { source: 'scorecard', lead: failedLead, retry }, t);
+    else if (evaluationFailed) announceServerError({ source: 'scorecard', lead: failedLead, rest: keptLast, retry });
+    return () => clearServerError('scorecard');
+  }, [evaluationError, evaluationFailed, athleteId, failedLead, keptLast, retry, t]);
 
   const onOpenBox = useCallback((box: ScoreBox) => {
     if (!athleteId || readOnly) return;
     void openEntrySlip({ athleteId, measure: box.measure });
   }, [athleteId, readOnly]);
-  const retry = useCallback(() => { source.refresh().catch(() => undefined); }, [source]);
 
   if (status === 'loading') {
     return <ScorecardSkeleton phone={phone} label={t('scorecard.page.loading', { defaultValue: 'Loading the scorecard' })} />;

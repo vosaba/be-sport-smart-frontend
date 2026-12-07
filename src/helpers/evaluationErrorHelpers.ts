@@ -16,8 +16,8 @@ const fromApi = (error: unknown): boolean =>
  * Shown when an evaluation request fails; the caller keeps the last results (B0 fix). The sport ranking and the metric
  * widgets can fail together, so identical messages are shown once. G6-C7: the message is the short one for the
  * failure (src/helpers/apiErrors.ts), never the server's text; a 5xx or a failure that isn't an API answer keeps B0's
- * "Could not update your results". No snackbar when offline (the offline banner says so) or signed out (the
- * session-expired dialog does).
+ * "Could not update your results". No snackbar when offline (the announcer strip says so) or signed out (the
+ * strip says that too).
  */
 export const notifyEvaluationFailed = (error: unknown): void => {
   console.error("Evaluation failed", error);

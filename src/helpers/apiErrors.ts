@@ -171,8 +171,8 @@ export function apiErrorMessage(error: unknown, t: Translate): string {
   return t(`apiErrors.${key}`, values);
 }
 
-/** True when the failure is "no connection": the offline banner already says so. */
+/** True when the failure is "no connection": the announcer strip already says so. */
 export const isOfflineError = (error: unknown): boolean => apiErrorParts(error).kind === 'offline';
 
-/** True when the failure is a 401 (or 403): the session-expired dialog or the sign-in page handles a 401. */
+/** True when the failure is a 401 (or 403): the announcer strip or the sign-in page handles a 401. */
 export const isSignedOutError = (error: unknown): boolean => apiErrorParts(error).kind === 'unauthorized';

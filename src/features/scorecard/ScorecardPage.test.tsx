@@ -7,6 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { AthleteResults, AthleteSource } from '../../domain/athlete';
 import { resetClock, setClock } from '../../domain/clock';
 import { AthleteSourceProvider } from '../../stores/athleteSource';
+import { useConnectionStore } from '../../stores/ConnectionStore';
 import { useMeasuresStore } from '../../stores/MeasuresStore';
 import { rankedFor } from '../../test/catalogueFixture';
 import i18nForTests from '../../test/i18nForTests';
@@ -26,8 +27,6 @@ import { ScorecardPage } from './ScorecardPage';
 vi.mock('../../i18', () => import('../../test/i18nForTests'));
 vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div data-testid="old-dashboard">EvaluationDashboard</div> }));
 
-const notify = vi.hoisted(() => vi.fn());
-vi.mock('../../helpers/evaluationErrorHelpers', () => ({ notifyEvaluationFailed: notify }));
 
 const slip = vi.hoisted(() => ({ open: vi.fn(() => Promise.resolve({ saved: false })) }));
 vi.mock('./entrySlipStore', async (importOriginal) => ({ ...(await importOriginal<typeof import('./entrySlipStore')>()), openEntrySlip: slip.open }));
@@ -343,16 +342,18 @@ describe('desktop: the scoreboard band', () => {
     expect(screen.getByText('Standings · top 5')).toBeInTheDocument();
   });
 
-  it('evaluation failure keeps the last tiles; without any, it says so with Try again and B0’s snackbar', async () => {
+  it('evaluation failure keeps the last tiles; without any, it says so with Try again and the announcer strip', async () => {
     const { rerender } = renderPage();
     rerender(ui(miaSource({ status: 'error' })));
     expect(within(screen.getByRole('list', { name: /^Sports ranked/ })).getAllByRole('link')).toHaveLength(5);
-    expect(notify).not.toHaveBeenCalled();
+    expect(useConnectionStore.getState().serverError).toBeNull();
 
     const refresh = vi.fn(() => Promise.resolve());
     rerender(ui(miaSource({ status: 'error', results: null, refresh })));
     expect(screen.getByRole('alert')).toHaveTextContent('Couldn’t work out the standings just now.');
-    expect(notify).toHaveBeenCalledTimes(1);
+    expect(useConnectionStore.getState().serverError).toMatchObject({
+      source: 'scorecard', lead: 'Couldn’t refresh the results.', rest: 'These are the last ones we had.',
+    });
     await userEvent.setup().click(screen.getByRole('button', { name: 'Try again' }));
     expect(refresh).toHaveBeenCalled();
     // The card still shows the values.

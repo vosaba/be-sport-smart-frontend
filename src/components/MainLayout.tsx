@@ -10,8 +10,8 @@ import { useAccountKind } from "../hooks/useAccountKind";
 import { routes } from "../routes";
 import { isKnownPath } from "../routing/knownPath";
 
+import { AnnouncerStrip } from "./common/AnnouncerStrip";
 import { AuthProvider } from "./common/AuthProvider";
-import { OfflineBanner } from "./common/OfflineBanner";
 import MainRoutes from "./MainRoutes";
 
 import "../styles/global.css"
@@ -54,7 +54,7 @@ const MainLayout: FC = (): ReactElement => {
     return (
       <AuthProvider>
         <>
-          <OfflineBanner />
+          <AnnouncerStrip />
           <MainRoutes />
           <SharedStates />
         </>
@@ -66,18 +66,21 @@ const MainLayout: FC = (): ReactElement => {
     <AuthProvider>
       <>
         <AppShell notifications={notifications}>
-          <Grid
-            container
-            spacing={0}
-            direction="column"
-            alignItems="center"
-            justifyContent="center"
-            sx={{ flex: 1 }}
-          >
-            <Container maxWidth="xl">
-              <MainRoutes />
-            </Container>
-          </Grid>
+          {/* The 404's navy scoreboard runs edge to edge (p14 B), so an unknown address skips the page container. */}
+          {isKnownPath(pathname) ? (
+            <Grid
+              container
+              spacing={0}
+              direction="column"
+              alignItems="center"
+              justifyContent="center"
+              sx={{ flex: 1 }}
+            >
+              <Container maxWidth="xl">
+                <MainRoutes />
+              </Container>
+            </Grid>
+          ) : <MainRoutes />}
         </AppShell>
         <SharedStates />
       </>

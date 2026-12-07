@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
-  onReconnect, PROBE_DELAYS_MS, reportNetworkError, reportReachable, resetConnection, setConnectionProbe,
+  announceServerError, clearServerError, onReconnect, PROBE_DELAYS_MS, reportNetworkError, reportReachable, resetConnection, retryConnection, setConnectionProbe,
   useConnectionStore, watchConnection,
 } from './ConnectionStore';
 
@@ -31,9 +31,9 @@ describe('the browser', () => {
     const listener = vi.fn();
     onReconnect(listener);
     window.dispatchEvent(new Event('offline'));
-    expect(state()).toEqual({ offline: true, reason: 'browser' });
+    expect(state()).toEqual({ offline: true, reason: 'browser', serverError: null });
     window.dispatchEvent(new Event('online'));
-    expect(state()).toEqual({ offline: false, reason: null });
+    expect(state()).toEqual({ offline: false, reason: null, serverError: null });
     expect(listener).toHaveBeenCalledWith('browser');
   });
 
@@ -64,9 +64,9 @@ describe('the server can\'t be reached (no answer while the browser is online)',
     onReconnect(listener);
     reportNetworkError();
     reportNetworkError();
-    expect(state()).toEqual({ offline: true, reason: 'network' });
+    expect(state()).toEqual({ offline: true, reason: 'network', serverError: null });
     reportReachable();
-    expect(state()).toEqual({ offline: false, reason: null });
+    expect(state()).toEqual({ offline: false, reason: null, serverError: null });
     expect(listener).toHaveBeenCalledTimes(1);
     expect(listener).toHaveBeenCalledWith('server');
   });
@@ -100,7 +100,7 @@ describe('the server can\'t be reached (no answer while the browser is online)',
     setConnectionProbe(probe);
     setOnLine(false);
     reportNetworkError();
-    expect(state()).toEqual({ offline: true, reason: 'browser' });
+    expect(state()).toEqual({ offline: true, reason: 'browser', serverError: null });
     await vi.advanceTimersByTimeAsync(60_000);
     expect(probe).not.toHaveBeenCalled();
   });
@@ -112,5 +112,51 @@ describe('the server can\'t be reached (no answer while the browser is online)',
     reportNetworkError();
     reportReachable();
     expect(second).toHaveBeenCalled();
+  });
+});
+
+describe('Retry on the offline strip', () => {
+  it('asks the server now; an answer ends the offline state, no answer keeps probing', async () => {
+    vi.useFakeTimers();
+    let up = false;
+    setConnectionProbe(() => (up ? Promise.resolve() : Promise.reject(new Error('down'))));
+    reportNetworkError();
+    retryConnection();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(state().offline).toBe(true);
+    up = true;
+    retryConnection();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(state()).toEqual({ offline: false, reason: null, serverError: null });
+  });
+
+  it('does nothing while the browser says it is offline', async () => {
+    const probe = vi.fn(() => Promise.resolve());
+    setConnectionProbe(probe);
+    setOnLine(false);
+    window.dispatchEvent(new Event('offline'));
+    retryConnection();
+    expect(probe).not.toHaveBeenCalled();
+  });
+});
+
+describe('the server-error line of the strip', () => {
+  const notice = { source: 'standings', lead: 'Couldn’t refresh the standings.', rest: 'These are the last ones we had.' };
+
+  it('is kept until its own page takes it back; another page can\'t clear it', () => {
+    announceServerError(notice);
+    expect(state().serverError).toEqual(notice);
+    clearServerError('scorecard');
+    expect(state().serverError).toEqual(notice);
+    clearServerError('standings');
+    expect(state().serverError).toBeNull();
+  });
+
+  it('is not cleared by the connection coming back (the page recovers on its own retry)', () => {
+    announceServerError(notice);
+    reportNetworkError();
+    reportReachable();
+    expect(state().offline).toBe(false);
+    expect(state().serverError).toEqual(notice);
   });
 });

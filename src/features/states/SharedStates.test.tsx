@@ -6,7 +6,7 @@ import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { OfflineBanner } from '../../components/common/OfflineBanner';
+import { AnnouncerStrip } from '../../components/common/AnnouncerStrip';
 import { resetClock, setClock } from '../../domain/clock';
 import { useAthleteStore } from '../../stores/AthleteStore';
 import { PROBE_DELAYS_MS, resetConnection, useConnectionStore } from '../../stores/ConnectionStore';
@@ -53,7 +53,7 @@ function Frame({ children, at = '/scorecard' }: { children: ReactNode; at?: stri
     <I18nextProvider i18n={i18nForTests}>
       <SnackbarProvider>
         <MemoryRouter initialEntries={[{ pathname, search: search ? `?${search}` : '' }]}>
-          <OfflineBanner />
+          <AnnouncerStrip />
           <PendingStampsSync />
           <Routes>
             <Route path="/scorecard" element={children} />
@@ -106,8 +106,10 @@ async function signedIn() {
   return mock;
 }
 
-const banner = () => screen.queryByText('What you stamp stays on this device.');
+const banner = () => screen.queryByText(/What you stamp stays on this device\./);
 const bar = () => document.querySelector('.sc-savebar') as HTMLElement;
+/** The announcer strip's live region (always in the page; empty when it has nothing to say). */
+const strip = () => document.querySelector('.vh-strip-live') as HTMLElement;
 
 async function stampHeight(u: ReturnType<typeof userEvent.setup>, value: string) {
   await u.click(await screen.findByRole('button', { name: /^Height, / }));
@@ -158,9 +160,36 @@ describe('offline banner', () => {
     expect(banner()).toBeNull();
     act(() => { window.dispatchEvent(new Event('offline')); });
     expect(screen.getByText('You’re offline.')).toBeInTheDocument();
-    expect(banner()!.closest('[role="status"]')).toHaveTextContent('You’re offline. What you stamp stays on this device.');
+    expect(strip()).toHaveTextContent('You’re offline. What you stamp stays on this device.');
+    expect(within(strip()).getByRole('button', { name: 'Retry' })).toBeInTheDocument();
     act(() => { window.dispatchEvent(new Event('online')); });
     expect(banner()).toBeNull();
+  });
+
+  it('on a phone it is shorter, and says how many stamps wait', async () => {
+    setPhone(true);
+    restore = (await signedIn()).restore;
+    render(<Frame><ScorecardPage /></Frame>);
+    await screen.findByRole('button', { name: /^Height, / });
+    act(() => { window.dispatchEvent(new Event('offline')); });
+    expect(strip()).toHaveTextContent('Offline. Stamps stay on this device.');
+    expect(banner()).toBeNull();
+  });
+
+  it('Retry asks the server now: an answer ends the offline state without waiting for a probe', async () => {
+    const u = userEvent.setup();
+    restore = (await signedIn()).restore;
+    render(<Frame><ScorecardPage /></Frame>);
+    await screen.findByRole('button', { name: /^Height, / });
+    net.save = 'down';
+    await stampHeight(u, '150');
+    await waitFor(() => expect(banner()).not.toBeNull());
+    expect(strip()).toHaveTextContent('1 stamp waiting.');
+    net.save = 'up';
+    probeUp = true;
+    await u.click(within(strip()).getByRole('button', { name: 'Retry' }));
+    await waitFor(() => expect(banner()).toBeNull());
+    await waitFor(() => expect(usePendingStampsStore.getState().items).toHaveLength(0));
   });
 
   it('a stamp made while offline is kept (one "offline" line: the banner\'s), and saved after the connection is back', async () => {
@@ -198,7 +227,7 @@ describe('offline banner', () => {
     await stampHeight(u, '150');
 
     await waitFor(() => expect(banner()).not.toBeNull());
-    expect(useConnectionStore.getState()).toEqual({ offline: true, reason: 'network' });
+    expect(useConnectionStore.getState()).toEqual({ offline: true, reason: 'network', serverError: null });
     await waitFor(() => expect(bar()).toHaveTextContent('Couldn’t save. The last stamp is kept on this device and nothing is lost.'));
 
     // Still down at the first probe; up at the second.
@@ -223,7 +252,9 @@ describe('server error', () => {
     net.evaluate = '500';
     await stampHeight(u, '150');
 
-    expect(await screen.findByText('Could not update your results. Please try again.')).toBeInTheDocument();
+    expect(await screen.findByText('Couldn’t refresh the results.')).toBeInTheDocument();
+    expect(strip()).toHaveTextContent('Couldn’t refresh the results. These are the last ones we had.');
+    expect(within(strip()).getByRole('button', { name: 'Retry' })).toBeInTheDocument();
     expect(document.body).not.toHaveTextContent('InvalidOperationException');
     expect(document.body).not.toHaveTextContent('stack…');
     const after = within(screen.getByRole('list', { name: /^Sports ranked for Mia/ })).getAllByRole('listitem').map((li) => li.textContent);
@@ -236,7 +267,7 @@ describe('server error', () => {
 });
 
 describe('session expired', () => {
-  it('a 401 while signed in: the dialog, the stamp kept on this device, the app signed out; Sign in → /sign-in?reason=expired&next=<page>', async () => {
+  it('a 401 while signed in: the strip (no dialog), the stamp kept on this device, the app signed out; Sign in → /sign-in?reason=expired&next=<page>', async () => {
     const u = userEvent.setup();
     restore = (await signedIn()).restore;
     render(<Frame at="/scorecard?x=1"><ScorecardPage /></Frame>);
@@ -244,21 +275,21 @@ describe('session expired', () => {
     net.save = '401';
     await stampHeight(u, '150');
 
-    const dialog = await screen.findByRole('alertdialog', { name: 'You’ve been signed out' });
-    expect(dialog).toHaveTextContent('Sign in to carry on; what you stamped is kept on this device.');
-    expect(dialog).toHaveAccessibleDescription('Sign in to carry on; what you stamped is kept on this device.');
+    await waitFor(() => expect(strip()).toHaveTextContent('You’ve been signed out. Sign in to carry on; what you stamped is kept on this device.'));
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(screen.queryByRole('alertdialog')).toBeNull();
     await waitFor(() => expect(useUserStore.getState().isSignedIn).toBe(false));
     // G1's queue kept it in the parent's key; only a confirmed sign out clears that.
     expect(localStorage.getItem(pendingStorageKey('parent-a'))).toContain('"value":"150"');
 
-    await u.click(within(dialog).getByRole('button', { name: 'Sign in' }));
+    await u.click(within(strip()).getByRole('button', { name: 'Sign in' }));
     expect(screen.getByText('Sign-in page')).toBeInTheDocument();
     expect(screen.getByTestId('where')).toHaveAttribute('data-search', '?reason=expired&next=%2Fscorecard%3Fx%3D1');
-    expect(screen.queryByRole('alertdialog')).toBeNull();
+    // The sign-in page says its own words; the strip steps aside there.
+    expect(strip()).toBeEmptyDOMElement();
   });
 
-  it('opens once for several 401s; "Not now" closes it and leaves the app signed out', async () => {
-    const u = userEvent.setup();
+  it('says it once for several 401s and leaves the app signed out on the same page; signing in again takes it back', async () => {
     const { restore: r } = await signedIn();
     restore = r;
     render(<Frame><ScorecardPage /></Frame>);
@@ -267,20 +298,21 @@ describe('session expired', () => {
     await act(async () => {
       await Promise.allSettled([useAthleteStore.getState().refreshAthlete(MIA.id), useAthleteStore.getState().refreshAthlete(MIA.id)]);
     });
-    expect(await screen.findAllByRole('alertdialog')).toHaveLength(1);
-    await u.click(screen.getByRole('button', { name: 'Not now' }));
-    expect(screen.queryByRole('alertdialog')).toBeNull();
+    await waitFor(() => expect(within(strip()).getAllByRole('button', { name: 'Sign in' })).toHaveLength(1));
     expect(useUserStore.getState().isSignedIn).toBe(false);
     expect(screen.getByTestId('where')).toHaveAttribute('data-path', '/scorecard');
+    act(() => { useUserStore.setState({ isSignedIn: true, userId: 'parent-a' }); });
+    await waitFor(() => expect(useSessionExpiryStore.getState().open).toBe(false));
+    expect(strip()).toBeEmptyDOMElement();
   });
 
-  it('not for a guest: a 401 on a guest call shows no dialog', async () => {
+  it('not for a guest: a 401 on a guest call shows nothing', async () => {
     const mock = mockAdapter({ 'identity/getUserInfo': () => { throw answer(401); } });
     restore = mock.restore;
     setAccount('guest');
     render(<Frame><p>page</p></Frame>);
     await act(async () => { await useUserStore.getState().refreshUserInfo(); });
     expect(mock.calls).toEqual(['identity/getUserInfo']);
-    expect(screen.queryByRole('alertdialog')).toBeNull();
+    expect(strip()).toBeEmptyDOMElement();
   });
 });

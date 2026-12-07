@@ -102,7 +102,7 @@ export const KEPT = {
   rateLimitedOne: 'The last stamp is kept on this device and saves by itself.',
   unauthorized: 'Please sign in again. The last {{n}} stamps are kept on this device.',
   unauthorizedOne: 'Please sign in again. The last stamp is kept on this device.',
-  // G6-C7: while the offline banner says "You’re offline", the offline bar leaves that part to it.
+  // G6-C7: while the announcer strip says "You’re offline", the offline bar leaves that part to it.
   offlineBanner: 'The last {{n}} stamps are kept on this device and nothing is lost.',
   offlineBannerOne: 'The last stamp is kept on this device and nothing is lost.',
   // proposed: the snackbar for a kept stamp the server refused later (invalid) or whose athlete is gone (notFound)
@@ -113,7 +113,7 @@ export const keptCopy = (key: keyof typeof KEPT, t: Translate, options: Record<s
   t(`scorecard.save.kept.${key}`, { defaultValue: KEPT[key], ...options });
 
 /**
- * The kept bar's words: bold lead and the rest. `bannerShown`: the offline banner (G6-C7) already says "You’re
+ * The kept bar's words: bold lead and the rest. `bannerShown`: the announcer strip (G6-C7) already says "You’re
  * offline", so the offline bar only says what happened to the stamps.
  */
 export function keptText(kind: 'offline' | 'server' | 'rateLimited' | 'unauthorized', count: number, t: Translate, bannerShown = false): { lead: string; rest: string } {

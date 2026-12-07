@@ -117,13 +117,17 @@
     "loading": "Loading",
     "notFound": {
       "title": "This page didn't make the cut",
-      "text": "The address may be old or mistyped.",
+      "text": "The address is wrong, or the page has moved. Nothing on the card has changed.",
       "backToScorecard": "Back to {{name}}’s scorecard",
       "backToScorecardNoName": "Back to the scorecard",
       "backToFamily": "Back to Family",
       "home": "Home",
       "standings": "Standings",
-      "actions": "Where to next"
+      "actions": "Where to next",
+      "textShort": "The address is wrong, or the page has moved.",
+      "account": "Account",
+      "signIn": "Sign in",
+      "createAccount": "Create free account"
     },
     "athletesFailed": {
       "title": "Couldn't load your athletes",
@@ -132,14 +136,24 @@
     },
     "offline": {
       "lead": "You’re offline.",
-      "rest": "What you stamp stays on this device."
+      "rest": "What you stamp stays on this device.",
+      "leadShort": "Offline.",
+      "restShort": "Stamps stay on this device.",
+      "waiting_one": "{{count}} stamp waiting.",
+      "waiting_other": "{{count}} stamps waiting."
     },
     "sessionExpired": {
-      "title": "You’ve been signed out",
-      "text": "Sign in to carry on; what you stamped is kept on this device.",
-      "signIn": "Sign in",
-      "notNow": "Not now",
-      "close": "Close"
+      "lead": "You’ve been signed out.",
+      "rest": "Sign in to carry on; what you stamped is kept on this device.",
+      "leadShort": "Signed out.",
+      "restShort": "Your stamps are kept.",
+      "signIn": "Sign in"
+    },
+    "retry": "Retry",
+    "serverError": {
+      "standings": "Couldn’t refresh the standings.",
+      "scorecard": "Couldn’t refresh the results.",
+      "keptLast": "These are the last ones we had."
     }
   },
   "apiErrors": {
@@ -1219,8 +1233,6 @@
       "failedTitle": "Couldn’t load the standings",
       "failedText": "Check the connection and try again.",
       "retry": "Try again",
-      "toast": "Couldn’t update the standings.",
-      "toastRetry": "Retry",
       "notRanked": "Fill a few more boxes to see {{name}}’s standings.",
       "notRankedNoName": "Fill a few more boxes to see the standings.",
       "notRankedText": "Every sport comes out the same on {{her}} card so far, so there is no order yet.",

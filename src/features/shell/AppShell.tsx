@@ -1,7 +1,7 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { type ReactNode, useEffect } from 'react';
 
-import { OfflineBanner } from '../../components/common/OfflineBanner';
+import { AnnouncerStrip } from '../../components/common/AnnouncerStrip';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
 import { AthleteEditorHost } from '../family/athletes/AthleteEditorHost';
@@ -66,12 +66,12 @@ export function AppShell({ children, notifications }: AppShellProps) {
           </>
         )}
         {parent && !phone && <SwitchToast athletes={shell.athletes} />}
-        {/* G6-C7: "You're offline…" under the bar on every page: on phones it sticks with the top bar. */}
-        {phone && <OfflineBanner />}
+        {/* G6-C7: the announcer strip under the bar (p14 B) on every page: on phones it sticks with the top bar. */}
+        {phone && <AnnouncerStrip />}
       </VhThemeProvider>
       <main className="shell-main">
-        {/* On the desktop the bar scrolls away; the banner sticks to the top of the window instead. */}
-        {!phone && <OfflineBanner className="vh-offline-live--sticky" />}
+        {/* On the desktop the bar scrolls away; the strip sticks to the top of the window instead. */}
+        {!phone && <AnnouncerStrip className="vh-strip-live--sticky" />}
         {children}
       </main>
       {/* The entry slip, opened from any page with openEntrySlip (G1-C5). */}

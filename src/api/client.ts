@@ -5,7 +5,7 @@ import { attachApiInterceptors } from '../services/RestService';
 
 /**
  * The one HTTP client for new code: the backend's command routes under /api/v1/, with the sign-in cookie. Its
- * answers feed the offline banner and the session-expired dialog (G6-C7, attachApiInterceptors).
+ * answers feed the announcer strip (offline, signed out) (G6-C7, attachApiInterceptors).
  */
 export const apiClient = attachApiInterceptors(axios.create({ baseURL: config.backend.baseUrl, withCredentials: true }));
 

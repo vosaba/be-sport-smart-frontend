@@ -76,6 +76,8 @@ describe('the 404 page', () => {
       ['Back to Leo’s scorecard', '/scorecard'], ['Standings', '/standings'],
     ]);
     expect(productNav()).not.toBeNull();
+    // Edge to edge: an unknown address skips the page container, so the scoreboard runs the width of the shell.
+    expect(document.querySelector('.shell-main .MuiContainer-root')).toBeNull();
   });
 
   it('the current athlete is the selected one', async () => {
@@ -100,6 +102,26 @@ describe('the 404 page', () => {
     expect(productNav()).toBeNull();
     expect(screen.getByRole('link', { name: 'Be Sport Smart' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('main')).toContainElement(await heading());
+    // The guest bar (p14 B): Sign in and Create free account beside the logo.
+    expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in');
+    expect(screen.getByRole('link', { name: 'Create free account' })).toHaveAttribute('href', '/sign-up');
+  });
+
+  it('the navy scoreboard: 4 0 4 is decoration, the heading and the line carry the words', async () => {
+    renderAt('/no-such-page', 'guest');
+    const h1 = await heading();
+    const board = h1.closest('.vh-nf') as HTMLElement;
+    expect(board.querySelector('.vh-nf__digits')).toHaveAttribute('aria-hidden', 'true');
+    expect(board.querySelector('.vh-nf__digits')).toHaveTextContent('404');
+    expect(board).toHaveTextContent('The address is wrong, or the page has moved. Nothing on the card has changed.');
+  });
+
+  it('on a phone the line is shorter', async () => {
+    setPhone(true);
+    renderAt('/no-such-page', 'guest');
+    const h1 = await heading();
+    expect(h1.closest('.vh-nf')).toHaveTextContent('The address is wrong, or the page has moved.');
+    expect(h1.closest('.vh-nf')).not.toHaveTextContent('Nothing on the card has changed.');
   });
 
   it('a guest offline sees the offline banner on the full-screen 404 too', async () => {

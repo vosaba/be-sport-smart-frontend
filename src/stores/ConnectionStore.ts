@@ -7,20 +7,33 @@
 // (the stamps kept on this device by G1's queue, failed loads). G1's PendingStampsSync also flushes on the browser's
 // `online` event by itself; a second flush is harmless (it finds nothing waiting).
 //
+// The same store holds the one server-error message of the announcer strip (p14 B): a page whose refresh failed while
+// it still shows its last results announces it with a retry, and takes it back when it recovers or leaves.
+//
 // This module imports nothing from the app, so the API layer and tests can use it freely.
 import { create } from 'zustand';
 
 export type OfflineReason = 'browser' | 'network';
 export type ReconnectCause = 'browser' | 'server';
 
+/** A refresh that failed while the page keeps its last results: the strip's bold lead, the short rest, and the retry. */
+export interface ServerErrorNotice {
+  /** Who announced it (a page); one notice per source. */
+  source: string;
+  lead: string;
+  rest: string;
+  retry?: () => void;
+}
+
 type State = {
   offline: boolean;
   reason: OfflineReason | null;
+  serverError: ServerErrorNotice | null;
 };
 
-export const useConnectionStore = create<State>()(() => ({ offline: false, reason: null }));
+export const useConnectionStore = create<State>()(() => ({ offline: false, reason: null, serverError: null }));
 
-/** True while the app is offline, i.e. while the offline banner shows (G1's save bar then leaves "You look offline" to it). */
+/** True while the app is offline, i.e. while the announcer strip says "offline" (G1's save bar then leaves "You look offline" to it). */
 export const useOfflineBannerShown = (): boolean => useConnectionStore((s) => s.offline);
 
 /** The waits between probes while the server can't be reached: 5 s, 10 s, 20 s, then every 30 s. */
@@ -78,6 +91,16 @@ export function reportNetworkError(): void {
   scheduleProbe();
 }
 
+/** Shows the server-error line in the strip (replaces the last one). */
+export function announceServerError(notice: ServerErrorNotice): void {
+  useConnectionStore.setState({ serverError: notice });
+}
+
+/** Takes the server-error line back, if `source` announced it (a page that recovers or goes away). */
+export function clearServerError(source: string): void {
+  if (useConnectionStore.getState().serverError?.source === source) useConnectionStore.setState({ serverError: null });
+}
+
 /** The server answered a call (any status). */
 export function reportReachable(): void {
   const { offline, reason } = useConnectionStore.getState();
@@ -96,6 +119,16 @@ export function reportBrowserOffline(): void {
 export function reportBrowserOnline(): void {
   if (!useConnectionStore.getState().offline) return;
   back('browser');
+}
+
+/**
+ * "Retry" on the offline strip: asks the server now instead of waiting for the next probe. An answer ends the offline
+ * state like any answer does; a browser that says it is offline stays offline until its `online` event.
+ */
+export function retryConnection(): void {
+  if (!probe || browserOffline()) return;
+  stopProbe();
+  probe().then(() => reportReachable(), () => scheduleProbe());
 }
 
 /** Runs `listener` each time the connection comes back. Returns the unsubscribe. */
@@ -133,5 +166,5 @@ export function resetConnection(): void {
   stopProbe();
   listeners.clear();
   probe = null;
-  useConnectionStore.setState({ offline: false, reason: null });
+  useConnectionStore.setState({ offline: false, reason: null, serverError: null });
 }

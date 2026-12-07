@@ -4,8 +4,8 @@ import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestCo
 //
 // Every axios instance of the app (the typed apiClient in src/api/client.ts and the services below) gets the same
 // response interceptor. It only reports; the app wires the reports to its stores (src/features/states/SharedStates):
-// - a call that got no answer at all (network error, not a cancel) → onNetworkError (the offline banner);
-// - any answer, success or error → onReachable (the banner hides once the server answers again);
+// - a call that got no answer at all (network error, not a cancel) → onNetworkError (the announcer strip says "offline");
+// - any answer, success or error → onReachable (the strip hides once the server answers again);
 // - a 401 on a call sent and answered while signed in → onSessionExpired, except for the sign-in family of calls
 //   (a wrong password is a 401 too) and calls made as a guest. The error still rejects as before, so every caller
 //   keeps its own handling (G1's queue keeps the stamp as 'unauthorized').
