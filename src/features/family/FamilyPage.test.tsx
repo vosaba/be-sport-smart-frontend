@@ -405,14 +405,14 @@ describe('keyboard', () => {
     renderFamily();
     const user = userEvent.setup();
     const names: string[] = [];
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 11; i++) {
       await user.tab();
       const el = document.activeElement as HTMLElement;
       names.push(el.getAttribute('aria-label') ?? el.textContent?.trim() ?? '');
     }
     expect(names).toEqual([
       'Add athlete',
-      'Edit Leo', 'Request Combine Day', 'Leo’s scorecard',
+      'Edit Leo', 'Request Combine Day', 'Leo’s scorecard', 'Share a read-only link for Leo',
       'Edit Mia', 'Request Combine Day', 'Mia’s scorecard',
       'Edit Ava', 'Open Ava’s scorecard', 'Ava’s scorecard',
     ]);

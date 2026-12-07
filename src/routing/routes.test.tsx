@@ -134,7 +134,6 @@ describe('routes and redirects', () => {
 
   it.each([
     ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'],
-    ['/shared/AbC123', 'SharedCard'],
     ['/admin/combine-day', 'CombineDayAdmin'],
   ])('%s shows its development placeholder (%s)', async (path, page) => {
     api();

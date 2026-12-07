@@ -73,6 +73,9 @@ export async function mockAccount(page: Page, account: MockAccount): Promise<voi
     route.fulfill(json(valuesResponse(route.request().postDataJSON()?.athleteId))))
   await page.route('**/api/v1/athletes/evaluateAthlete', (route) =>
     route.fulfill(json(evaluationResponse(route.request().postDataJSON()?.athleteId))))
+  // G6-C6: Family asks whether each teen's read-only link is on (none is, here); an unanswered call would reach the
+  // real API without a session, get 401, and G6-C7's session-expired handling would sign the mocked account out.
+  await page.route('**/api/v1/athletes/getAthleteShareLink', (route) => route.fulfill(json({ active: false, createdAt: null })))
   // G5-C4: the bell's server items and the Family notification settings (the server's defaults; changes are kept).
   const notifications = account.notifications ?? []
   await page.route('**/api/v1/notifications/getNotifications', (route) =>

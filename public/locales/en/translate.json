@@ -1173,6 +1173,41 @@
       "tickLater": "Add another athlete later, in Family.",
       "tickNickname": "A nickname is fine. Names never appear in web addresses.",
       "form": "Your first athlete"
+    },
+    "share": {
+      "offer": "Share read-only link",
+      "offerAria": "Share a read-only link for {{name}}",
+      "on": "Read-only link is on",
+      "manage": "Manage",
+      "manageAria": "Manage {{name}}’s read-only link",
+      "close": "Close",
+      "beforeTitle": "A read-only link for {{name}}",
+      "beforeText": "{{name}} opens {{possessive}} scorecard and standings on {{possessive}} own phone. {{Subject}} can look, not change: no account, no password, nothing to stamp.",
+      "beforeNote": "The link is a random code. It never contains {{possessive}} name.",
+      "create": "Create link",
+      "creating": "Creating…",
+      "notNow": "Not now",
+      "onTitle": "{{name}}’s read-only link",
+      "address": "The read-only link address",
+      "copy": "Copy",
+      "copied": "Link copied",
+      "copiedText": "Paste it in a message to {{name}}.",
+      "copyBlocked": "Copying is blocked here, so the address is selected. Copy it by hand.",
+      "turnOff": "Turn link off",
+      "preview": "Preview what {{name}} sees",
+      "previewAria": "Preview what {{name}} sees (opens a new tab)",
+      "copyNew": "Copy a new link",
+      "offTitle": "Turn off {{name}}’s link?",
+      "offText": "The link stops working at once. Anyone who opens it sees “This link is off.” You can create a new link later; it will have a new address.",
+      "keepOn": "Keep it on",
+      "working": "One moment…",
+      "loading": "Checking the link",
+      "loadFailed": "Couldn’t check the link just now.",
+      "retry": "Try again",
+      "createdLine": "Created {{date}}. Anyone with this link can view {{name}}’s card. Turn it off and the link stops working at once.",
+      "createdLineNoDate": "Anyone with this link can view {{name}}’s card. Turn it off and the link stops working at once.",
+      "hiddenText": "The link has been on since {{date}}. For safety the address is shown only when it is made, so it can’t be shown again. Copy a new link and {{name}} gets the new address; the old one stops working at once.",
+      "hiddenTextNoDate": "The link is on. For safety the address is shown only when it is made, so it can’t be shown again. Copy a new link and {{name}} gets the new address; the old one stops working at once."
     }
   },
   "growth": {
@@ -1661,5 +1696,61 @@
       "listAnd": "{{rest}} and {{last}}",
       "listSeparator": ", "
     }
+  },
+  "shared": {
+    "bar": {
+      "title": "{{name}}’s card",
+      "by": "shared by {{possessive}} parent",
+      "phoneTitle": "{{name}}’s card (shared)"
+    },
+    "intro": {
+      "plays": "plays {{sport}}",
+      "girl": "Girl",
+      "boy": "Boy",
+      "rest": "A read-only copy, shared by {{possessive}} parent."
+    },
+    "readOnly": "Read only",
+    "home": "Be Sport Smart, home",
+    "board": {
+      "restLabel": "6 to 10",
+      "restHint": "below",
+      "notRanked": "{{name}}’s standings appear once a few more boxes are filled."
+    },
+    "standings": {
+      "rest": "Standings · 6 to 10",
+      "top": "Standings · top 10",
+      "caption": "The top 10 sports ranked for {{name}}. A lower score is a closer match.",
+      "positions": "{{sport}} positions",
+      "playsLine": "{{name}} plays {{position}}: {{ordinal}} of {{size}} positions for {{object}}."
+    },
+    "ask": {
+      "lead": "Ask your parent to update your card.",
+      "restPrivate": "Only they can stamp a box. A “Private” box means your parent chose not to share that value.",
+      "rest": "Only they can stamp a box."
+    },
+    "tabs": {
+      "label": "Standings and card",
+      "standings": "Standings",
+      "card": "Card"
+    },
+    "off": {
+      "title": "This link is off.",
+      "text": "Ask your parent for a new one."
+    },
+    "empty": {
+      "title": "{{name}}’s card is empty so far.",
+      "titleNoName": "This card is empty so far.",
+      "text": "Ask your parent to fill it in."
+    },
+    "rate": {
+      "title": "Too many tries.",
+      "text": "Wait a minute and open the link again."
+    },
+    "error": {
+      "title": "Couldn’t load the card.",
+      "text": "Check the connection and try again.",
+      "retry": "Retry"
+    },
+    "loading": "Loading the card"
   }
 }

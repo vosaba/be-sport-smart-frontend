@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
 import { athleteColourStyle, AthleteAvatar, Badge, LetterPatches, VhIcon } from '../../components/vh';
@@ -13,6 +14,8 @@ import type { AthleteCardModel } from './useAthleteCard';
 export interface AthleteCardCompactProps {
   card: AthleteCardModel;
   onOpenScorecard: (athleteId: string) => void;
+  /** Slot `athleteCardActions` (G6-C6) as a line at the card's foot, above the card's own link. */
+  actions?: ReactNode;
   t: Translate;
 }
 
@@ -21,7 +24,7 @@ export interface AthleteCardCompactProps {
  * "No. 1: Basketball" and the next step as one line. The whole card opens that athlete's scorecard (one link,
  * stretched over the card); the pencil opens "Edit {Name}" (added: the phone has no other way to the editor).
  */
-export function AthleteCardCompact({ card, onOpenScorecard, t }: AthleteCardCompactProps) {
+export function AthleteCardCompact({ card, onOpenScorecard, actions, t }: AthleteCardCompactProps) {
   const { athlete, patches, no1, played, next, standingsFailed, status } = card;
   const { sportName } = useSportName();
   const name = athlete.name;
@@ -68,6 +71,7 @@ export function AthleteCardCompact({ card, onOpenScorecard, t }: AthleteCardComp
             : <><span><b>{t('family.compact.next')}</b> {copy.title}</span><VhIcon name="chevron-right" /></>}
         </div>
       )}
+      {actions}
     </article>
   );
 }

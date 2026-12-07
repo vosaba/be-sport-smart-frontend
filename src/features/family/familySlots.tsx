@@ -6,6 +6,7 @@ import type { AthleteView } from '../../domain/athlete';
 import type { FamilyResults } from '../../stores/athleteSource';
 
 import { AccountSection } from './account/AccountSection';
+import { ShareLinkAction } from './ShareLinkAction';
 
 /** Where on the page a slot is drawn: the Family layout, the one-athlete Profile, or the phone. */
 export type FamilyLayout = 'family' | 'profile' | 'phone';
@@ -38,8 +39,7 @@ export function FamilyAccountSlot({ layout }: { layout: FamilyLayout | 'none' })
   return <AccountSection layout={layout} />;
 }
 
-/** Slot `athleteCardActions`, G6-C6: the card's footer action ("Share read-only link" for teens; "Read-only link is on · Manage"). */
+/** Slot `athleteCardActions`, G6-C6: "Share read-only link" for teens; "Read-only link is on · Manage". */
 export function AthleteCardActions(props: { athlete: AthleteView }): ReactNode {
-  void props;
-  return null;
+  return <ShareLinkAction athlete={props.athlete} />;
 }
