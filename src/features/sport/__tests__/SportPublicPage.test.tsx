@@ -86,7 +86,7 @@ beforeEach(() => {
   setCatalogue();
   signIn(false);
   storeReads = vi.spyOn(useAthleteStore, 'getState');
-  apiCalls = Object.keys(athletesApi).map((k) => vi.spyOn(athletesApi as Record<string, never>, k).mockRejectedValue(new Error('athlete command')));
+  apiCalls = Object.keys(athletesApi).map((k) => vi.spyOn(athletesApi as unknown as Record<string, () => unknown>, k).mockRejectedValue(new Error('athlete command')));
 });
 afterEach(() => {
   cleanup();

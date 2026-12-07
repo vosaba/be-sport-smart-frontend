@@ -25,7 +25,7 @@ vi.mock('../../../i18', () => import('../../../test/i18nForTests'));
 
 let volleyball: CatalogueEntry;
 
-const writeText = vi.fn(() => Promise.resolve());
+const writeText = vi.fn((_text: string) => Promise.resolve());
 const defineNavigator = (key: 'share' | 'clipboard', value: unknown) => Object.defineProperty(navigator, key, { value, configurable: true, writable: true });
 
 function renderActions(mode: SportPanelMode = 'beside') {
@@ -108,11 +108,11 @@ describe('the dialog', () => {
     const address = writeText.mock.calls[0][0] as string;
     expect(address).toBe(expectedAddress());
     expect(address).not.toContain(MIA.id);
-    expect(address.toLowerCase()).not.toContain(MIA.name.toLowerCase());
+    expect(address.toLowerCase()).not.toContain((MIA.name ?? 'Mia').toLowerCase());
     expect(address).not.toMatch(/[?&#]|a=/);
     expect(sportShareAddress('https://besportsmart.com', 'volleyball')).toBe('https://besportsmart.com/sports/volleyball');
     // And the dialog says nothing of the athlete either.
-    expect(screen.getByRole('dialog')).not.toHaveTextContent(MIA.name);
+    expect(screen.getByRole('dialog')).not.toHaveTextContent(MIA.name ?? 'Mia');
   });
 
   it('says so when the clipboard refuses, and keeps the address to copy by hand', async () => {
