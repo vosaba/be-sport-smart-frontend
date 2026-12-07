@@ -135,7 +135,6 @@ describe('routes and redirects', () => {
 
   it.each([
     ['/sports/volleyball', 'SportPage'],
-    ['/shared/AbC123', 'SharedCard'],
   ])('%s shows its development placeholder (%s)', async (path, page) => {
     api();
     renderAt(path, 'parent');

@@ -384,3 +384,22 @@ describe('the top 5 (B4 topSports)', () => {
     expect(scoreboardTiles(ranked, undefined, 3)).toHaveLength(3);
   });
 });
+
+describe('private boxes (G6-C6, the shared link)', () => {
+  const hidden: typeof LEO_LATEST = { ...LEO_LATEST, [MEASURE.weight]: { measure: MEASURE.weight, value: null, notation: null, measuredOn: null, source: 'Home' as const, hidden: true } };
+  const leo = (latest = hidden) => buildScorecard({ measures: DESIGN_MEASURES, latest, athlete: LEO, results: results(), today: TODAY });
+
+  it('a hidden value is a "private" box with no value, counted as filled', () => {
+    const open = leo(LEO_LATEST);
+    const m = leo();
+    const weight = m.events.flatMap((e) => e.boxes).find((b) => b.measure === MEASURE.weight)!;
+    expect(weight.state).toBe('private');
+    expect(weight.value).toBeNull();
+    expect(m.filledCount).toBe(open.filledCount);
+  });
+
+  it('any other box keeps its state', () => {
+    const states = leo().events.flatMap((e) => e.boxes).filter((b) => b.state === 'private');
+    expect(states).toHaveLength(1);
+  });
+});

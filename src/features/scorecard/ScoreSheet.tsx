@@ -31,6 +31,7 @@ const LINE_CLASS: Record<ScoreBoxModel['state'], string> = {
   atFacility: 'sc-line--fac',
   requested: 'sc-line--req',
   coach: 'sc-line--coach',
+  private: 'sc-line--priv',
 };
 
 /** The value and the mark at the end of a line: lock, check, "NS", "DNT", the phase's T line, "COACH". */
@@ -51,6 +52,8 @@ function valueAndMark(box: ScoreBoxModel, t: Translate): [JSX.Element, JSX.Eleme
       return [<span className="sc-line__v sc-line__v--s">DNT</span>, mark('skip')];
     case 'coach':
       return [value, <span className="sc-line__mk">{boxText('coach', t)}</span>];
+    case 'private':
+      return [<span className="sc-line__v sc-line__v--s">{boxText('private', t)}</span>, mark('lock')];
     case 'atFacility':
       return [<span className="sc-line__v sc-line__v--s">{combineDayPhoneLine('none', t)}</span>, mark('facility')];
     case 'requested': {

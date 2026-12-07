@@ -45,12 +45,12 @@ async function call<T>(path: string, body: object): Promise<T> {
 }
 
 // The server validates gender, colour and notations against fixed lists; these only narrow the generated `string`.
-const asGender = (g: string | null | undefined): Gender => (g === 'Male' ? 'Male' : 'Female');
-const asColour = (c: string | null | undefined): AthleteColour =>
+export const asGender = (g: string | null | undefined): Gender => (g === 'Male' ? 'Male' : 'Female');
+export const asColour = (c: string | null | undefined): AthleteColour =>
   (athleteColourNames as readonly string[]).includes(c ?? '') ? (c as AthleteColour) : 'blue';
-const asNotation = (n: string | null | undefined): Notation | null => (n === 'NotSure' || n === 'DidntTest' ? n : null);
+export const asNotation = (n: string | null | undefined): Notation | null => (n === 'NotSure' || n === 'DidntTest' ? n : null);
 
-const toPlay = (p: AthletePlayDto): Play => ({ sport: p.sport ?? '', position: p.position ?? null });
+export const toPlay = (p: AthletePlayDto): Play => ({ sport: p.sport ?? '', position: p.position ?? null });
 const fromPlay = (p: Play): AthletePlayDto => ({ sport: p.sport, position: p.position ?? null });
 
 const NO_LATEST: AthleteLatestSummary = { valuesCount: 0, notationsCount: 0, sharpness: 0, lastHeightOn: null, openCombineDayRequestOn: null };

@@ -13,7 +13,7 @@ import { columnText, positionPlaceText, scoreText } from './standingsCopy';
  * score". A tap on a row opens /standings/<slug>.
  */
 export function StandingsList(props: StandingsRowsProps) {
-  const { rows, caption, name, colour, highlight, selectedSlug, onToggle, onOpen, replace, tierLabel, lead, t } = props;
+  const { rows, caption, name, colour, highlight, selectedSlug, onToggle, onOpen, replace, tierLabel, lead, sportHref = paths.standingsSport, t } = props;
   const col = columnText(t);
   return (
     <ol className="st-ml" aria-label={caption} style={colour ? athleteColourStyle(colour) : undefined}>
@@ -26,7 +26,7 @@ export function StandingsList(props: StandingsRowsProps) {
               <span className="st-mrow__rk"><span className="st-sr">{col.rank} </span>{row.rank ?? '—'}</span>
               <span className="st-mrow__nm">
                 <span className="st-mrow__l1">
-                  <Link className="st-nm" to={paths.standingsSport(row.slug)} replace={replace} aria-current={row.slug === selectedSlug ? 'true' : undefined}>
+                  <Link className="st-nm" to={sportHref(row.slug)} replace={replace} aria-current={row.slug === selectedSlug ? 'true' : undefined}>
                     {view.name}
                   </Link>
                   {row.played && <PlaysTag colour={colour} t={t} />}

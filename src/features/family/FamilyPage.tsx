@@ -23,6 +23,7 @@ import { openAdd } from './athletes/athleteEditorStore';
 import { FirstAthletePage } from './athletes/FirstAthletePage';
 import { familySubtitle, showAddTile } from './familyCopy';
 import { AthleteCardActions, FamilyAccountSlot, FamilyCombineDaySlot, type FamilyLayout, SharedSportHints } from './familySlots';
+import { canShare } from './shareCopy';
 import { useAthleteCard } from './useAthleteCard';
 
 import './family.css';
@@ -70,11 +71,17 @@ interface LayoutProps {
   t: Translate;
 }
 
+/** The phone card's foot line for the read-only link, only for an athlete who can have one. */
+function PhoneShare({ athlete }: { athlete: AthleteView }) {
+  if (!canShare(athlete)) return null;
+  return <div className="fam-mcard__share"><AthleteCardActions athlete={athlete} /></div>;
+}
+
 /** One card: the hook per athlete (G5's status and the pending stamps are per athlete). */
 function Card({ athlete, family, compact, onOpenScorecard, t }: { athlete: AthleteView; family: FamilyResults; compact: boolean; onOpenScorecard: (id: string) => void; t: Translate }) {
   const card = useAthleteCard(athlete, family);
   return compact
-    ? <AthleteCardCompact card={card} onOpenScorecard={onOpenScorecard} t={t} />
+    ? <AthleteCardCompact card={card} onOpenScorecard={onOpenScorecard} actions={<PhoneShare athlete={athlete} />} t={t} />
     : <AthleteCard card={card} onOpenScorecard={onOpenScorecard} actions={<AthleteCardActions athlete={athlete} />} t={t} />;
 }
 

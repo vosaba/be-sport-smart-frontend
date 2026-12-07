@@ -2,5 +2,15 @@
   "navigationFallback": {
     "rewrite": "index.html",
     "exclude": ["*.{svg,png,jpg,gif}", "*.{css,scss}", "*.js"]
-  }
+  },
+  "routes": [
+    {
+      "route": "/shared/*",
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Referrer-Policy": "no-referrer",
+        "Cache-Control": "no-store"
+      }
+    }
+  ]
 }

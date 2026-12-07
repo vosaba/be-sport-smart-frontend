@@ -29,8 +29,11 @@ export function setApiSessionHooks(next: Partial<ApiSessionHooks>): () => void {
   };
 }
 
-/** Calls whose 401 means "wrong email or password" or "not signed in yet", never "the session ran out". */
-const SIGN_IN_CALLS = /(?:^|\/)identity\/+(?:signIn|signUp|signOut|signInOAuth|requestPasswordReset|resetPassword)(?:$|[/?#])/i;
+/**
+ * Calls whose 401 means "wrong email or password" or "not signed in yet", never "the session ran out"; and the shared
+ * link's read (G6-C6), which is anonymous by design: a bad or old code can never sign anyone out.
+ */
+const SIGN_IN_CALLS = /(?:^|\/)(?:identity\/+(?:signIn|signUp|signOut|signInOAuth|requestPasswordReset|resetPassword)|athletes\/+getSharedAthlete)(?:$|[/?#])/i;
 
 const SENT_SIGNED_IN = Symbol.for('bss.sentSignedIn');
 type MarkedConfig = InternalAxiosRequestConfig & { [SENT_SIGNED_IN]?: boolean };

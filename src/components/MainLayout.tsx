@@ -8,7 +8,7 @@ import { AppShell } from "../features/shell/AppShell";
 import { SharedStates } from "../features/states/SharedStates";
 import { useAccountKind } from "../hooks/useAccountKind";
 import { routes } from "../routes";
-import { FULL_SCREEN_PATHS, isKnownPath } from "../routing/knownPath";
+import { FULL_SCREEN_PATHS, isKnownPath, isSharedPath } from "../routing/knownPath";
 
 import { AnnouncerStrip } from "./common/AnnouncerStrip";
 import { AuthProvider } from "./common/AuthProvider";
@@ -42,6 +42,10 @@ const MainLayout: FC = (): ReactElement => {
       </Suspense>
     );
   }
+
+  // The shared read-only card (G6-C6) is for anyone with the link: no shell, no sign-in check, no guest-card import.
+  // Nothing here reads or changes a session, so a bad or expired code can never sign a parent out.
+  if (isSharedPath(pathname)) return <MainRoutes />;
 
   if (guestNotFound) {
     return (

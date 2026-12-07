@@ -17,6 +17,7 @@ import { ForgotPasswordPage } from "../pages/ForgotPasswordPage";
 import { LandingPage } from "../pages/LandingPage";
 import { PrivacyPage } from "../pages/legal/PrivacyPage";
 import { TermsPage } from "../pages/legal/TermsPage";
+import { SharedCardPage } from "../pages/SharedCardPage";
 import { SignPage } from "../pages/SignPage";
 import SportManagerPage from "../pages/SportManager";
 import { UnsubscribePage } from "../pages/UnsubscribePage";
@@ -65,7 +66,7 @@ const MainRoutes: FC = (): ReactElement => {
 
         {/* Public pages. */}
         <Route path={routes.sport} element={soon("SportPage", "G2")} />
-        <Route path={routes.shared} element={soon("SharedCard", "G6")} />
+        <Route path={routes.shared} element={<SharedCardPage />} />
         <Route path={routes.signIn} element={<SignPage kind="signIn"><SignInForm/></SignPage>} />
         <Route path={routes.signUp} element={<SignPage kind="signUp"><SignUpForm/></SignPage>} />
         <Route path={routes.forgotPassword} element={<ForgotPasswordPage />} />

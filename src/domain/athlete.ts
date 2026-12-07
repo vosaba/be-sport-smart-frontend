@@ -71,6 +71,8 @@ export interface LatestValue {
   /** YYYY-MM-DD, the parent's local date. Null for profile-derived values and for today's guest values. */
   measuredOn: string | null;
   source: ValueSource;
+  /** The shared link only: the parent keeps this value private. No value, no notation; the box says "Private". */
+  hidden?: boolean;
 }
 
 /** One stored row of a measure's history (signed-in only). */
