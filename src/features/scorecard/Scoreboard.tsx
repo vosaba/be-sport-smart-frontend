@@ -5,8 +5,8 @@ import { rankTierText } from '../../components/vh/strings';
 import { paths, routes } from '../../routes';
 import type { AthleteColour } from '../../theme/vh/tokens';
 
-import { type BoardState, boardEmptyText, scorecardTitle, scoreText, sharpnessAria, sharpnessLegend } from './boardCopy';
-import type { ScorecardModel, SportTile } from './model';
+import { type BoardState, boardEmptyText, scorecardTitle, scoreText, sharpnessAria, sharpnessLegend, splitTiles } from './boardCopy';
+import { type ScorecardModel, type SportTile, TOP_SPORTS_COUNT } from './model';
 import type { Translate } from './translate';
 
 export interface ScoreboardProps {
@@ -58,11 +58,13 @@ function Tile({ tile, first, name, colour, sportName, t }: { tile: SportTile; fi
 
 /**
  * Desktop: the navy scoreboard band over the card. Title, sharpness ruler, "Standings · top 5 of {total}" and the
- * tiles from B4's topSports(rows, 5) (a tie at No. 5 shows every tied sport), each linking to /standings/{slug},
+ * first 5 tiles of B4's topSports(rows, 5) (a tie past No. 5 goes to "All" as "+n tied"), each linking to /standings/{slug},
  * and "All {total} sports".
  */
 export function Scoreboard({ model, name, colour, t, sportName, board, onRetry, onAddChild }: ScoreboardProps) {
-  const { total, tiles } = model.board;
+  const { total } = model.board;
+  // A tie at No. 5 gives more than 5 tiles; the band keeps 5 and says how many tied sports are in "All".
+  const { shown: tiles, extra } = splitTiles(model.board.tiles, TOP_SPORTS_COUNT);
   const sharpness = model.sharpness;
   const rulerLabel = t('scorecard.board.sharpness', { defaultValue: 'Ranking sharpness' });
   const label = total === null
@@ -110,6 +112,9 @@ export function Scoreboard({ model, name, colour, t, sportName, board, onRetry, 
         <Link className="sc-all" to={routes.standings}>
           <b>{total === null ? t('scorecard.board.allNoTotal', { defaultValue: 'All' }) : t('scorecard.board.all', { defaultValue: 'All {{total}}', total })}</b>
           <span>{t('scorecard.board.sports', { defaultValue: 'sports' })}<VhIcon name="arrow-right" /></span>
+          {board === 'ranked' && extra > 0 && (
+            <small className="sc-all__tied">{t('scorecard.board.tied', { defaultValue: '+{{count}} tied', count: extra })}</small>
+          )}
         </Link>
       </div>
     </section>

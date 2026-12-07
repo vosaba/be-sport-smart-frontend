@@ -37,3 +37,12 @@ export function boardEmptyText(board: BoardState, name: string | null, t: Transl
   if (board === 'failed') return t('scorecard.board.failed', { defaultValue: 'Couldn’t work out the standings just now.' });
   return t('scorecard.board.empty', { defaultValue: 'Stamp a few boxes and the top 5 appears here.' });
 }
+
+/**
+ * The band draws at most `max` tiles so it keeps the design's size. B4's topSports keeps every tie at the last
+ * place, so a tie can push past it: the first `max` (B4's order, real rank numbers) stay as tiles and the count of the
+ * rest goes on the "All {total} sports" card ("+3 tied"). All equal (decision 15) gives no tiles, so nothing here.
+ */
+export function splitTiles<T>(tiles: readonly T[], max: number): { shown: T[]; extra: number } {
+  return { shown: tiles.slice(0, max), extra: Math.max(0, tiles.length - max) };
+}

@@ -50,6 +50,7 @@
 .vh-root a.sc-all:hover { border-color: var(--gold-400); }
 .sc-all b { font-family: var(--font-display); font-weight: 400; font-size: 19px; }
 .sc-all span { font-family: var(--font-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; display: flex; gap: 4px; align-items: center; }
+.sc-all .sc-all__tied { font-family: var(--font-label); font-weight: 700; font-size: 12px; letter-spacing: .06em; color: var(--gold-400); }
 .sc-all .vh-ico { width: 16px; height: 16px; }
 .sc-band__empty { margin: 0; padding: 14px 16px; border: 2px dashed rgba(255, 252, 245, .45); border-radius: 10px; color: #C5D1E6; font-size: 15.5px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 .sc-band__empty .vh-ico { color: var(--gold-400); }

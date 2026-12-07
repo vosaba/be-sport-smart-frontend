@@ -322,9 +322,10 @@ describe('desktop: the scoreboard band', () => {
     expect(screen.getByRole('link', { name: /All 34\s*sports/ })).toBeInTheDocument();
   });
 
-  it('a tie at No. 5 shows six tiles; fewer ranked rows show fewer tiles', () => {
+  it('a tie at No. 5 still shows five tiles, the tied one counted on the All card; fewer ranked rows show fewer tiles', () => {
     const { unmount } = renderPage(miaSource({ results: miaResults({ ...rankedFor({ ...MIA_SCORES, golf: 4.35 }, MIA.plays) }) }));
-    expect(within(screen.getByRole('list', { name: /^Sports ranked/ })).getAllByRole('listitem')).toHaveLength(6);
+    expect(within(screen.getByRole('list', { name: /^Sports ranked/ })).getAllByRole('listitem')).toHaveLength(5);
+    expect(screen.getByText('+1 tied')).toBeInTheDocument();
     unmount();
     renderPage(miaSource({ results: miaResults({ ...rankedFor({ volleyball: 1.71, rowing: 2.48 }, MIA.plays) }) }));
     expect(within(screen.getByRole('list', { name: /^Sports ranked/ })).getAllByRole('listitem')).toHaveLength(2);
