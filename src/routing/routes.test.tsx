@@ -134,13 +134,17 @@ describe('routes and redirects', () => {
   });
 
   it.each([
-    ['/sports/volleyball', 'SportPage'],
-  ])('%s shows its development placeholder (%s)', async (path, page) => {
-    api();
-    renderAt(path, 'parent');
-    await placeholder(page);
+    ['/sports/volleyball', 'guest'],
+    ['/sports/volleyball', 'parent'],
+  ] as const)('%s is the public sport page for a %s (G2-C6): no placeholder, no redirect, and for a guest no athlete call', async (path, account) => {
+    const spy = api({ 'core/getAvailableMeasures': () => [] });
+    renderAt(path, account);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Volleyball' })).toBeInTheDocument();
+    expect(screen.queryByTestId('coming-soon')).toBeNull();
     expect(location()).toHaveAttribute('data-path', path);
+    if (account === 'guest') expect(spy.mock.calls.filter(([url]) => String(url).startsWith('athletes/'))).toEqual([]);
   });
+
 
   it('/admin/combine-day is the staff page (G5-C9): a parent or guest without the Admin role goes home and nothing is fetched', async () => {
     const spy = api({ 'core/evaluateComputations': evaluateComputationsHandler });

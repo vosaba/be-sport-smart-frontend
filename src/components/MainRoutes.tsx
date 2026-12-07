@@ -10,6 +10,7 @@ import { signInPath } from "../features/guest/guestLinks";
 import { PendingStampsSync } from "../features/scorecard/PendingStampsSync";
 import { ScorecardPage } from "../features/scorecard/ScorecardPage";
 import { sportDetailPanel } from "../features/sport/panelSlot";
+import { SportPublicPage } from "../features/sport/SportPublicPage";
 import { StandingsPage } from "../features/standings/StandingsPage";
 import { NotFoundPage } from "../features/states/NotFoundPage";
 import { useAccountKind } from "../hooks/useAccountKind";
@@ -65,7 +66,8 @@ const MainRoutes: FC = (): ReactElement => {
         <Route path={routes.combineDay} element={<FamilyWidePage><CombineDayPage /></FamilyWidePage>} />
 
         {/* Public pages. */}
-        <Route path={routes.sport} element={soon("SportPage", "G2")} />
+        {/* The public sport page (G2-C6): no account, no child. */}
+        <Route path={routes.sport} element={<SportPublicPage />} />
         <Route path={routes.shared} element={<SharedCardPage />} />
         <Route path={routes.signIn} element={<SignPage kind="signIn"><SignInForm/></SignPage>} />
         <Route path={routes.signUp} element={<SignPage kind="signUp"><SignUpForm/></SignPage>} />

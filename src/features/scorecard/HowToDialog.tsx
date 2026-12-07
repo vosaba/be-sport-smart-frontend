@@ -15,6 +15,8 @@ export interface HowToDialogProps {
   label: string;
   /** Opened with "Watch the how-to video": the player loads at once (that press is the tap). */
   playNow: boolean;
+  /** G2-C6: the public sport page opens the how-to with its picture first (the slip shows the picture beside it). */
+  withPicture?: boolean;
   t: Translate;
 }
 
@@ -25,7 +27,7 @@ const isOffline = () => typeof navigator !== 'undefined' && navigator.onLine ===
  * and the video. The player loads only after a tap, from youtube-nocookie.com. Offline or failed: "The video can’t
  * load right now. The steps above are all you need." in its place.
  */
-export function HowToDialog({ open, onClose, howTo, label, playNow, t }: HowToDialogProps) {
+export function HowToDialog({ open, onClose, howTo, label, playNow, withPicture = false, t }: HowToDialogProps) {
   const titleId = useId();
   const [play, setPlay] = useState(playNow);
   const [failed, setFailed] = useState(false);
@@ -52,6 +54,7 @@ export function HowToDialog({ open, onClose, howTo, label, playNow, t }: HowToDi
         <button type="button" className="vh-iconbtn" aria-label={howToText('close', t)} onClick={onClose}><VhIcon name="close" /></button>
       </div>
       <div className="es-dlg__b">
+        {withPicture && howTo.picture && <img className="es-dlg__pic" src={howTo.picture.src} alt={howTo.picture.alt} />}
         {howTo.steps.length > 0 ? (
           <ol>{howTo.steps.map((s, i) => <li key={s}><b aria-hidden="true">{i + 1}</b><span>{s}</span></li>)}</ol>
         ) : howTo.description && <p>{howTo.description}</p>}

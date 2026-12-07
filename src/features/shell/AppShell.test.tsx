@@ -299,6 +299,17 @@ describe('two or more athletes', () => {
     }
   });
 
+  it('/sports/volleyball (public, no child; G2-C6): no athlete tab is raised, and a tab opens that athlete\'s scorecard', async () => {
+    api();
+    localStorage.setItem('bss.selectedAthlete.parent-a', 'mia-id');
+    renderAt('/sports/volleyball');
+    const row = await findTabRow();
+    for (const name of ['Leo, 14', 'Mia, 11', 'Ava, 9', 'Family']) {
+      expect(within(row).getByRole('link', { name })).not.toHaveAttribute('aria-current');
+    }
+    expect(within(row).getByRole('link', { name: 'Leo, 14' })).toHaveAttribute('href', '/scorecard?a=leo-id');
+  });
+
   it('a long name is cut short with its full name as the title', async () => {
     api([leo, { ...mia, athlete: { ...(mia.athlete as AthleteDto), name: 'Maximiliana-Josefina' } }]);
     renderAt('/scorecard');
