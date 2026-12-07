@@ -24,7 +24,6 @@ import { ScorecardPage } from './ScorecardPage';
 // fixtures, fixed clock (5 Dec 2026); Mia's last height is 148 cm on 12 Sep.
 
 vi.mock('../../i18', () => import('../../test/i18nForTests'));
-vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div>EvaluationDashboard</div> }));
 vi.mock('../../helpers/evaluationErrorHelpers', () => ({ notifyEvaluationFailed: vi.fn() }));
 
 const saved = (latest: Record<string, LatestValue>) => Promise.resolve({ latest, results: results() });

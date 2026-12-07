@@ -62,8 +62,8 @@ export interface ScoreBox {
 }
 
 export type EventCount =
-  /** S: "From {Name}’s profile". */
-  | { kind: 'profile' }
+  /** S: "From {Name}’s profile". A guest card (`guest`): "From {Name}’s card" once the profile is in, else "waits". */
+  | { kind: 'profile'; guest?: 'card' | 'waits' }
   /** M, A, R: "{done} of {total}" + " · {notSure} not sure" + " · {didntTest} didn’t test" (each only when > 0). */
   | { kind: 'boxes'; done: number; total: number; notSure: number; didntTest: number }
   /** T: by Combine Day phase, plus coach values {coach} of {total}; worded by C4's copy table. */
@@ -115,6 +115,8 @@ export interface ScorecardInput {
   active?: string | null;
   /** The parent's local today. Only used to tell ageOutOfRange from the birth date before the results arrive. */
   today?: DateInput;
+  /** The athlete is a guest's card on this device (G6-C3): Event S says "From {Name}’s card", not "profile". */
+  guest?: boolean;
 }
 
 export interface ScorecardModel {
@@ -212,8 +214,8 @@ function patchFor(letter: EventLetter, boxes: ScoreBox[], phase: CombineDayPhase
   return done > 0 ? 'inProgress' : 'notStarted';
 }
 
-function countFor(letter: EventLetter, boxes: ScoreBox[], combineDay: CombineDayPhaseInfo): EventCount {
-  if (letter === 'S') return { kind: 'profile' };
+function countFor(letter: EventLetter, boxes: ScoreBox[], combineDay: CombineDayPhaseInfo, guest: boolean): EventCount {
+  if (letter === 'S') return guest ? { kind: 'profile', guest: boxes.every((b) => b.state === 'profile') ? 'card' : 'waits' } : { kind: 'profile' };
   if (letter === 'T') {
     return { kind: 'timed', phase: combineDay.phase, date: combineDay.date, coach: boxes.filter((b) => b.state === 'coach').length, total: boxes.length };
   }
@@ -263,7 +265,7 @@ function ageOutOfRange(input: ScorecardInput): boolean {
 }
 
 export function buildScorecard(input: ScorecardInput): ScorecardModel {
-  const { measures, latest, athlete, results = null, pending = [], combineDayStatus, active = null, today } = input;
+  const { measures, latest, athlete, results = null, pending = [], combineDayStatus, active = null, today, guest = false } = input;
   const combineDay = combineDayPhase(combineDayStatus ?? NO_COMBINE_DAY, latest);
   const queued = newestPending(pending);
   const ageWarning = ageOutOfRange(input);
@@ -295,7 +297,7 @@ export function buildScorecard(input: ScorecardInput): ScorecardModel {
         active: active === measure.name,
       };
     });
-    return { letter, boxes, patch: patchFor(letter, boxes, combineDay.phase), count: countFor(letter, boxes, combineDay) };
+    return { letter, boxes, patch: patchFor(letter, boxes, combineDay.phase), count: countFor(letter, boxes, combineDay, guest) };
   });
 
   const boxes = events.flatMap((e) => e.boxes);

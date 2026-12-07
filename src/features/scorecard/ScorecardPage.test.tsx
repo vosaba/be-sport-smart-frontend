@@ -24,7 +24,6 @@ import { ScorecardPage } from './ScorecardPage';
 // come from B4's ranking over the real 33-row catalogue (rankedFor); a fixed clock (5 Dec 2026).
 
 vi.mock('../../i18', () => import('../../test/i18nForTests'));
-vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div data-testid="old-dashboard">EvaluationDashboard</div> }));
 
 const notify = vi.hoisted(() => vi.fn());
 vi.mock('../../helpers/evaluationErrorHelpers', () => ({ notifyEvaluationFailed: notify }));
@@ -375,14 +374,16 @@ describe('growth line and save bar', () => {
 });
 
 describe('other sources and states', () => {
-  it('a mocked guest source with a card renders the same page; an empty guest source keeps today’s dashboard', () => {
-    const { unmount } = renderPage(miaSource({ kind: 'guest' }));
+  it('a guest source with a card renders the same page: "From Mia’s card · Edit", Add another child, Kept on this device', () => {
+    renderPage(miaSource({ kind: 'guest' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Mia’s tryout scorecard' })).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: /stamped/ }).length).toBeGreaterThan(0);
-    expect(screen.queryByRole('button', { name: 'Edit profile' })).toBeNull(); // guests edit on their card (G6)
-    unmount();
-    renderPage(makeAthleteSource({ kind: 'guest', athlete: null, athleteId: null, latest: {}, results: null }));
-    expect(screen.getByTestId('old-dashboard')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Edit profile' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Edit' })).toBeInTheDocument();
+    expect(column('Sign-in · From Mia’s card')).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: 'Add another child' }).length).toBeGreaterThan(0);
+    expect(screen.getByText('Kept on this device')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Clear card' })).toBeInTheDocument();
   });
 
   it('a read-only source renders no box buttons, no slip, no action links and no save bar', async () => {

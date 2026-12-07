@@ -3,13 +3,33 @@ import { Link } from 'react-router-dom';
 import { VhIcon } from '../../components/vh';
 import { paths, routes } from '../../routes';
 import { openEdit } from '../family/athletes/athleteEditorStore';
+import { openWelcomeSheet } from '../guest/welcomeStore';
 
 import { combineDayFoot, combineDayIcon } from './combineDayCopy';
 import type { CombineDayPhaseInfo } from './combineDayPhase';
 import type { Translate } from './translate';
 
 /** Event S's end: "From Mia’s profile. Edit profile" ("Edit profile" opens "Edit Mia", G4-C3's openEdit). */
-export function ProfileNote({ name, athleteId, t, editable }: { name: string | null; athleteId: string | null; t: Translate; editable: boolean }) {
+export function ProfileNote({ name, athleteId, t, editable, guest }: {
+  name: string | null; athleteId: string | null; t: Translate; editable: boolean; guest?: 'card' | 'waits';
+}) {
+  if (guest) {
+    // A guest's profile is the welcome sheet: "From Mia’s card. Edit", or "Skipped for now. Who are you measuring?".
+    return (
+      <p className="sc-note">
+        <VhIcon name="lock" />
+        <span>
+          {guest === 'card'
+            ? (name ? t('guest.scorecard.cardNote', { name }) : t('guest.scorecard.cardNoteNoName'))
+            : t('guest.scorecard.skipped')}
+          {' '}
+          <button type="button" className="sc-lk sc-lkbtn" onClick={openWelcomeSheet}>
+            {guest === 'card' ? t('guest.scorecard.edit') : t('guest.scorecard.whoAreYou')}
+          </button>
+        </span>
+      </p>
+    );
+  }
   const text = name
     ? t('scorecard.card.profileNote', { defaultValue: 'From {{name}}’s profile.', name })
     : t('scorecard.card.profileNoteNoName', { defaultValue: 'From the profile.' });

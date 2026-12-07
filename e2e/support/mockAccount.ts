@@ -29,6 +29,13 @@ export const extraAthletes = (n: number): AthleteSummaryDto[] =>
 const json = (body: unknown) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
 
 export async function mockAccount(page: Page, account: MockAccount): Promise<void> {
+  // A guest's first visit opens the welcome sheet (G6-C3), a modal; these tests are about the shell, so it was answered before.
+  if (account.kind === 'guest') {
+    await page.addInitScript(() => {
+      const stored = JSON.parse(localStorage.getItem('bss.guestCard.v1') ?? '{"state":{},"version":1}')
+      localStorage.setItem('bss.guestCard.v1', JSON.stringify({ ...stored, state: { ...stored.state, welcomeSeen: true } }))
+    })
+  }
   if (account.kind === 'parent' && account.selected) {
     const selected = account.selected
     await page.addInitScript(([key, id]) => { if (!localStorage.getItem(key)) localStorage.setItem(key, id) },

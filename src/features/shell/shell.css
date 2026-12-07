@@ -136,3 +136,13 @@
    places the closed paper off screen from its measured position, so the pull tab itself is moved.) */
 html.shell-has-tabbar .EvaluationDrawer.MuiDrawer-root > .MuiPaper-root[style*="hidden"] > div:first-child { margin-top: calc(-115px - env(safe-area-inset-bottom, 0px)) !important; }
 html.shell-has-tabbar .PrivateSwipeArea-root { bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- guest (G6-C3): the card's name where parents have the athlete switcher, the phone's Guest tag ---------- */
+.shell-gwho { display: flex; gap: 8px; align-items: center; min-height: 44px; font-size: 16px; padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--surface-sunken);
+  border: 2px solid var(--line-strong); margin-right: 6px; white-space: nowrap; max-width: 240px; }
+.shell-gwho b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.shell-gwho .vh-av { width: 28px; height: 28px; font-size: 14px; flex: none; }
+.shell-gwho--none { padding-left: 14px; }
+.shell-mtitle { font-family: var(--font-display); font-weight: 400; font-size: 17px; margin-left: 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell-mtop .vh-tag.shell-gtag { background: transparent; color: var(--ink-2); border-color: var(--line-strong); }
+.shell-end .shell-signin, .shell-end .shell-signup { white-space: nowrap; }

@@ -11,7 +11,7 @@ import { setAccount, startParentSession } from '../../test/sessions';
 import { useAthleteStore } from '../AthleteStore';
 import { useSportCatalogStore } from '../SportCatalogStore';
 
-import { AthleteSourceProvider, GUEST_CARD_NOT_READY, readOnlySave, useCurrentAthlete } from '.';
+import { AthleteSourceProvider, readOnlySave, useCurrentAthlete } from '.';
 
 const api = (overrides: Record<string, CommandHandler> = {}) => mockCommands({
   'athletes/getAthletes': () => athletesResponse(),
@@ -157,15 +157,16 @@ describe('useCurrentAthlete: signedIn', () => {
 });
 
 describe('useCurrentAthlete: guest', () => {
-  it('a signed-out visitor gets the guest kind: empty card until G6, never an API call', async () => {
+  it('a signed-out visitor gets the guest kind: the card on this device, never an athlete call', async () => {
     const spy = api();
     setAccount('guest');
     const { result } = renderHook(() => useCurrentAthlete());
-    expect(result.current).toMatchObject({ kind: 'guest', status: 'ready', readOnly: false, athlete: null, results: null, latest: {} });
-    await expect(result.current.save(stamp)).rejects.toMatchObject({ kind: 'invalid', code: GUEST_CARD_NOT_READY });
-    await expect(result.current.refresh()).resolves.toBeUndefined();
+    expect(result.current).toMatchObject({ kind: 'guest', readOnly: false, athleteId: 'guest-card' });
+    expect(result.current.athlete?.birthYear).toBeUndefined();
+    expect(result.current.latest).toEqual({});
     expect(await result.current.loadHistory()).toEqual([]);
-    expect(spy).not.toHaveBeenCalled();
+    expect(bodiesFor(spy, 'athletes/getAthletes')).toHaveLength(0);
+    expect(bodiesFor(spy, 'athletes/getAthleteValues')).toHaveLength(0);
   });
 
   it('is loading while the first user check runs', () => {

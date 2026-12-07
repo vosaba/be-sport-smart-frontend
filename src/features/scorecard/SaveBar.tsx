@@ -33,6 +33,8 @@ export interface SaveBarProps {
   onRetry?: () => void;
   /** "Sign in" on the signed-out bar (the page opens the sign-in page). Without it the button is not drawn. */
   onSignIn?: () => void;
+  /** A guest's card (G6-C3): "Kept on this device · {count} boxes" with "Clear card", in place of the resting and saved bars. */
+  guest?: { count: number; onClear: () => void };
 }
 
 /**
@@ -60,10 +62,21 @@ const KEPT_ICON: Record<QueueKind, Parameters<typeof VhIcon>[0]['name']> = {
  * offline and server error with Retry, rate limited (saves by itself), signed out with Sign in; a red bar,
  * `role="alert"`.
  */
-export function SaveBar({ name, athleteId, t, phone = false, state, onRetry, onSignIn }: SaveBarProps) {
+export function SaveBar({ name, athleteId, t, phone = false, state, onRetry, onSignIn, guest }: SaveBarProps) {
   const derived = useSaveBar(athleteId);
   const bar = state === undefined ? derived : state;
   const nowMs = useNow(bar?.status === 'saved');
+
+  if (guest && bar?.status !== 'saving') {
+    return (
+      <div className="sc-savebar sc-savebar--dev" role="status">
+        <VhIcon name="saved" />
+        <span><b>{t('guest.scorecard.kept')}</b> · {t('guest.scorecard.keptBoxes', { count: guest.count })}</span>
+        <span className="sc-savebar__sp" />
+        <button type="button" className="sc-lkbtn" onClick={guest.onClear}>{t('guest.scorecard.clear')}</button>
+      </div>
+    );
+  }
 
   if (bar?.status === 'kept') {
     const { lead, rest } = keptText(bar.kind, bar.count, t);

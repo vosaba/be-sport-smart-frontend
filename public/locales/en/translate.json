@@ -222,7 +222,7 @@
     "brand": "Be Sport Smart",
     "logoTitle": "To {{name}}’s scorecard",
     "logoTitleFamily": "To Family",
-    "logoTitleGuest": "To the scorecard",
+    "logoTitleGuest": "To the home page",
     "logoTitleStaff": "To Sport score data",
     "productNav": "Product",
     "nav": {
@@ -1144,6 +1144,58 @@
       "noScoresNoName": "Fill a few boxes on your scorecard to rank your sports.",
       "toScorecard": "Open {{name}}’s scorecard",
       "toScorecardNoName": "Open the scorecard"
+    }
+  },
+  "guest": {
+    "nav": {
+      "yourCard": "Your card",
+      "cardOf": "{{name}}’s card",
+      "guestTag": "Guest"
+    },
+    "welcome": {
+      "title": "Who are you measuring?",
+      "nameLabel": "First name or nickname",
+      "ageHint": "Age {{age}} today. It fills the Age box.",
+      "range": "Be Sport Smart covers ages {{min}} to {{max}}.",
+      "future": "That month hasn’t come yet. Pick the month your child was born.",
+      "note": "Kept on this device until you create a free account.",
+      "start": "Start the card",
+      "save": "Save",
+      "skip": "Skip",
+      "cancel": "Cancel",
+      "close": "Close",
+      "skipNote": "Skip: the card still works; Event S waits."
+    },
+    "clear": {
+      "done": "Card cleared",
+      "undo": "Undo"
+    },
+    "scorecard": {
+      "addAnother": "Add another child",
+      "countCard": "From {{name}}’s card",
+      "countCardNoName": "From your card",
+      "countWaits": "Waits for a name and a birth month",
+      "cardNote": "From {{name}}’s card.",
+      "cardNoteNoName": "From your card.",
+      "edit": "Edit",
+      "skipped": "Event S fills in once the card has a name and a birth month.",
+      "whoAreYou": "Who are you measuring?",
+      "fromSheet": "from the profile",
+      "fromSheetShort": "From the profile",
+      "kept": "Kept on this device",
+      "keptBoxes_one": "{{count}} box",
+      "keptBoxes_other": "{{count}} boxes",
+      "clear": "Clear card",
+      "whoShort": "Start"
+    },
+    "growth": {
+      "whoTitle": "Who is this growth for?",
+      "whoText": "Growth starts from a birth month and year. Tell us who you are measuring and the card does the rest.",
+      "whoAction": "Tell us who",
+      "keepTitle": "Keep this number",
+      "keepText": "A free account saves the height, adds weight for BMI, and draws the line as {{name}} grows.",
+      "keepTextNoName": "A free account saves the height, adds weight for BMI, and draws the line as your child grows.",
+      "keepAction": "Create free account"
     }
   }
 }

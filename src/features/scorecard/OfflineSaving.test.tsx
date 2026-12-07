@@ -32,7 +32,6 @@ import { ScorecardPage } from './ScorecardPage';
 // source with a mocked API for the seam with B3b's HTTP → SaveError mapping. Fixed clock (5 Dec 2026).
 
 vi.mock('../../i18', () => import('../../test/i18nForTests'));
-vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div>EvaluationDashboard</div> }));
 vi.mock('../../helpers/evaluationErrorHelpers', () => ({ notifyEvaluationFailed: vi.fn() }));
 
 function setPhone(phone: boolean) {

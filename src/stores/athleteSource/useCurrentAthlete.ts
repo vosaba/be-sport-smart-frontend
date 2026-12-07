@@ -1,8 +1,8 @@
 import type { AthleteSource } from '../../domain/athlete';
+import { useGuestSource } from '../../features/guest/guestSource';
 import { useAccountKind } from '../../hooks/useAccountKind';
 
 import { useInjectedAthleteSource } from './context';
-import { useGuestSource } from './guestSource';
 import { useSignedInSource } from './signedInSource';
 
 /**
@@ -17,7 +17,7 @@ export function useCurrentAthlete(): AthleteSource {
   const injected = useInjectedAthleteSource();
   const account = useAccountKind();
   const signedIn = useSignedInSource(!injected && account === 'parent');
-  const guest = useGuestSource();
+  const guest = useGuestSource(!injected && account === 'guest');
 
   if (injected) return injected;
   if (account === 'parent') return signedIn;

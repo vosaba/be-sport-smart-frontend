@@ -6,10 +6,11 @@ import type { AthleteSource } from '../../domain/athlete';
 import { notifyEvaluationFailed } from '../../helpers/evaluationErrorHelpers';
 import { useSportName } from '../../hooks/useSportName';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
-import EvaluationDashboard from '../../pages/EvaluationDashboard';
 import { routes } from '../../routes';
 import { useCurrentAthlete } from '../../stores/athleteSource';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
+import { openAccountPrompt } from '../guest/accountPrompt';
+import { clearGuestCard } from '../guest/clearCard';
 import { PHONE_QUERY } from '../shell/useShell';
 
 import { scorecardTitle } from './boardCopy';
@@ -17,7 +18,7 @@ import { openEntrySlip, setTraySlot, useEntrySlipStore } from './entrySlipStore'
 import { GrowthLine } from './GrowthLine';
 import type { ScoreBox } from './model';
 import { SaveBar } from './SaveBar';
-import { Scoreboard } from './Scoreboard';
+import { AddChildButton, Scoreboard } from './Scoreboard';
 import { ScorecardCard } from './ScorecardCard';
 import { ScorecardSkeleton } from './ScorecardSkeleton';
 import { ScoreSheet } from './ScoreSheet';
@@ -29,12 +30,11 @@ import './scorecard.css';
 
 /**
  * `/scorecard` (G1-C4): the current athlete's scorecard, as scorecard C draws it. Reads the athlete only through
- * useCurrentAthlete(), so signed-in parents, guests (G6) and the shared link (G6, read-only) get the same page.
- * Until G6 fills the guest source, a signed-out visitor (guest source still empty) keeps today's dashboard.
+ * useCurrentAthlete(), so signed-in parents, guests (G6-C3: the card on this device) and the shared link (G6, read-only)
+ * get the same page.
  */
 export function ScorecardPage() {
   const source = useCurrentAthlete();
-  if (source.kind === 'guest' && source.athlete === null) return <EvaluationDashboard />;
   return (
     <VhThemeProvider className="sc-page">
       <ScorecardView source={source} />
@@ -102,10 +102,15 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
 
   const shared = { model, name, athleteId, label, t, readOnly, onOpenBox };
   const heightAt18 = source.results?.metrics.height_at_18 ?? null;
+  // A guest's card (G6-C3): "Kept on this device · 4 boxes" with Clear card, and "Add another child" asks for an account.
+  const guest = source.kind === 'guest'
+    ? { count: Object.values(source.latest).filter((v) => v.source === 'Home' && v.value !== null).length, onClear: clearGuestCard }
+    : undefined;
+  const addChild = guest ? () => openAccountPrompt('add-athlete') : undefined;
   const end = (
     <>
       <GrowthLine heightAt18={heightAt18} name={name} t={t} link={!readOnly} />
-      {!readOnly && <SaveBar name={name} athleteId={athleteId} t={t} phone={phone} onSignIn={signIn} />}
+      {!readOnly && <SaveBar name={name} athleteId={athleteId} t={t} phone={phone} onSignIn={signIn} guest={guest} />}
     </>
   );
 
@@ -117,7 +122,10 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
         <div className="sc-phone">
           <div>
             <h1>{scorecardTitle(name, t)}</h1>
-            <p className="sc-phone__sub">{t('scorecard.page.subPhone', { defaultValue: 'One line per box.' })}</p>
+            <p className="sc-phone__sub">
+              {t('scorecard.page.subPhone', { defaultValue: 'One line per box.' })}
+              {addChild && <> <AddChildButton t={t} onClick={addChild} /></>}
+            </p>
           </div>
           <ScoreSheet {...shared} />
           {end}
@@ -128,7 +136,8 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
 
   return (
     <>
-      <Scoreboard model={model} name={name} colour={source.athlete?.colour ?? null} t={t} sportName={sportName} board={board} onRetry={retry} />
+      <Scoreboard model={model} name={name} colour={source.athlete?.colour ?? null} t={t} sportName={sportName} board={board} onRetry={retry}
+        onAddChild={addChild} />
       <div className="sc-pad">
         <ScorecardCard {...shared} profileEditable={source.kind === 'signedIn'} />
         {/* The entry slip's tray (G1-C5): EntrySlipHost draws the open slip here on the desktop layout. */}

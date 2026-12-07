@@ -11,6 +11,7 @@ import { useAthleteStore } from '../../stores/AthleteStore';
 import { useUserStore } from '../../stores/UserStore';
 import { type CommandHandler, httpError, mockCommands } from '../../test/apiMock';
 import { athletesResponse, ava, evaluationResponse, leo, mia, valuesResponse } from '../../test/athleteFixtures';
+import { evaluateComputationsHandler, resetGuest } from '../../test/guestFixtures';
 import i18nForTests from '../../test/i18nForTests';
 import { setAccount, type TestAccount } from '../../test/sessions';
 
@@ -20,7 +21,7 @@ import { playsLine } from './playsLine';
 import { SWITCH_TOAST_MS } from './SwitchToast';
 
 // Today's pages are heavy and covered elsewhere; here they only need to show which one rendered.
-vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div data-testid="page">EvaluationDashboard</div> }));
+vi.mock('../../helpers/evaluationErrorHelpers', () => ({ notifyEvaluationFailed: vi.fn() }));
 vi.mock('../../pages/SportManager', () => ({ default: () => <div data-testid="page">SportScoreData</div> }));
 vi.mock('../../pages/SignPage', () => ({ SignPage: () => <div data-testid="page">SignPage</div> }));
 
@@ -95,14 +96,32 @@ describe('before the user check', () => {
 });
 
 describe('guest', () => {
-  it('gets the logo, Sign in and Create free account; no tabs, no bell, no bottom tabs', async () => {
+  beforeEach(() => resetGuest({ name: 'Mia', birthYear: 2015, birthMonth: 3, gender: 'Female' }));
+
+  it('desktop: the tabs, the card\'s name and age, Sign in and Create free account coming back here; no bell', async () => {
+    api([], { 'core/evaluateComputations': evaluateComputationsHandler });
+    renderAt('/standings', 'guest');
+    expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in?next=/standings');
+    expect(screen.getByRole('link', { name: 'Create free account' })).toHaveAttribute('href', '/sign-up?next=/standings');
+    const nav = screen.getByRole('navigation', { name: 'Product' });
+    expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(expect.arrayContaining(['Scorecard', 'Standings', 'Growth']));
+    expect(within(screen.getAllByRole('banner')[0]).getByText(/Mia, 11/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Notifications/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Sign out' })).toBeNull();
+    // The logo goes to the home page, not the scorecard.
+    expect(screen.getByRole('link', { name: 'Be Sport Smart' })).toHaveAttribute('href', '/');
+  });
+
+  it('phone: "Mia’s card" and a Guest tag at the top, Sign in as the last tab, no bell', async () => {
+    api([], { 'core/evaluateComputations': evaluateComputationsHandler });
     setPhone(true);
     renderAt('/scorecard', 'guest');
-    expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in');
-    expect(screen.getByRole('link', { name: 'Create free account' })).toHaveAttribute('href', '/sign-up');
-    expect(screen.queryByRole('navigation')).toBeNull();
+    const tabs = await screen.findByRole('navigation', { name: 'Product' });
+    expect(within(tabs).getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in?next=/scorecard');
+    expect(within(tabs).queryByRole('link', { name: 'Family' })).toBeNull();
+    expect(within(screen.getByRole('banner')).getByText('Mia’s card')).toBeInTheDocument();
+    expect(within(screen.getByRole('banner')).getByText('Guest')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Notifications/ })).toBeNull();
-    expect(screen.getByTestId('page')).toHaveTextContent('EvaluationDashboard');
   });
 });
 

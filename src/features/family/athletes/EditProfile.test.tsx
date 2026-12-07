@@ -24,7 +24,6 @@ import { resetAthleteEditor } from './athleteEditorStore';
 // 2015, Girl, volleyball, red; blue and green show L and A and can't be picked); Escape closes and focus returns.
 
 vi.mock('../../../i18', () => import('../../../test/i18nForTests'));
-vi.mock('../../../pages/EvaluationDashboard', () => ({ default: () => <div data-testid="old-dashboard" /> }));
 vi.mock('../../../helpers/evaluationErrorHelpers', () => ({ notifyEvaluationFailed: vi.fn() }));
 
 beforeEach(() => {

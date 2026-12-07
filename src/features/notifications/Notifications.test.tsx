@@ -10,6 +10,7 @@ import { AthleteSync } from '../../routing/AthleteSync';
 import { useAthleteStore } from '../../stores/AthleteStore';
 import { httpError, mockCommands } from '../../test/apiMock';
 import { athletesResponse, ava, evaluationResponse, leo, mia, valuesResponse } from '../../test/athleteFixtures';
+import { evaluateComputationsHandler, resetGuest } from '../../test/guestFixtures';
 import i18nForTests from '../../test/i18nForTests';
 import { setAccount, type TestAccount } from '../../test/sessions';
 import { openEntrySlip } from '../scorecard/entrySlipStore';
@@ -99,6 +100,8 @@ describe('the bell', () => {
   });
 
   it('no bell for guests and staff', async () => {
+    resetGuest(undefined, true);
+    mockCommands({ 'core/evaluateComputations': evaluateComputationsHandler });
     renderAt('/scorecard', 'guest');
     expect(await screen.findByRole('link', { name: 'Sign in' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Notifications/ })).toBeNull();

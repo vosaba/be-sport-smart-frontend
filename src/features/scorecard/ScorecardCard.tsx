@@ -43,7 +43,10 @@ export function ScorecardCard({ model, name, athleteId, label, t, readOnly = fal
             {event.boxes.map((box) => (
               <ScoreBox key={box.measure} box={box} label={label(box.measure)} name={name} t={t} readOnly={readOnly} onOpen={onOpenBox} />
             ))}
-            {event.letter === 'S' && <ProfileNote name={name} athleteId={athleteId} t={t} editable={profileEditable && !readOnly} />}
+            {event.letter === 'S' && (
+              <ProfileNote name={name} athleteId={athleteId} t={t} editable={profileEditable && !readOnly}
+                guest={event.count.kind === 'profile' ? event.count.guest : undefined} />
+            )}
             {event.letter === 'T' && <CombineDayFootLine info={model.combineDay} athleteId={athleteId} t={t} links={!readOnly} />}
           </div>
         );

@@ -1,9 +1,11 @@
 import Button from '@mui/material/Button';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
 
-import { VhIcon, type VhIconName } from '../../components/vh';
+import { AthleteAvatar, VhIcon, type VhIconName } from '../../components/vh';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { routes } from '../../routes';
+import { athleteColourNames } from '../../theme/vh/tokens';
+import { signInPath, signUpPath } from '../guest/guestLinks';
 
 import { AdminMenu } from './AdminMenu';
 import { Bell, type BellNotifications } from './Bell';
@@ -32,14 +34,29 @@ export function SignOutGroup({ email }: { email?: string }) {
   );
 }
 
-/** Guest: "Sign in" and "Create free account" (G6 refines the guest shell). */
+/** Guest: "Sign in" and "Create free account", both coming back to the page the guest is on (`next`). */
 export function GuestActions() {
   const { t } = useStaticTranslation();
+  const { pathname } = useLocation();
   return (
     <>
-      <Button component={RouterLink} to={routes.signIn} className="shell-signin">{t('shell.signIn')}</Button>
-      <Button component={RouterLink} to={routes.signUp} variant="contained" color="gold" className="shell-signup">{t('shell.createAccount')}</Button>
+      <Button component={RouterLink} to={signInPath(pathname)} className="shell-signin">{t('shell.signIn')}</Button>
+      <Button component={RouterLink} to={signUpPath(pathname)} variant="contained" color="gold" className="shell-signup">{t('shell.createAccount')}</Button>
     </>
+  );
+}
+
+/** Guest: the card's name and age where parents have the athlete switcher ("Mia, 11"), without a switcher. */
+export function GuestWho({ card }: { card: NonNullable<ShellModel['guestCard']> }) {
+  const { t } = useStaticTranslation();
+  const label = card.name
+    ? (card.age !== null ? t('shell.athleteTab', { name: card.name, age: card.age }) : card.name)
+    : t('guest.nav.yourCard');
+  return (
+    <span className={card.name ? 'shell-gwho' : 'shell-gwho shell-gwho--none'}>
+      {card.name && <AthleteAvatar name={card.name} colour={athleteColourNames[0]} />}
+      <b>{label}</b>
+    </span>
   );
 }
 
@@ -54,13 +71,14 @@ export function AppBar({ shell, notifications }: AppBarProps) {
   const nav = useProductNav();
   const { variant, pathname, home } = shell;
   const parentWithNav = variant === 'loading' || variant === 'error' || variant === 'one' || variant === 'many';
+  const guest = variant === 'guest';
   const profileOn = pathname === routes.family;
 
   return (
     <header className="shell-bar">
       <ShellLogo to={home.to} title={home.title} />
 
-      {parentWithNav && (
+      {(parentWithNav || guest) && (
         <nav className="shell-nav" aria-label={t('shell.productNav')}>
           {nav.map((n) => <NavLink key={n.key} to={n.to} icon={n.icon} label={n.label} on={isActive(n.patterns, pathname)} />)}
         </nav>
@@ -77,6 +95,7 @@ export function AppBar({ shell, notifications }: AppBarProps) {
       <span className="shell-sp" />
 
       <div className="shell-end">
+        {shell.guestCard && <GuestWho card={shell.guestCard} />}
         {variant === 'guest' && <GuestActions />}
         {variant === 'staff' && <SignOutGroup email={shell.email} />}
         {variant === 'none' && <>{shell.isAdmin && <AdminMenu />}<SignOutGroup email={shell.email} /></>}

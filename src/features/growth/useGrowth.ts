@@ -9,6 +9,7 @@ import { now } from '../../domain/clock';
 import { isoDate } from '../../domain/dates';
 import { buildGrowthData, type GrowthData } from '../../domain/growthData';
 import { useCurrentAthlete } from '../../stores/athleteSource';
+import { toGuestGrowth } from '../guest/guestGrowth';
 
 export type GrowthStatus = 'loading' | 'ready' | 'error';
 
@@ -51,7 +52,7 @@ export function useGrowth(): UseGrowth {
 
   const built = useMemo(() => {
     if (!historyLoaded || source.status !== 'ready') return undefined;
-    return buildGrowthData({
+    const built = buildGrowthData({
       athleteId,
       athlete,
       latest,
@@ -60,7 +61,9 @@ export function useGrowth(): UseGrowth {
       // "Time to measure again" is for signed-in parents only; G6 owns the guest's copy.
       remeasureAfterDays: kind === 'signedIn' ? remeasureAfterDays : null,
       today,
-    }) ?? undefined;
+    });
+    // A guest sees one real number and three samples (G6-C3).
+    return built && kind === 'guest' ? toGuestGrowth(built) : built ?? undefined;
   }, [historyLoaded, source.status, athleteId, athlete, latest, metrics, history.rows, kind, remeasureAfterDays, today]);
 
   // The last good data for this athlete, kept through an error.

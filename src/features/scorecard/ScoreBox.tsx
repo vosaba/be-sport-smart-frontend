@@ -56,6 +56,8 @@ function inner(box: ScoreBoxModel, t: Translate) {
       return <span className="sc-box__e"><VhIcon name={combineDayIcon(info.phase)} />{combineDayBoxText(info, t)}</span>;
     }
     case 'empty':
+      // Age and gender are never typed: a guest card without a profile yet waits for the welcome sheet.
+      if (box.event === 'S') return <span className="sc-box__e">{t('guest.scorecard.fromSheet')}</span>;
       return box.readOnly ? <LockMark decorative /> : <span className="sc-box__e">{boxText('tapToFill', t)}</span>;
   }
 }

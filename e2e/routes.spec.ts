@@ -4,13 +4,12 @@ import { expect, type Page, test } from '@playwright/test'
 // Vite's dev server is a development build, so routes for pages not built yet show their "Coming soon" placeholder.
 
 const PLACEHOLDERS: [string, string][] = [
-  ['/growth', 'Growth'], ['/family', 'Family'],
   ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'], ['/shared/AbC123', 'SharedCard'],
   ['/forgot-password', 'ForgotPassword'], ['/terms', 'Terms'], ['/privacy', 'Privacy'], ['/unsubscribe', 'Unsubscribe'],
   ['/admin/combine-day', 'CombineDayAdmin'],
 ]
 
-const ALL_ROUTES = ['/', '/scorecard', '/standings', '/standings/volleyball', '/sign-in', '/sign-up', '/sport-score-data', '/no-such-page', ...PLACEHOLDERS.map(([p]) => p)]
+const ALL_ROUTES = ['/', '/scorecard', '/standings', '/standings/volleyball', '/sign-in', '/sign-up', '/sport-score-data', '/no-such-page', '/growth', '/family', ...PLACEHOLDERS.map(([p]) => p)]
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = []
@@ -46,6 +45,15 @@ for (const [path, name] of PLACEHOLDERS) {
     expect(errors).toEqual([])
   })
 }
+
+test('/growth for a guest asks who the card is for (G6-C3); /family sends a guest to sign in, coming back', async ({ page }) => {
+  const errors = collectErrors(page)
+  await page.goto('/growth')
+  await expect(page.getByRole('dialog', { name: 'Who are you measuring?' }).or(page.getByTestId('growth-guest-who'))).toBeVisible()
+  await page.goto('/family')
+  await expect(page).toHaveURL(/\/sign-in\?next=\/family$/)
+  expect(errors).toEqual([])
+})
 
 for (const path of ['/standings', '/standings/volleyball']) {
   test(`${path} shows the standings (G2-C3)`, async ({ page }) => {

@@ -18,6 +18,17 @@ export interface ScoreboardProps {
   board: BoardState;
   /** "Try again" when the standings could not be worked out. */
   onRetry?: () => void;
+  /** A guest's "Add another child" link after the sentence under the title (G6-C3); the page decides what it opens. */
+  onAddChild?: () => void;
+}
+
+/** "Add another child": a guest needs a free account for a second child (G6-C4's prompt). */
+export function AddChildButton({ t, onClick }: { t: Translate; onClick: () => void }) {
+  return (
+    <button type="button" className="sc-addchild" onClick={onClick}>
+      <VhIcon name="plus" />{t('guest.scorecard.addAnother')}
+    </button>
+  );
 }
 
 function Tile({ tile, first, name, colour, sportName, t }: { tile: SportTile; first: boolean; name: string; colour: AthleteColour | null; sportName: string; t: Translate }) {
@@ -50,7 +61,7 @@ function Tile({ tile, first, name, colour, sportName, t }: { tile: SportTile; fi
  * tiles from B4's topSports(rows, 5) (a tie at No. 5 shows every tied sport), each linking to /standings/{slug},
  * and "All {total} sports".
  */
-export function Scoreboard({ model, name, colour, t, sportName, board, onRetry }: ScoreboardProps) {
+export function Scoreboard({ model, name, colour, t, sportName, board, onRetry, onAddChild }: ScoreboardProps) {
   const { total, tiles } = model.board;
   const sharpness = model.sharpness;
   const rulerLabel = t('scorecard.board.sharpness', { defaultValue: 'Ranking sharpness' });
@@ -67,7 +78,10 @@ export function Scoreboard({ model, name, colour, t, sportName, board, onRetry }
       <div className="sc-band__top">
         <div>
           <h1>{scorecardTitle(name, t)}</h1>
-          <p>{t('scorecard.page.sub', { defaultValue: 'Fill any box, in any order. The scoreboard above the card moves with every stamp.' })}</p>
+          <p>
+            {t('scorecard.page.sub', { defaultValue: 'Fill any box, in any order. The scoreboard above the card moves with every stamp.' })}
+            {onAddChild && <> <AddChildButton t={t} onClick={onAddChild} /></>}
+          </p>
         </div>
         <div className="sc-band__sharp">
           {sharpness === null ? <span className="sc-skel sc-skel--ruler" aria-hidden="true" /> : (

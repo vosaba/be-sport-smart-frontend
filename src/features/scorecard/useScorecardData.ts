@@ -47,7 +47,8 @@ export function useScorecardData(source: AthleteSource): ScorecardData {
     pending: queued,
     active,
     today: now(),
-  }), [measures, source.latest, source.athlete, source.results, combineDayStatus, queued, active]);
+    guest: source.kind === 'guest',
+  }), [measures, source.kind, source.latest, source.athlete, source.results, combineDayStatus, queued, active]);
 
   // Values failed when the source answered with an error and holds no values at all (profile values come with them).
   const valuesFailed = source.status === 'error' && Object.keys(source.latest).length === 0;
