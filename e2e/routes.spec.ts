@@ -5,7 +5,6 @@ import { expect, type Page, test } from '@playwright/test'
 
 const PLACEHOLDERS: [string, string][] = [
   ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'], ['/shared/AbC123', 'SharedCard'],
-  ['/unsubscribe', 'Unsubscribe'],
   ['/admin/combine-day', 'CombineDayAdmin'],
 ]
 

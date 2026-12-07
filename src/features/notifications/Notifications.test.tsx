@@ -131,7 +131,8 @@ describe('the bell', () => {
   });
 
   it('guests and staff: GetNotifications is never called (G5-C4)', async () => {
-    const spy = api();
+    resetGuest(undefined, true);
+    const spy = mockCommands({ 'core/evaluateComputations': evaluateComputationsHandler, ...notificationHandlers });
     renderAt('/scorecard', 'guest');
     expect(await screen.findByRole('link', { name: 'Sign in' })).toBeInTheDocument();
     cleanup();

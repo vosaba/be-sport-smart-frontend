@@ -4,7 +4,7 @@ import { join } from 'node:path'
 
 import { type APIRequestContext, type Browser, type BrowserContext, expect, type Locator, type Page, test } from '@playwright/test'
 
-import { API, command, hasSeed, reseed, signIn, useLocalApi } from './seed'
+import { API, command, hasSeed, reseed, signIn, useLocalApi as routeApiToLocalhost } from './seed'
 import { mockAccount, parker, sidewaysScroll } from './support/mockAccount'
 
 // The notifications panel (G1-C7) with the server's items (G5-C4), the Family notification settings and the email
@@ -141,7 +141,7 @@ test.describe('seed parent, real API (reseeded before and after)', () => {
 
   async function parentContext(browser: Browser, viewport = DESK): Promise<{ context: BrowserContext; page: Page }> {
     const context = await browser.newContext({ viewport })
-    await useLocalApi(context)
+    await routeApiToLocalhost(context)
     await signInRetry(context.request, 'PARENT')
     const response = await command(context.request, 'athletes/getAthletes', {})
     expect(response.status()).toBe(200)
@@ -236,7 +236,7 @@ test.describe('seed parent, real API (reseeded before and after)', () => {
 
     await bell(page).click()
     await expect(panel(page).getByRole('region')).toHaveCount(2)
-    await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText(['Mia', 'Ava'])
+    await expect(panel(page).getByRole('heading', { level: 3 })).toHaveText([/Mia$/, /Ava$/]) // each starts with the avatar's initial
     await expect(miaItem(page)).toContainText('We’ll contact you within 2 days.')
     await expect(miaItem(page)).toContainText('Today')
     await expect(miaItem(page)).toHaveClass(/nt-i--unread/)
@@ -364,7 +364,7 @@ test.describe('seed parent, real API (reseeded before and after)', () => {
       { timeout: 150_000, intervals: [2000] }).not.toBeNull()
 
     const anonymous = await browser.newContext({ viewport: DESK })
-    await useLocalApi(anonymous)
+    await routeApiToLocalhost(anonymous)
     const page = await anonymous.newPage()
     const sent = page.waitForRequest((r) => r.url().includes('/notifications/unsubscribeEmail'))
     await page.goto(link!)
@@ -394,6 +394,7 @@ test.describe('seed parent, real API (reseeded before and after)', () => {
 
     // A tampered token: the expired state.
     await page.setViewportSize(DESK)
+    await page.goto('about:blank') // the address differs only by its fragment: a fresh load, as a link from another email
     await page.goto(`${link!.slice(0, -4)}AAAA`)
     await expect(page.getByRole('heading', { level: 1, name: 'This link has expired.' })).toBeVisible()
     await expect(page.getByText(/Unsubscribe links work for 6 months/)).toBeVisible()
