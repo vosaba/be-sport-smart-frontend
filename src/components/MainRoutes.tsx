@@ -6,6 +6,7 @@ import { GrowthPage } from "../features/growth/GrowthPage";
 import { signInPath } from "../features/guest/guestLinks";
 import { PendingStampsSync } from "../features/scorecard/PendingStampsSync";
 import { ScorecardPage } from "../features/scorecard/ScorecardPage";
+import { sportDetailPanel } from "../features/sport/panelSlot";
 import { StandingsPage } from "../features/standings/StandingsPage";
 import { NotFoundPage } from "../features/states/NotFoundPage";
 import { useAccountKind } from "../hooks/useAccountKind";
@@ -45,9 +46,9 @@ const MainRoutes: FC = (): ReactElement => {
 
         {/* Athlete pages. A guest's card (G6-C3) is the current athlete here, like a parent's. */}
         <Route path={routes.scorecard} element={<AthletePage><ScorecardPage /></AthletePage>} />
-        {/* Standings (G2-C3); C4 adds the sport detail panel, C5 the compare view. */}
-        <Route path={routes.standings} element={<AthletePage><StandingsPage /></AthletePage>} />
-        <Route path={routes.standingsSport} element={<AthletePage><StandingsPage /></AthletePage>} />
+        {/* Standings (G2-C3) with the sport detail (G2-C4: beside, over the list, or a full page); C5 adds the compare view. */}
+        <Route path={routes.standings} element={<AthletePage><StandingsPage panel={sportDetailPanel} /></AthletePage>} />
+        <Route path={routes.standingsSport} element={<AthletePage><StandingsPage panel={sportDetailPanel} /></AthletePage>} />
         {/* Growth (G3-C3); a guest sees projected height for real and the rest as samples (G6-C3). */}
         <Route path={routes.growth} element={<AthletePage><GrowthPage /></AthletePage>} />
 

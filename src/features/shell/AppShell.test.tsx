@@ -71,7 +71,8 @@ function renderAt(path: string, account: TestAccount = 'parent') {
 const location = () => screen.getByTestId('location');
 const pathIs = (path: string) => waitFor(() => expect(location()).toHaveAttribute('data-path', path));
 const tabRow = () => screen.getByRole('navigation', { name: 'Athletes and family' });
-const findTabRow = () => screen.findByRole('navigation', { name: 'Athletes and family' });
+// hidden: true: on a sport address the modal sport panel (G2-C4) marks the shell aria-hidden, as it should.
+const findTabRow = () => screen.findByRole('navigation', { name: 'Athletes and family', hidden: true });
 const tabNames = (row: HTMLElement) => within(row).getAllByRole('link').map((l) => l.getAttribute('aria-label') ?? l.textContent);
 const store = () => useAthleteStore.getState();
 const toast = () => screen.queryByText(/^Now showing/);
@@ -281,9 +282,9 @@ describe('two or more athletes', () => {
     api();
     renderAt('/standings/volleyball');
     await findTabRow();
-    const nav = screen.getByRole('navigation', { name: 'Product' });
-    expect(within(nav).getByRole('link', { name: 'Standings' })).toHaveAttribute('aria-current', 'page');
-    expect(within(nav).getByRole('link', { name: 'Scorecard' })).not.toHaveAttribute('aria-current');
+    const nav = screen.getByRole('navigation', { name: 'Product', hidden: true });
+    expect(within(nav).getByRole('link', { name: 'Standings', hidden: true })).toHaveAttribute('aria-current', 'page');
+    expect(within(nav).getByRole('link', { name: 'Scorecard', hidden: true })).not.toHaveAttribute('aria-current');
   });
 
   it.each(['/family', '/combine-day'])('%s: no athlete tab is raised; Family is', async (path) => {
@@ -311,14 +312,14 @@ describe('switching', () => {
     renderAt('/standings/volleyball');
     const row = await findTabRow();
     await waitFor(() => expect(store().selectedAthleteId).toBe('leo-id'));
-    const tab = within(row).getByRole('link', { name: 'Ava, 9' });
+    const tab = within(row).getByRole('link', { name: 'Ava, 9', hidden: true });
     expect(tab).toHaveAttribute('href', '/standings/volleyball?a=ava-id');
     fireEvent.click(tab);
     expect(store().selectedAthleteId).toBe('ava-id');
     expect(store().lastSwitch?.source).toBe('tab');
     expect(location()).toHaveAttribute('data-path', '/standings/volleyball');
     expect(location()).toHaveAttribute('data-search', '');
-    await waitFor(() => expect(within(row).getByRole('link', { name: 'Ava, 9' })).toHaveAttribute('aria-current', 'true'));
+    await waitFor(() => expect(within(row).getByRole('link', { name: 'Ava, 9', hidden: true })).toHaveAttribute('aria-current', 'true'));
     expect(toast()).toBeNull();
   });
 
