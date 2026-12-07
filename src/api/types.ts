@@ -33,6 +33,8 @@ export type UpdateProfileRequest = S['UpdateProfileRequest'];
 export type ChangePasswordRequest = S['ChangePasswordRequest'];
 export type DeleteAccountRequest = S['DeleteAccountRequest'];
 export type AccountDataExport = S['AccountDataExport'];
+export type RequestPasswordResetRequest = S['RequestPasswordResetRequest'];
+export type ResetPasswordRequest = S['ResetPasswordRequest'];
 
 /**
  * The body of a refused command (400). Not in the Swagger document: the exception middleware writes it.

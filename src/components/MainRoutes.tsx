@@ -9,6 +9,9 @@ import { ScorecardPage } from "../features/scorecard/ScorecardPage";
 import { StandingsPage } from "../features/standings/StandingsPage";
 import { NotFoundPage } from "../features/states/NotFoundPage";
 import { useAccountKind } from "../hooks/useAccountKind";
+import { ForgotPasswordPage } from "../pages/ForgotPasswordPage";
+import { PrivacyPage } from "../pages/legal/PrivacyPage";
+import { TermsPage } from "../pages/legal/TermsPage";
 import { SignPage } from "../pages/SignPage";
 import SportManagerPage from "../pages/SportManager";
 import { routes } from "../routes";
@@ -55,11 +58,11 @@ const MainRoutes: FC = (): ReactElement => {
         {/* Public pages. */}
         <Route path={routes.sport} element={soon("SportPage", "G2")} />
         <Route path={routes.shared} element={soon("SharedCard", "G6")} />
-        <Route path={routes.signIn} element={<SignPage><SignInForm/></SignPage>} />
-        <Route path={routes.signUp} element={<SignPage><SignUpForm/></SignPage>} />
-        <Route path={routes.forgotPassword} element={soon("ForgotPassword", "G6")} />
-        <Route path={routes.terms} element={soon("Terms", "G6")} />
-        <Route path={routes.privacy} element={soon("Privacy", "G6")} />
+        <Route path={routes.signIn} element={<SignPage kind="signIn"><SignInForm/></SignPage>} />
+        <Route path={routes.signUp} element={<SignPage kind="signUp"><SignUpForm/></SignPage>} />
+        <Route path={routes.forgotPassword} element={<ForgotPasswordPage />} />
+        <Route path={routes.terms} element={<TermsPage />} />
+        <Route path={routes.privacy} element={<PrivacyPage />} />
         <Route path={routes.unsubscribe} element={soon("Unsubscribe", "G5")} />
 
         {/* Staff pages. */}

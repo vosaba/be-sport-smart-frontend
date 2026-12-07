@@ -1,73 +1,66 @@
-import Box from '@mui/material/Box';
-import Stack from '@mui/material/Stack';
-import Typography from '@mui/material/Typography';
+// The frame of the way-in pages (G6-C2; picked design p13 option A): no app shell. Desktop: the navy brand panel on the
+// left (logo, a headline, the gym illustration, the SMART patches) and the form on the right. Phone: the logo, then the
+// form. When a guest card with a name exists the panel says "Your card is saved for Ava" (G6-C3 registers the card).
 import * as React from 'react';
 import { Link as RouterLink } from 'react-router-dom';
 
-import { DynamicLogo } from '../components/core/Logo';
+import { LetterPatches, VhIcon } from '../components/vh';
+import { pronounsFor } from '../domain/pronouns';
+import { useGuestCardSummary } from '../features/auth/authExtensions';
 import { useStaticTranslation } from '../hooks/UseTranslation';
 import { routes } from '../routes';
+import { VhThemeProvider } from '../theme/vh/VhThemeProvider';
 
+import '../features/auth/auth.css';
+
+export type SignPageKind = 'signIn' | 'signUp' | 'forgot';
 
 export interface SignPageProps {
   children: React.ReactNode;
+  /** Which page: the headline on the brand panel follows it. */
+  kind?: SignPageKind;
 }
 
-export const SignPage = ({ children } : SignPageProps): React.JSX.Element => {
+const PATCHES = { S: 'earned', M: 'earned', A: 'earned', R: 'earned', T: 'earned' } as const;
+
+export const SignPage = ({ children, kind = 'signIn' }: SignPageProps): React.JSX.Element => {
   const { t } = useStaticTranslation();
+  const card = useGuestCardSummary();
+  const hasCard = card !== null && card.name.trim() !== '';
+  const headline = hasCard ? t('auth.brand.savedHeading') : kind === 'signUp' ? t('auth.brand.welcome') : t('auth.brand.welcomeBack');
+  const possessive = pronounsFor(card?.gender).possessive;
   return (
-    <Box
-      sx={{
-        display: { xs: 'flex', lg: 'grid' },
-        flexDirection: 'column',
-        gridTemplateColumns: '1fr 1fr',
-        minHeight: '100%',
-      }}
-    >
-      <Box sx={{ display: 'flex', flex: '1 1 auto', flexDirection: 'column' }}>
-        <Box sx={{ p: 3 }}>
-          <Box component={RouterLink} to={routes.home} sx={{ display: 'inline-block', fontSize: 0 }}>
-            <DynamicLogo colorDark="light" colorLight="dark" height={100} width={150} />
-          </Box>
-        </Box>
-        <Box sx={{ alignItems: 'center', display: 'flex', flex: '1 1 auto', justifyContent: 'center', p: 3 }}>
-          <Box sx={{ maxWidth: '450px', width: '100%' }}>
-            {children}
-          </Box>
-        </Box>
-      </Box>
-      <Box
-        sx={{
-          alignItems: 'center',
-          background: 'radial-gradient(50% 50% at 50% 50%, #122647 0%, #090E23 100%)',
-          color: 'var(--mui-palette-common-white)',
-          display: { xs: 'none', lg: 'flex' },
-          justifyContent: 'center',
-          p: 3,
-        }}
-      >
-        <Stack spacing={3}>
-          <Stack spacing={1}>
-            <Typography color="inherit" sx={{ fontSize: '24px', lineHeight: '32px', textAlign: 'center' }} variant="h1">
-              {t("auth.welcomeTo")}{' '}
-              <Box component="span" sx={{ color: '#15b79e' }}>
-                {t("common.brand")}
-              </Box>
-            </Typography>
-            <Typography align="center" variant="subtitle1">
-              {t("common.brandDescription")}
-            </Typography>
-          </Stack>
-          <Box sx={{ display: 'flex', justifyContent: 'center' }}>
-            <Box
-              component="img"
-              alt="Widgets"
-              src="/assets/auth-widgets.png"
-              sx={{ height: 'auto', width: '100%', maxWidth: '600px' }}
-            />
-          </Box>
-        </Stack>
-      </Box>
-    </Box>
+    <VhThemeProvider className="au-scope">
+      <div className="au">
+        <aside className="au-brand" data-testid="brand-panel">
+          <img className="au-brand__logo" src="/assets/vh/logo-on-dark.svg" alt={t('auth.common.brand')} width={190} height={85} />
+          <p className="au-brand__h">{headline}</p>
+          {hasCard ? (
+            <p className="au-saved" data-testid="saved-card">
+              <VhIcon name="saved" size={22} />
+              <span>
+                <b>{t('auth.brand.saved', { name: card.name })}</b> {t('auth.brand.savedMore', { possessive })}
+              </span>
+            </p>
+          ) : (
+            <p className="au-brand__tag">{t('auth.brand.tag')}</p>
+          )}
+          <img className="au-brand__art" src="/assets/vh/hero-gym.svg" alt={t('auth.common.brandImageAlt')} loading="lazy" width={560} height={330} />
+          <div className="au-brand__patches" aria-hidden="true">
+            <LetterPatches states={PATCHES} size="sm" label={t('auth.brand.patches')} />
+          </div>
+        </aside>
+        <main className="au-side">
+          <RouterLink className="au-home" to={routes.home}>
+            <VhIcon name="arrow-left" size={16} />
+            {t('auth.common.home')}
+          </RouterLink>
+          <RouterLink className="au-mlogo vh-hit" to={routes.home} title={t('auth.common.homeLabel')}>
+            <img src="/assets/vh/logo-primary.svg" alt={`${t('auth.common.brand')}, ${t('auth.common.homeLabel')}`} />
+          </RouterLink>
+          {children}
+        </main>
+      </div>
+    </VhThemeProvider>
   );
-}
+};
