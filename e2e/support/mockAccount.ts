@@ -17,6 +17,8 @@ export type MockAccount =
     kind: 'parent'; athletes: AthleteSummaryDto[]; selected?: string; admin?: boolean; failAthletes?: boolean; holdAthletes?: boolean
     /** G5-C4: what GetNotifications answers (NotificationDto shape); none by default. */
     notifications?: unknown[]
+    /** G5-C8: what GetCombineDayRequests answers (CombineDayRequestDto shape); none by default. */
+    combineDayRequests?: unknown[]
   }
   | { kind: 'staff' }
 
@@ -77,6 +79,9 @@ export async function mockAccount(page: Page, account: MockAccount): Promise<voi
   const notifications = account.notifications ?? []
   await page.route('**/api/v1/notifications/getNotifications', (route) =>
     route.fulfill(json({ unreadCount: notifications.length, items: notifications })))
+  // G5-C8: every signed-in page reads the Combine Day requests (the Scorecard's T group, Family, sport detail).
+  await page.route('**/api/v1/combineDay/getCombineDayRequests', (route) =>
+    route.fulfill(json({ requests: account.combineDayRequests ?? [] })))
   await page.route('**/api/v1/notifications/markNotificationsRead', (route) => route.fulfill({ status: 204, body: '' }))
   const preferences = { combineDay: { inApp: true, email: true }, measureAgain: { inApp: true, email: false } }
   await page.route('**/api/v1/notifications/getNotificationPreferences', (route) => route.fulfill(json(preferences)))

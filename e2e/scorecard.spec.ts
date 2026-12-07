@@ -52,8 +52,12 @@ test.describe('seed parent, real API (read only)', () => {
     await close.waitFor({ timeout: 3000 }).then(() => close.click(), () => undefined)
   }
 
+  // Mia has an open Combine Day request in the seed (G5-C8 reads it for real), so the "none" look is forced here with
+  // the dev status override; the real statuses are in combine-day.spec.ts.
+  const NONE = { state: 'none' }
+
   test('Mia, 1440: title, band with a real top 5 and her sharpness, S from her profile, T at a facility', async ({ page }) => {
-    await open(page, 'Mia')
+    await open(page, 'Mia', DESK, NONE)
     await expect(page.getByRole('img', { name: /^Ranking sharpness \d+ out of 100/ })).toBeVisible()
     const tiles = page.getByRole('list', { name: 'Sports ranked for Mia. A lower score is a closer match.' }).getByRole('link')
     expect(await tiles.count()).toBeGreaterThanOrEqual(5)
@@ -69,7 +73,7 @@ test.describe('seed parent, real API (read only)', () => {
   })
 
   test('the facility slip\'s Combine Day button keeps its own colours (base link rule)', async ({ page }) => {
-    await open(page, 'Mia')
+    await open(page, 'Mia', DESK, NONE)
     await page.getByRole('button', { name: 'Shuttle run, measured at a facility' }).click()
     const slip = page.getByRole('group', { name: 'Entry slip: Mia, Shuttle run' })
     const go = slip.getByRole('link', { name: 'Combine Day' })

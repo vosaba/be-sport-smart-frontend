@@ -70,3 +70,13 @@ export type StaffMarkCombineDayContactedRequest = S['StaffMarkCombineDayContacte
 export type StaffConfirmCombineDayTicketsRequest = S['StaffConfirmCombineDayTicketsRequest'];
 export type StaffCancelCombineDayTicketsRequest = S['StaffCancelCombineDayTicketsRequest'];
 export type StaffSaveCombineDayResultsRequest = S['StaffSaveCombineDayResultsRequest'];
+
+// Combine Day, parent side (G5-C5 requests, G5-C7 results; G5-C8's page).
+export type CombineDayRequestDto = S['CombineDayRequestDto'];
+export type CombineDayTicketDto = S['CombineDayTicketDto'];
+export type CombineDayTicketResultsDto = S['CombineDayTicketResultsDto'];
+export type CombineDayResultValueDto = S['CombineDayResultValueDto'];
+export type GetCombineDayRequestsResponse = S['GetCombineDayRequestsResponse'];
+export type CreateCombineDayRequestRequest = S['CreateCombineDayRequestRequest'];
+export type AskCombineDayRescheduleRequest = S['AskCombineDayRescheduleRequest'];
+export type CancelCombineDayTicketsRequest = S['CancelCombineDayTicketsRequest'];
