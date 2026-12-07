@@ -265,7 +265,7 @@ test.describe('seed parent, real API (read only)', () => {
 
   test('768: the table without "What counts most", the chip under the name, no sideways scroll', async ({ page }) => {
     await open(page, 'Leo', MID)
-    await expect(page.getByRole('columnheader')).toHaveText(['No.', 'Sport', 'Score', 'Open'])
+    await expect(page.getByRole('columnheader')).toHaveText(['Compare', 'No.', 'Sport', 'Score', 'Open'])
     await chip(page, 'Show positions').click()
     await chip(page, 'Highlight Leo’s sports').click()
     expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
