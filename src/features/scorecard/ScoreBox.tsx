@@ -49,6 +49,8 @@ function inner(box: ScoreBoxModel, t: Translate) {
       return <span className="sc-box__v" aria-hidden="true">DNT<em>{boxText('didntTest', t)}</em></span>;
     case 'coach':
       return <><BoxValue box={box} t={t} /><Stamp kind="coach" label={boxText('coach', t)} className="sc-box__coach" /></>;
+    case 'private':
+      return <span className="sc-box__e"><VhIcon name="lock" />{boxText('private', t)}</span>;
     case 'atFacility':
       return <span className="sc-box__e"><VhIcon name="facility" />{combineDayBoxText({ phase: 'none', date: null }, t)}</span>;
     case 'requested': {
@@ -71,6 +73,7 @@ const STATE_CLASS: Record<ScoreBoxModel['state'], string> = {
   atFacility: 'sc-box--fac',
   requested: 'sc-box--req',
   coach: 'sc-box--coach',
+  private: 'sc-box--priv',
 };
 
 /** One box of the desktop card: label and "+points", then the value or the state's words (G1-C4 box table). */

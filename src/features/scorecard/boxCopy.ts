@@ -16,6 +16,7 @@ const ARIA = {
   notSure: '{{measure}}, marked not sure',
   didntTest: '{{measure}}, marked didn’t test',
   coach: '{{measure}}, {{value}}, measured by a coach',
+  private: '{{measure}}, private',
   notUsedForRanking: 'not used for ranking',
   pending: 'not saved yet',
 } as const;
@@ -26,6 +27,8 @@ const TEXT = {
   notSure: 'not sure',
   didntTest: 'didn’t test',
   coach: 'COACH',
+  // proposed (G6-C6): the shared link's "Private" box; the design draws it (p11 B, weight)
+  private: 'Private',
   // proposed (G1-C6): a stamp kept on this device until it saves; the design draws no queued box
   pending: 'Not saved yet',
 } as const;
@@ -75,6 +78,9 @@ export function boxAria(box: ScoreBox, label: string, name: string | null, t: Tr
       break;
     case 'coach':
       text = aria('coach', t, { measure, value: spokenValue(box, t) });
+      break;
+    case 'private':
+      text = aria('private', t, { measure });
       break;
     case 'atFacility':
       text = combineDayBoxAria({ phase: 'none', date: null }, measure, t);

@@ -57,6 +57,8 @@ export interface StandingsRowsProps {
   /** "The Best Choice" … from `sport.table.labels.*`. */
   tierLabel: (tier: RankTier) => string;
   lead?: StandingsRowLead;
+  /** The address of a sport's row link; default `/standings/<slug>`. The shared page (G6-C6) opens `/sports/<slug>`. */
+  sportHref?: (slug: string) => string;
   t: Translate;
 }
 

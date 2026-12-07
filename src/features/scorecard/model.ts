@@ -20,7 +20,8 @@ export const TOP_SPORTS_COUNT = 5;
 /** How many boxes the slip's "One of the three boxes that move the standings most." covers. */
 export const TOP_MOVERS_COUNT = 3;
 
-export type BoxState = 'profile' | 'empty' | 'filled' | 'notSure' | 'didntTest' | 'atFacility' | 'coach' | 'requested';
+/** `private`: the shared link only (G6-C6): the parent keeps this value to themselves; the box says "Private". */
+export type BoxState = 'profile' | 'empty' | 'filled' | 'notSure' | 'didntTest' | 'atFacility' | 'coach' | 'requested' | 'private';
 
 /**
  * A box's value, ready to word: a number as typed with its unit ("148 cm", "135.2 cm"; age in whole years "11 yrs"),
@@ -151,7 +152,7 @@ export interface ScorecardModel {
   board: ScoreboardModel;
 }
 
-type Entry = { value: string | null; notation: Notation | null; measuredOn: string | null; source: ValueSource | null; pending: boolean };
+type Entry = { value: string | null; notation: Notation | null; measuredOn: string | null; source: ValueSource | null; pending: boolean; hidden?: boolean };
 
 /** The newest queued stamp per measure (later in the list wins a tie). */
 function newestPending(pending: readonly PendingValue[]): Map<string, PendingValue> {
@@ -169,6 +170,7 @@ function entryFor(latest: LatestValue | undefined, queued: PendingValue | undefi
     return { value: queued.value ?? null, notation: queued.notation ?? null, measuredOn: queued.measuredOn, source: 'Home', pending: true };
   }
   if (!latest) return null;
+  if (latest.hidden) return { value: null, notation: null, measuredOn: null, source: null, pending: false, hidden: true };
   if (latest.value === null && latest.notation === null) return null;
   return { value: latest.value, notation: latest.notation, measuredOn: latest.measuredOn, source: latest.source, pending: false };
 }
@@ -192,6 +194,7 @@ function displayFor(measure: Measure, value: string | null, athlete: AthleteView
 
 function stateFor(measure: Measure, entry: Entry | null, phase: CombineDayPhase): BoxState {
   if (isProfileMeasure(measure.name)) return entry && entry.value !== null ? 'profile' : 'empty';
+  if (entry?.hidden) return 'private';
   if (entry?.source === 'Coach') return 'coach';
   if (entry?.notation === 'NotSure') return 'notSure';
   if (entry?.notation === 'DidntTest') return 'didntTest';
@@ -200,9 +203,9 @@ function stateFor(measure: Measure, entry: Entry | null, phase: CombineDayPhase)
   return 'empty';
 }
 
-const DONE_STATES: readonly BoxState[] = ['profile', 'filled', 'notSure', 'didntTest', 'coach'];
+const DONE_STATES: readonly BoxState[] = ['profile', 'filled', 'notSure', 'didntTest', 'coach', 'private'];
 
-/** Filled, profile-sourced, marked with a notation, or stamped by a coach. */
+/** Filled, profile-sourced, marked with a notation, stamped by a coach, or kept private on the shared link. */
 export function isBoxDone(box: Pick<ScoreBox, 'state'>): boolean {
   return DONE_STATES.includes(box.state);
 }
@@ -314,7 +317,7 @@ export function buildScorecard(input: ScorecardInput): ScorecardModel {
     facilityPoints: Math.max(0, 100 - homeMax),
     homeBoxesLeft: stampableHome.filter((b) => b.state === 'empty').length,
     notSureCount: stampableHome.filter((b) => b.state === 'notSure').length,
-    filledCount: boxes.filter((b) => b.state === 'profile' || b.state === 'filled' || b.state === 'coach').length,
+    filledCount: boxes.filter((b) => b.state === 'profile' || b.state === 'filled' || b.state === 'coach' || b.state === 'private').length,
     facilityOpenCount: boxes.filter((b) => b.atFacility && b.state !== 'coach').length,
     topMovers: topMoversOf(boxes),
     anyCoachValue: boxes.some((b) => b.event === 'T' && b.state === 'coach'),

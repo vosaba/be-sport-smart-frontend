@@ -36,6 +36,14 @@ export type AccountDataExport = S['AccountDataExport'];
 export type RequestPasswordResetRequest = S['RequestPasswordResetRequest'];
 export type ResetPasswordRequest = S['ResetPasswordRequest'];
 
+// The read-only link (G6-C5; G6-C6 uses it).
+export type AthleteShareLinkStatusDto = S['AthleteShareLinkStatusDto'];
+export type CreateAthleteShareLinkRequest = S['CreateAthleteShareLinkRequest'];
+export type CreatedAthleteShareLinkDto = S['CreatedAthleteShareLinkDto'];
+export type GetSharedAthleteRequest = S['GetSharedAthleteRequest'];
+export type SharedAthleteResponse = S['SharedAthleteResponse'];
+export type SharedValueDto = S['SharedValueDto'];
+
 /**
  * The body of a refused command (400). Not in the Swagger document: the exception middleware writes it.
  * `code` repeats `errorCode`; `errorData` holds machine-readable details (dates as YYYY-MM-DD). A missing or

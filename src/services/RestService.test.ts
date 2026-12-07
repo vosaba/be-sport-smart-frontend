@@ -56,6 +56,14 @@ describe('session expired: a 401 while signed in', () => {
     },
   );
 
+  it('the shared link\'s read (G6-C6) is anonymous: even a 401 on it never signs a parent out', async () => {
+    expect(isSignInCall({ baseURL: BASE, url: 'athletes/getSharedAthlete' } as never)).toBe(true);
+    const client = commands();
+    mockAdapter({ 'athletes/getSharedAthlete': () => { throw answer(401); } }, client);
+    await expect(client.post('athletes/getSharedAthlete', { code: 'x' })).rejects.toBeTruthy();
+    expect(hooks.onSessionExpired).not.toHaveBeenCalled();
+  });
+
   it.each(['identity/getUserInfo', 'identity/getAccount', 'identity/changePassword', 'athletes/getAthletes', 'identity/signInSomething'])(
     '%s is not', (path) => {
       expect(isSignInCall({ baseURL: BASE, url: path } as never)).toBe(false);

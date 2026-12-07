@@ -120,6 +120,104 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/athletes/getSharedAthlete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["GetSharedAthleteRequest"];
+                    "application/json": components["schemas"]["GetSharedAthleteRequest"];
+                    "text/json": components["schemas"]["GetSharedAthleteRequest"];
+                    "application/*+json": components["schemas"]["GetSharedAthleteRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["SharedAthleteResponse"];
+                        "application/json": components["schemas"]["SharedAthleteResponse"];
+                        "text/json": components["schemas"]["SharedAthleteResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/athletes/revokeAthleteShareLink": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["RevokeAthleteShareLinkRequest"];
+                    "application/json": components["schemas"]["RevokeAthleteShareLinkRequest"];
+                    "text/json": components["schemas"]["RevokeAthleteShareLinkRequest"];
+                    "application/*+json": components["schemas"]["RevokeAthleteShareLinkRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/athletes/getAthleteValues": {
         parameters: {
             query?: never;
@@ -154,6 +252,64 @@ export interface paths {
                         "text/plain": components["schemas"]["AthleteValuesResponse"];
                         "application/json": components["schemas"]["AthleteValuesResponse"];
                         "text/json": components["schemas"]["AthleteValuesResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/athletes/getAthleteShareLink": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["GetAthleteShareLinkRequest"];
+                    "application/json": components["schemas"]["GetAthleteShareLinkRequest"];
+                    "text/json": components["schemas"]["GetAthleteShareLinkRequest"];
+                    "application/*+json": components["schemas"]["GetAthleteShareLinkRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AthleteShareLinkStatusDto"];
+                        "application/json": components["schemas"]["AthleteShareLinkStatusDto"];
+                        "text/json": components["schemas"]["AthleteShareLinkStatusDto"];
                     };
                 };
                 /** @description Unauthorized */
@@ -325,6 +481,64 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content?: never;
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/athletes/createAthleteShareLink": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["CreateAthleteShareLinkRequest"];
+                    "application/json": components["schemas"]["CreateAthleteShareLinkRequest"];
+                    "text/json": components["schemas"]["CreateAthleteShareLinkRequest"];
+                    "application/*+json": components["schemas"]["CreateAthleteShareLinkRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CreatedAthleteShareLinkDto"];
+                        "application/json": components["schemas"]["CreatedAthleteShareLinkDto"];
+                        "text/json": components["schemas"]["CreatedAthleteShareLinkDto"];
+                    };
                 };
                 /** @description Unauthorized */
                 401: {
@@ -2996,6 +3210,11 @@ export interface components {
             sport?: string | null;
             position?: string | null;
         };
+        AthleteShareLinkStatusDto: {
+            active: boolean;
+            /** Format: date-time */
+            createdAt: string | null;
+        };
         AthleteSummaryDto: {
             athlete: components["schemas"]["AthleteDto"] | null;
             latest: components["schemas"]["AthleteLatestSummaryDto"] | null;
@@ -3073,6 +3292,11 @@ export interface components {
             plays?: components["schemas"]["AthletePlayDto"][] | null;
             consentVersion?: string | null;
         };
+        CreateAthleteShareLinkRequest: {
+            /** Format: uuid */
+            athleteId?: string;
+            replace?: boolean;
+        };
         CreateComputation: {
             type: components["schemas"]["ComputationType"];
             name: string;
@@ -3136,6 +3360,11 @@ export interface components {
             role?: string | null;
             password: string;
         };
+        CreatedAthleteShareLinkDto: {
+            code: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
         DeleteAccountRequest: {
             password?: string | null;
             confirmEmail?: string | null;
@@ -3185,6 +3414,10 @@ export interface components {
                 [key: string]: string;
             };
         };
+        GetAthleteShareLinkRequest: {
+            /** Format: uuid */
+            athleteId?: string;
+        };
         GetAthleteValuesRequest: {
             /** Format: uuid */
             athleteId?: string;
@@ -3233,6 +3466,9 @@ export interface components {
             items: components["schemas"]["NotificationDto"][] | null;
         };
         GetSportCatalogRequest: Record<string, never>;
+        GetSharedAthleteRequest: {
+            code?: string | null;
+        };
         GetSportTemplateRequest: {
             engine?: components["schemas"]["ComputationEngine"];
         };
@@ -3334,6 +3570,10 @@ export interface components {
             token: string;
             newPassword: string;
         };
+        RevokeAthleteShareLinkRequest: {
+            /** Format: uuid */
+            athleteId?: string;
+        };
         SaveAthleteValueDto: {
             measure?: string | null;
             value?: string | null;
@@ -3350,6 +3590,32 @@ export interface components {
             values: {
                 [key: string]: string;
             };
+        };
+        SharedValueDto: {
+            measure: string | null;
+            value?: string | null;
+            notation?: string | null;
+            source?: components["schemas"]["LatestValueSource"] | null;
+            /** Format: date */
+            measuredOn?: string | null;
+            hidden?: boolean | null;
+        };
+        SharedAthleteResponse: {
+            athlete: components["schemas"]["SharedAthleteProfileDto"] | null;
+            measures: components["schemas"]["AvailableMeasureDto"][] | null;
+            values: components["schemas"]["SharedValueDto"][] | null;
+            sports: components["schemas"]["ComputationResultDto"][] | null;
+            /** Format: int32 */
+            sharpness: number;
+            profileWarnings: string[] | null;
+        };
+        SharedAthleteProfileDto: {
+            name: string | null;
+            /** Format: int32 */
+            age: number;
+            gender: string | null;
+            colour: string | null;
+            plays: components["schemas"]["AthletePlayDto"][] | null;
         };
         SignInRequest: {
             /** Format: email */

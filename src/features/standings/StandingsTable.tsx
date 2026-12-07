@@ -25,7 +25,7 @@ function Place({ view, t }: { view: StandingsPositionView; t: StandingsRowsProps
  * the row does the same; the chevron is drawn only (not a second tab stop).
  */
 export function StandingsTable(props: StandingsTableProps) {
-  const { rows, caption, name, colour, highlight, selectedSlug, onToggle, onOpen, replace, tierLabel, lead, compact, t } = props;
+  const { rows, caption, name, colour, highlight, selectedSlug, onToggle, onOpen, replace, tierLabel, lead, sportHref = paths.standingsSport, compact, t } = props;
   const col = columnText(t);
   const style = colour ? athleteColourStyle(colour) : undefined;
 
@@ -42,7 +42,7 @@ export function StandingsTable(props: StandingsTableProps) {
             <SportPatch sport={row.key} />
             <div className="st-sp__txt">
               <span className="st-sp__l1">
-                <Link className="st-nm" to={paths.standingsSport(row.slug)} replace={replace} aria-current={row.slug === selectedSlug ? 'true' : undefined}>
+                <Link className="st-nm" to={sportHref(row.slug)} replace={replace} aria-current={row.slug === selectedSlug ? 'true' : undefined}>
                   {view.name}
                 </Link>
                 {row.played && <PlaysTag colour={colour} t={t} />}
