@@ -10,7 +10,7 @@ export default async function globalSetup(config: FullConfig): Promise<void> {
     const page = await browser.newPage({ baseURL })
     for (const path of ['/', '/scorecard']) {
       await page.goto(path, { waitUntil: 'networkidle', timeout: 120_000 })
-      await page.locator('#root > *').first().waitFor({ timeout: 60_000 })
+      await page.locator('#root > *').first().waitFor({ state: 'attached', timeout: 60_000 })
     }
   } finally {
     await browser.close()

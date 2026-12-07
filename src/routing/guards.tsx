@@ -1,7 +1,7 @@
 // Who lands where, and what `?a=` does (01-base B3b items 4 and 6). G1's shell draws the variants; these decide the
 // redirects:
 // - `/`: parent with athletes → /scorecard (the current athlete's); parent without → /family; Admin-only →
-//   /sport-score-data; guest → /scorecard (G6-C4 replaces it with the landing page).
+//   /sport-score-data; guest → the landing page (G6-C4).
 // - Athlete pages (Scorecard, Standings, Growth): Admin-only → /sport-score-data; a parent without athletes →
 //   /family; `?a=<id>` selects that athlete (source 'link') and is removed; an unknown id is removed and ignored.
 // - Family-wide pages (/family, /combine-day): Admin-only → /sport-score-data; `?a=<id>` is removed and handed to
@@ -26,8 +26,8 @@ function useListState() {
   return { listReady: status === 'ready', listFailed: status === 'error', hasAthletes: count > 0 };
 }
 
-/** `/`: sends everyone to their page. */
-export function LandingRedirect() {
+/** `/`: sends a signed-in visitor to their page; a guest sees `landing` (G6-C4's landing page; nothing without it). */
+export function LandingRedirect({ landing = null }: { landing?: ReactNode }) {
   const account = useAccountKind();
   const { listReady, listFailed, hasAthletes } = useListState();
   // Back from Google or GitHub (G6-C2): the page the parent came for was kept in sessionStorage `bss.returnTo`. It is
@@ -40,7 +40,7 @@ export function LandingRedirect() {
   if (account === 'loading') return <PageLoading />;
   if (returnTo) return <Navigate to={returnTo} replace />;
   if (account === 'staff') return <Navigate to={routes.sportScoreData} replace />;
-  if (account === 'guest') return <Navigate to={routes.scorecard} replace />;
+  if (account === 'guest') return <>{landing}</>;
   if (listFailed) return <AthletesLoadError />;
   if (!listReady) return <PageLoading />;
   return <Navigate to={hasAthletes ? routes.scorecard : routes.family} replace />;

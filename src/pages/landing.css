@@ -1,0 +1,110 @@
+/* G6-C4: the guest landing. From the design (guest p12 option A, "Landing": .appbar.gl, .gl-hero, .gl-start, .gl-priv, .gl-ret,
+   .gl-fam, .gl-steps, .gl-foot, .gl-mhero in redesign/03-varsity-heritage-individual-layouts/assets/layouts-g56.css).
+   Prefix ln-. Tokens: theme/vh/tokens.css. */
+.vh-root.ln-scope { min-height: 100vh; min-height: 100dvh; background: var(--page); display: flex; flex-direction: column;
+  background-image: radial-gradient(rgba(20, 33, 61, .045) 1px, transparent 1.2px); background-size: 7px 7px; }
+.ln { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.ln-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* the bar */
+.ln-bar { display: flex; align-items: center; gap: 14px; height: 64px; padding: 0 28px; background: var(--surface); border-bottom: 3px solid var(--ink); flex: none; }
+.ln-logo { display: grid; place-items: center; flex: none; min-width: 44px; min-height: 44px; border-radius: 6px; }
+.ln-logo img { height: 38px; width: auto; display: block; }
+.ln-nav { display: flex; gap: 4px; margin-left: 14px; min-width: 0; }
+.ln-nav a, .vh-root .ln-nav a { font-family: var(--font-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 15px; color: var(--ink); text-decoration: none;
+  padding: 9px 12px; min-height: 44px; border-radius: 8px; display: flex; gap: 7px; align-items: center; white-space: nowrap; }
+.ln-nav a:hover { background: rgba(20, 33, 61, .06); }
+.ln-nav .vh-ico { width: 18px; height: 18px; }
+.ln-sp { flex: 1; }
+.ln-signin, .ln-signup { white-space: nowrap; }
+
+.ln-main { flex: 1; padding: 26px 40px 34px; width: 100%; max-width: 1440px; margin: 0 auto; box-sizing: border-box; min-width: 0; }
+
+/* the hero and its grid: the start card and "For families" sit beside the hero on a wide screen, the steps come under it */
+.ln-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); grid-template-areas: "l start" "l fam" "l ." "how how"; grid-template-rows: auto auto 1fr auto;
+  gap: 16px 32px; align-items: start; }
+.ln-l { grid-area: l; min-width: 0; }
+.ln-start { grid-area: start; }
+.ln-fam { grid-area: fam; }
+.ln-how { grid-area: how; margin-top: 10px; }
+.ln-how:focus { outline: none; }
+.ln-kick { display: flex; align-items: center; gap: 14px; font-family: var(--font-label); font-weight: 700; font-size: 13.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--red-600); }
+.ln-kick::before { content: ""; width: 34px; height: 2px; background: var(--red-600); flex: none; }
+.ln-l h1 { font-family: var(--font-display); font-weight: 400; font-size: 54px; line-height: 1.02; letter-spacing: .005em; margin: 10px 0 12px; max-width: 700px; overflow-wrap: break-word; }
+.ln-lede { font-size: 19px; line-height: 1.5; color: var(--ink-2); max-width: 600px; margin: 0 0 18px; }
+.ln-l img { width: 100%; height: auto; display: block; border-radius: 14px; border: 2px solid var(--ink); }
+
+/* the start card */
+.ln-start { background: var(--navy-900); color: var(--cream-50); border: 2px solid var(--navy-950); border-radius: 16px; padding: 22px 22px 18px; display: grid; gap: 10px; min-width: 0;
+  box-shadow: 0 6px 0 var(--navy-950); background-image: radial-gradient(rgba(255, 252, 245, .06) 1px, transparent 1.2px); background-size: 7px 7px; }
+.ln-k { font-family: var(--font-label); font-weight: 700; font-size: 13.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-400); }
+.ln-s { margin: 0; font-size: 15.5px; color: #DCE3F0; text-align: center; }
+.ln-muted { color: #B9C6DE; font-size: 14px; }
+.ln-cta.MuiButton-root { min-height: 52px; font-size: 18px; justify-content: center; white-space: normal; text-align: center; line-height: 1.15; padding-top: 6px; padding-bottom: 6px; }
+.ln-start .ln-cta.MuiButton-root { box-shadow: 0 4px 0 var(--gold-700); }
+.ln-priv { display: flex; gap: 9px; align-items: flex-start; margin: 4px 0 0; padding-top: 12px; border-top: 1px dashed rgba(255, 252, 245, .3); font-size: 14px; line-height: 1.5; color: #DCE3F0; }
+.ln-priv > .vh-ico { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--gold-400); }
+.ln-priv span { min-width: 0; }
+.ln-lk, .vh-root a.ln-lk { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 12px 0; margin: -12px 0; }
+.vh-root .ln-start a.ln-lk, .vh-root a.ln-lk--on { color: #9CC0F5; }
+.ln-lk:focus-visible, .ln-linkbtn:focus-visible, .ln-nav a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+.ln-start a.ln-lk:focus-visible, .ln-start .ln-linkbtn:focus-visible { outline-color: var(--gold-400); }
+.ln-priv .au-tag { vertical-align: middle; }
+.ln-linkbtn { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; border: 0; background: none; color: #9CC0F5; font: 700 15.5px var(--font-body); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* a returning guest */
+.ln-ret { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 10px; background: rgba(255, 252, 245, .1); border: 1.5px solid rgba(255, 252, 245, .35); }
+.ln-ret b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 20px; overflow-wrap: anywhere; }
+.ln-ret span { font-size: 14px; color: #C5D1E6; }
+.ln-ret .vh-av { border-color: var(--cream-50); flex: none; }
+.ln-ret > .vh-ico { flex: none; color: var(--gold-400); }
+
+/* for families */
+.ln-fam { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); }
+.ln-fam > .vh-ico { flex: none; }
+.ln-fam b { display: block; font-family: var(--font-label); letter-spacing: .09em; text-transform: uppercase; font-size: 14.5px; }
+.ln-fam span { font-size: 15px; color: var(--ink-2); }
+
+/* three steps */
+.ln-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.ln-step { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; align-items: start; padding: 16px 16px 16px 14px; border: 2px solid var(--ink); border-radius: 12px; background: var(--surface);
+  box-shadow: 0 4px 0 rgba(20, 33, 61, .14); position: relative; }
+.ln-step > b { grid-row: span 2; width: 44px; height: 44px; border-radius: 10px; background: var(--gold-400); color: var(--navy-900); display: grid; place-items: center; font-family: var(--font-display); font-weight: 400;
+  font-size: 24px; box-shadow: inset 0 0 0 3px var(--gold-400), inset 0 0 0 4.5px var(--navy-900); }
+.ln-step__ico { position: absolute; right: 14px; top: 14px; width: 22px; height: 22px; color: var(--ink-2); }
+.ln-step h3 { font-family: var(--font-display); font-weight: 400; font-size: 20px; padding-right: 28px; margin: 0; }
+.ln-step p { margin: 4px 0 0; font-size: 15px; color: var(--ink-2); line-height: 1.4; }
+.ln-step--fac { background: repeating-linear-gradient(135deg, rgba(47, 92, 168, .07) 0 6px, transparent 6px 12px), var(--surface); }
+
+/* the foot */
+.ln-foot { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; padding: 8px 40px; border-top: 2px solid var(--ink); font-size: 14.5px; color: var(--ink-2); background: var(--surface-sunken); flex: none; }
+.ln-copy { margin-right: auto; }
+.ln-foot a.ln-lk { padding: 12px 6px; margin: -12px -6px; }
+
+/* a narrower window: one column */
+@media (max-width: 1099.95px) {
+  .ln-bar { gap: 12px; padding: 0 16px; }
+  .ln-main { padding: 22px 24px 28px; }
+  .ln-l h1 { font-size: 46px; }
+}
+@media (max-width: 959.95px) {
+  .ln-hero { grid-template-columns: minmax(0, 1fr); grid-template-areas: "l" "start" "how" "fam"; grid-template-rows: none; }
+  .ln-l h1 { font-size: 40px; }
+  .ln-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 0; }
+  .ln-how { margin-top: 0; }
+  .ln-lede { max-width: none; }
+}
+/* the phone: logo and Sign in; the hero; the start card; the steps; the family line */
+@media (max-width: 599.95px) {
+  .ln-bar { height: 56px; padding: 0 12px; }
+  .ln-logo img { height: 34px; }
+  .ln-nav, .ln-bar .ln-signup.MuiButton-root { display: none; }
+  .ln-kick { display: none; }
+  .ln-main { padding: 16px 12px 20px; }
+  .ln-l h1 { font-size: 32px; line-height: 1.04; margin: 4px 0 8px; }
+  .ln-lede { font-size: 15.5px; line-height: 1.4; margin-bottom: 12px; }
+  .ln-l img { border-radius: 10px; }
+  .ln-start { padding: 16px 14px 14px; border-radius: 14px; }
+  .ln-foot { padding: 12px; gap: 8px 14px; }
+  .ln-step h3 { font-size: 19px; }
+}

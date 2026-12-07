@@ -8,16 +8,16 @@ import { AppShell } from "../features/shell/AppShell";
 import { SharedStates } from "../features/states/SharedStates";
 import { useAccountKind } from "../hooks/useAccountKind";
 import { routes } from "../routes";
-import { isKnownPath } from "../routing/knownPath";
+import { FULL_SCREEN_PATHS, isKnownPath } from "../routing/knownPath";
 
 import { AnnouncerStrip } from "./common/AnnouncerStrip";
 import { AuthProvider } from "./common/AuthProvider";
+import { GuestCardImport } from "./guest/GuestCardImport";
 import MainRoutes from "./MainRoutes";
 
 import "../styles/global.css"
 
-// The way-in pages and the legal pages draw their own frame (G6-C2): no app shell.
-const fullScreenPages: string[] = [routes.signIn, routes.signUp, routes.forgotPassword, routes.terms, routes.privacy];
+// The way-in pages and the legal pages draw their own frame (G6-C2): no app shell. So does the guest's landing (G6-C4).
 
 // Development-only pages (/dev/components, the Varsity Heritage component demo). import.meta.env.DEV is false in
 // production builds, so the import below is dropped from the bundle.
@@ -31,7 +31,8 @@ const MainLayout: FC = (): ReactElement => {
   // A guest on an unknown address gets the 404 full screen, without the shell (G6-C7; the 404 page draws its own
   // logo and offline banner).
   const guestNotFound = account === "guest" && !isKnownPath(pathname);
-  const fullScreenPage = () => fullScreenPages.find((page) => page === pathname);
+  // A guest on `/` sees the landing, which draws its own bar; a signed-in visitor on `/` is redirected inside the shell.
+  const fullScreenPage = () => FULL_SCREEN_PATHS.includes(pathname) || (account === "guest" && pathname === routes.home);
 
   if (DevRoutes && pathname.startsWith("/dev/")) {
     return (
@@ -47,6 +48,7 @@ const MainLayout: FC = (): ReactElement => {
         <>
           <MainRoutes />
           <SharedStates />
+          <GuestCardImport />
         </>
       </AuthProvider>);
   }
@@ -58,6 +60,7 @@ const MainLayout: FC = (): ReactElement => {
           <AnnouncerStrip />
           <MainRoutes />
           <SharedStates />
+          <GuestCardImport />
         </>
       </AuthProvider>);
   }
@@ -84,6 +87,8 @@ const MainLayout: FC = (): ReactElement => {
           ) : <MainRoutes />}
         </AppShell>
         <SharedStates />
+        {/* Saves the guest's card once the parent is signed in (G6-C4); draws only its dialogs, toast and banner. */}
+        <GuestCardImport />
       </>
     </AuthProvider>
   );

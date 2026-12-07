@@ -11,6 +11,7 @@ import { StandingsPage } from "../features/standings/StandingsPage";
 import { NotFoundPage } from "../features/states/NotFoundPage";
 import { useAccountKind } from "../hooks/useAccountKind";
 import { ForgotPasswordPage } from "../pages/ForgotPasswordPage";
+import { LandingPage } from "../pages/LandingPage";
 import { PrivacyPage } from "../pages/legal/PrivacyPage";
 import { TermsPage } from "../pages/legal/TermsPage";
 import { SignPage } from "../pages/SignPage";
@@ -41,7 +42,8 @@ const MainRoutes: FC = (): ReactElement => {
       <PendingStampsSync />
       <DocumentTitle />
       <Routes>
-        <Route path={routes.home} element={<LandingRedirect />} />
+        {/* A guest sees the landing page (G6-C4); a signed-in visitor goes to their page. */}
+        <Route path={routes.home} element={<LandingRedirect landing={<LandingPage />} />} />
         <Route path={routes.evaluation} element={<EvaluationRedirect />} />
 
         {/* Athlete pages. A guest's card (G6-C3) is the current athlete here, like a parent's. */}

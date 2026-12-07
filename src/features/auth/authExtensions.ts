@@ -10,6 +10,8 @@
 import { useSyncExternalStore } from 'react';
 import type { NavigateFunction } from 'react-router-dom';
 
+import type { AccountIntent } from '../guest/guestLinks';
+
 /** What the way-in pages say about the guest's card. Strings are final text (labels already translated). */
 export interface GuestCardSummary {
   /** The athlete's name as the guest typed it. */
@@ -57,6 +59,8 @@ export function useGuestCardSummary(): GuestCardSummary | null {
 export interface AfterAuthContext {
   /** The valid `next` of the sign-in address, or null. */
   next: string | null;
+  /** Why the guest came (the `intent` of the address: G6-C4's account prompt sets it), or null. */
+  intent?: AccountIntent | null;
   navigate: NavigateFunction;
 }
 

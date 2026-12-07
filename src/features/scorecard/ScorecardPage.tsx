@@ -2,6 +2,7 @@ import useMediaQuery from '@mui/material/useMediaQuery';
 import { useCallback, useEffect, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
+import { KeepCard } from '../../components/guest/KeepCard';
 import type { AthleteSource } from '../../domain/athlete';
 import { useSportName } from '../../hooks/useSportName';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
@@ -121,6 +122,7 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
   const end = (
     <>
       <GrowthLine heightAt18={heightAt18} name={name} t={t} link={!readOnly} />
+      {guest && <KeepCard name={name} boxes={guest.count} />}
       {!readOnly && <SaveBar name={name} athleteId={athleteId} t={t} phone={phone} onSignIn={signIn} guest={guest} />}
     </>
   );
