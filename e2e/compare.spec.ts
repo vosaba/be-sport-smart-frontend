@@ -123,7 +123,7 @@ async function expectTapeMatchesDetail(page: Page, tapeUrl: string, slugs: strin
 
 test.describe('seed parent, real API (read only)', () => {
   test.skip(!hasSeed(), 'needs the dev seed (.seed-credentials)')
-  test.setTimeout(120_000)
+  test.setTimeout(60_000)
 
   let athletes: Record<string, Athlete> = {}
 
