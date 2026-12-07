@@ -171,6 +171,9 @@ describe('the card after it started', () => {
     const user = userEvent.setup();
     renderAt('/scorecard');
     await user.click((await screen.findAllByRole('button', { name: 'Add another child' }))[0]);
+    // G6-C4: the account prompt explains why, then Create free account goes on.
+    const prompt = await screen.findByRole('dialog', { name: 'Create a free account to add another child.' });
+    await user.click(within(prompt).getByRole('button', { name: 'Create free account' }));
     await waitFor(() => expect(screen.getByTestId('location')).toHaveAttribute('data-path', '/sign-up'));
     expect(screen.getByTestId('location')).toHaveAttribute('data-search', '?next=%2Ffamily&intent=add-athlete');
     expect(screen.getByTestId('location').getAttribute('data-search')).not.toContain('Mia');
@@ -232,6 +235,8 @@ describe('Growth for a guest', () => {
     }
     expect(screen.queryByRole('button', { name: 'Add weight' })).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Create free account' }));
+    const prompt = await screen.findByRole('dialog', { name: 'Create a free account to see every growth number.' });
+    await user.click(within(prompt).getByRole('button', { name: 'Create free account' }));
     await waitFor(() => expect(screen.getByTestId('location')).toHaveAttribute('data-path', '/sign-up'));
     expect(screen.getByTestId('location')).toHaveAttribute('data-search', '?next=%2Fgrowth&intent=growth');
   });

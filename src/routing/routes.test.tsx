@@ -90,11 +90,11 @@ describe('who lands where on /', () => {
     await pathIs('/scorecard');
   });
 
-  it('a guest goes to the scorecard (G6-C4 puts the landing here), the card on this device', async () => {
+  it('a guest sees the landing page (G6-C4) and stays on /; no athlete call', async () => {
     const spy = api({ 'core/evaluateComputations': evaluateComputationsHandler });
     renderAt('/', 'guest');
-    await pathIs('/scorecard');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Your tryout scorecard' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'There’s a sport with your name on it.' })).toBeInTheDocument();
+    expect(location()).toHaveAttribute('data-path', '/');
     expect(bodiesFor(spy, 'athletes/getAthletes')).toHaveLength(0);
   });
 

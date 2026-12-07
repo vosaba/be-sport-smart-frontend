@@ -1,6 +1,6 @@
 /* G6-C3: guest-only chrome and card details. Values from the design (guest p12 option A:
    redesign/03-varsity-heritage-individual-layouts/assets/layouts-g56.css .gwho, .gline, .savebar.dev, .toast). */
-.gu-toast { position: fixed; right: 40px; top: 84px; z-index: 1300; width: max-content; max-width: min(440px, calc(100vw - 32px)); }
+.gu-toast { position: fixed; right: 40px; top: 84px; z-index: 1400; width: max-content; max-width: min(440px, calc(100vw - 32px)); }
 .gu-toast .vh-toast { box-shadow: 0 6px 18px rgba(12, 21, 40, .28); font-size: 15.5px; line-height: 1.35; }
 .gu-toast--phone { left: 12px; right: 12px; top: auto; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; }
 .gu-undo { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; margin-left: 6px; border: 0; background: none; color: var(--gold-400); font: 700 15px var(--font-body);
@@ -17,3 +17,38 @@
 .gu-keep p { margin: 2px 0 0; font-size: 14.5px; color: var(--ink-2); }
 .gu-keepwrap--phone .gu-keep { grid-template-columns: auto 1fr; }
 .gu-keepwrap--phone .gu-keep .MuiButton-root { grid-column: 1 / -1; }
+
+/* G6-C4: the import's toast and its "Couldn't save" banner (design p12 A, "Saved, or not"). */
+.vh-root.gu-toast, .vh-root.gu-fail { background: transparent; background-image: none; }
+.gu-fail { position: fixed; left: 40px; bottom: 24px; z-index: 1300; width: min(560px, calc(100vw - 32px)); }
+.gu-fail--phone { left: 12px; right: 12px; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); width: auto; }
+.gu-fail__box { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px 10px 14px; background: #FFF6F3; border: 2px solid var(--red-600); border-radius: 10px;
+  color: var(--ink); font-size: 15px; line-height: 1.35; box-shadow: 0 6px 18px rgba(12, 21, 40, .22); }
+.gu-fail__box > .vh-ico { color: var(--red-700); flex: none; }
+.gu-fail__msg { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.gu-fail__x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--ink); cursor: pointer; }
+.gu-fail__x:hover { background: rgba(20, 33, 61, .06); }
+
+/* G6-C4: "Keep Mia's card" under the guest Scorecard (design p12 A, .keep). It sits beside the growth line; the save bar takes the next row. */
+.gu-keepcard { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 14px; align-items: center; padding: 12px 8px 12px 14px; background: var(--navy-900); color: var(--cream-50);
+  border: 2px solid var(--navy-950); border-radius: 12px; box-shadow: 0 4px 0 var(--navy-950); min-width: 0; }
+.gu-keepcard__mark { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--navy-800); border: 2px solid var(--gold-400); color: var(--gold-400); }
+.gu-keepcard__text { display: grid; gap: 2px; min-width: 0; }
+.gu-keepcard__text b { font-family: var(--font-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14px; color: var(--gold-400); overflow-wrap: anywhere; }
+.gu-keepcard__text span { font-size: 15.5px; line-height: 1.35; color: #E8EEF9; }
+.vh-root .gu-keepcard .gu-keepcard__go { white-space: nowrap; box-shadow: 0 3px 0 var(--gold-700); }
+.gu-keepcard__x { width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: var(--cream-50); cursor: pointer; }
+.gu-keepcard__x:hover { background: rgba(255, 252, 245, .12); }
+.gu-keepcard__x:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 1px; }
+.gu-keepcard ~ .sc-savebar { grid-column: 1 / -1; }
+@media (max-width: 599.95px) {
+  .gu-keepcard { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 10px; padding: 12px; }
+  .gu-keepcard__go { grid-column: 1 / -1; grid-row: 2; }
+  .gu-keepcard__x { grid-column: 3; grid-row: 1; }
+}
+
+/* G6-C4: the note on "Name your first athlete" while a guest card is being saved (design p12 A, "First athlete, prefilled"). */
+.gu-comes { display: flex; gap: 10px; align-items: flex-start; margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: var(--green-100); border: 1.5px solid var(--green-600);
+  font-size: 15px; line-height: 1.4; color: var(--ink); }
+.gu-comes .vh-ico { flex: none; margin-top: 1px; color: var(--green-600); }
+.gu-comes span { min-width: 0; overflow-wrap: anywhere; }

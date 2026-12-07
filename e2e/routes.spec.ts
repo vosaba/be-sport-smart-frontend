@@ -30,9 +30,10 @@ test('/evaluation redirects to /scorecard, which still ranks sports through the 
   expect(errors).toEqual([])
 })
 
-test('a guest on / lands on /scorecard', async ({ page }) => {
+test('a guest on / sees the landing page (G6-C4)', async ({ page }) => {
   await page.goto('/')
-  await expect(page).toHaveURL(/\/scorecard$/)
+  await expect(page).toHaveURL(/\/$/)
+  await expect(page.getByRole('heading', { level: 1, name: 'There’s a sport with your name on it.' })).toBeVisible()
 })
 
 for (const [path, name] of PLACEHOLDERS) {
