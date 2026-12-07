@@ -25,7 +25,7 @@ vi.mock('../../../i18', () => import('../../../test/i18nForTests'));
 
 let volleyball: CatalogueEntry;
 
-const writeText = vi.fn((_text: string) => Promise.resolve());
+const writeText = vi.fn<(text: string) => Promise<void>>(() => Promise.resolve());
 const defineNavigator = (key: 'share' | 'clipboard', value: unknown) => Object.defineProperty(navigator, key, { value, configurable: true, writable: true });
 
 function renderActions(mode: SportPanelMode = 'beside') {
