@@ -5,7 +5,6 @@ import { expect, type Page, test } from '@playwright/test'
 
 const PLACEHOLDERS: [string, string][] = [
   ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'], ['/shared/AbC123', 'SharedCard'],
-  ['/admin/combine-day', 'CombineDayAdmin'],
 ]
 
 const ALL_ROUTES = ['/', '/scorecard', '/standings', '/standings/volleyball', '/sign-in', '/sign-up', '/forgot-password', '/terms', '/privacy', '/sport-score-data', '/no-such-page', '/growth', '/family', ...PLACEHOLDERS.map(([p]) => p)]
@@ -34,6 +33,12 @@ test('a guest on / sees the landing page (G6-C4)', async ({ page }) => {
   await page.goto('/')
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByRole('heading', { level: 1, name: 'There’s a sport with your name on it.' })).toBeVisible()
+})
+
+test('/admin/combine-day is the staff page now (G5-C9): a guest is sent away, not shown a placeholder', async ({ page }) => {
+  await page.goto('/admin/combine-day')
+  await expect(page.getByTestId('coming-soon')).toHaveCount(0)
+  await expect(page.getByRole('heading', { level: 1, name: 'Combine Day requests' })).toHaveCount(0)
 })
 
 for (const [path, name] of PLACEHOLDERS) {
