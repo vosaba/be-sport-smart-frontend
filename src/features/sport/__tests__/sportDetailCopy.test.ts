@@ -12,6 +12,7 @@ describe('sportDetail copy', () => {
   it('the static English file has every key, with the same words as the code', () => {
     const file = { ...(en as unknown as { sportDetail: Record<string, unknown> }).sportDetail };
     delete file.verdict; // the verdict's words are checked beside the pure helpers (sportVerdict.test.ts)
+    delete file.share; // the share dialog's words are checked in Share.test.tsx
     expect(file).toEqual({ ...SPORT_DETAIL_TEXT });
   });
 

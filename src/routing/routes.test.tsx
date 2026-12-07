@@ -134,7 +134,18 @@ describe('routes and redirects', () => {
   });
 
   it.each([
-    ['/sports/volleyball', 'SportPage'],
+    ['/sports/volleyball', 'guest'],
+    ['/sports/volleyball', 'parent'],
+  ] as const)('%s is the public sport page for a %s (G2-C6): no placeholder, no redirect, and for a guest no athlete call', async (path, account) => {
+    const spy = api({ 'core/getAvailableMeasures': () => [] });
+    renderAt(path, account);
+    expect(await screen.findByRole('heading', { level: 1, name: 'Volleyball' })).toBeInTheDocument();
+    expect(screen.queryByTestId('coming-soon')).toBeNull();
+    expect(location()).toHaveAttribute('data-path', path);
+    if (account === 'guest') expect(spy.mock.calls.filter(([url]) => String(url).startsWith('athletes/'))).toEqual([]);
+  });
+
+  it.each([
     ['/shared/AbC123', 'SharedCard'],
   ])('%s shows its development placeholder (%s)', async (path, page) => {
     api();

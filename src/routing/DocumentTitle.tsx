@@ -12,6 +12,8 @@ export function DocumentTitle() {
   const name = routeNameFor(pathname);
 
   useEffect(() => {
+    // The public sport page (G2-C6) names its own title ("Volleyball · Be Sport Smart").
+    if (name === 'SportPage') return;
     const brand = t('common.brand');
     const page = t(`routeTitles.${name}`, { defaultValue: '' });
     // The landing keeps its search title; the other pages are "Page · Be Sport Smart".

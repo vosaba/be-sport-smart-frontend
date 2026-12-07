@@ -24,6 +24,8 @@ export interface SportUsesProps {
   rowExtra?: (measure: string) => ReactNode;
   /** C6 names the section "What {sport} asks for". */
   heading?: string;
+  /** The heading's level: h3 in the sport detail, h2 on the public page (which has its own h1). */
+  headingAs?: 'h2' | 'h3';
   t: Translate;
 }
 
@@ -32,13 +34,13 @@ export interface SportUsesProps {
  * B3a's icon, short label and pips, and the athlete's state; then "Not used: face type, blood type, kick speed." A
  * sport C2 couldn't profile lists what it needs, without pips; while profiles aren't ready the pips are skeletons.
  */
-export function SportUses({ model, label, icon, renderState, rowExtra, heading, t }: SportUsesProps) {
+export function SportUses({ model, label, icon, renderState, rowExtra, heading, headingAs: Heading = 'h3', t }: SportUsesProps) {
   const loading = model.kind === 'loading';
   const rows = model.rows;
   const lower = (m: string) => label(m).toLocaleLowerCase();
   return (
     <section className="sd-sec" aria-busy={loading || undefined}>
-      <h3>{heading ?? sdText('uses', t)}</h3>
+      <Heading>{heading ?? sdText('uses', t)}</Heading>
       {model.kind === 'levels' && (
         <p className="sd-leg">
           <span><span aria-hidden="true"><Pips level={3} /></span> {sdText('usesLot', t)}</span>

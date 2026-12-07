@@ -1,0 +1,58 @@
+/* The public sport page (G2-C6). No picked design: the look of p06 A's panel (.sd card, navy header, .sd-sec sections,
+   pips), laid out as a page. Tokens come from src/theme/vh/tokens.css. */
+
+.sp-pad { padding: 22px 40px 34px; min-width: 0; display: flex; justify-content: center; }
+.sp-pad > * { width: min(100%, 760px); }
+.sd--public { box-shadow: 0 4px 0 rgba(20, 33, 61, .14); }
+
+/* header: the patch large, the name as the page's h1, then the description */
+.sp-head { grid-template-columns: auto minmax(0, 1fr); align-items: start; padding: 20px 22px; gap: 18px; }
+.sp-head .vh-pt--xl { width: 84px; height: 84px; }
+.vh-root .sp-head h1 { font-family: var(--font-display); font-weight: 400; font-size: 38px; letter-spacing: .01em; margin: 2px 0 8px; line-height: 1.05; overflow-wrap: anywhere; color: var(--cream-50); }
+.sp-intro { margin: 0; font-size: 16.5px; line-height: 1.45; color: var(--cream-100, var(--cream-50)); max-width: 56ch; }
+
+/* sections: h2 drawn like the sport detail's h3 */
+.vh-root .sd-sec h2 { font-family: var(--font-label); font-weight: 700; font-size: 14.5px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 8px; }
+
+/* uses rows: pips, then "How to measure" or the coach badge */
+.sd--public .sd-uses--public li { grid-template-columns: auto minmax(0, 1fr) auto auto; padding: 4px 0; }
+.sp-how { display: inline-flex; gap: 6px; align-items: center; justify-self: end; font-size: 14px; min-height: 32px; white-space: nowrap; }
+.sp-how .vh-ico { width: 16px; height: 16px; }
+.sp-coach { justify-self: end; }
+.sp-coach .vh-badge { white-space: normal; text-align: left; }
+
+/* positions: short name and what the position is; no ranks */
+.sp-pos { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.sp-pos li { display: grid; gap: 2px; padding: 8px 12px; border-radius: 8px; background: var(--surface-sunken); }
+.sp-pos b { font-weight: 700; font-size: 15.5px; }
+.sp-pos p { margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--ink-2); }
+
+/* call to action */
+.sp-cta { display: flex; gap: 12px 16px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: var(--gold-100); }
+.sp-cta p { margin: 0; font-size: 15.5px; font-weight: 600; flex: 1 1 220px; }
+.sp-cta .MuiButton-root { min-height: 44px; }
+
+/* loading */
+.sp-loading { padding: 18px; gap: 12px; }
+.sp-loading > * { border: 0; padding: 0; }
+.sp-loading__head { height: 96px !important; }
+
+@media (max-width: 899.95px) {
+  .sp-pad { padding: 16px 24px 28px; }
+}
+
+/* phones: one card per section, like the sport detail's full page (.sd--page) */
+@media (max-width: 599.95px) {
+  .sp-pad { padding: 12px 12px 24px; }
+  .sd--public { border: 0; box-shadow: none; background: none; gap: 10px; }
+  .sd--public > * { border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); padding: 12px; }
+  .sd--public > *:last-child { border-bottom: 2px solid var(--ink); }
+  .sd--public > .sp-head { background: var(--navy-900); gap: 12px; }
+  .sp-head .vh-pt--xl { width: 56px; height: 56px; }
+  .vh-root .sp-head h1 { font-size: 30px; }
+  .sp-intro { font-size: 15.5px; }
+  .sd--public > .sp-cta { background: var(--gold-100); }
+  /* the how-to link goes under the measure's name */
+  .sd--public .sd-uses--public li { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .sd--public .sd-uses--public li > .sp-how, .sd--public .sd-uses--public li > .sp-coach { grid-column: 2 / -1; justify-self: start; }
+}

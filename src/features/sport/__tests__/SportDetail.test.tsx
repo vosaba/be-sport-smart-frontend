@@ -492,8 +492,16 @@ describe('At Combine Day', () => {
 
 describe('the actions row (C5 and C6 fill its two slots)', () => {
   it('is hidden while both slots are empty', () => {
-    renderAt(leoVolleyball());
+    setWidth(1440);
+    const panel = (ctx: Parameters<typeof sportDetailPanel>[0]) => <SlotHarness ctx={ctx} slots={{ compare: null, share: null }} />;
+    render(tree(leoVolleyball(), ['/standings/volleyball'], undefined, panel as never));
+    expect(screen.getByRole('region', { name: 'Volleyball for Leo' })).toBeInTheDocument();
     expect(screen.queryByTestId('sport-actions')).toBeNull();
+  });
+
+  it('the app\'s share slot is C6\'s "Share sport page" (the compare slot stays C5\'s)', () => {
+    renderAt(leoVolleyball());
+    expect(within(screen.getByTestId('sport-actions')).getByRole('button', { name: 'Share sport page' })).toBeInTheDocument();
   });
 
   it('draws what a filled slot gives, with the sport and the mode', () => {

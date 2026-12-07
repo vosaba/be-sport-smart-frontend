@@ -3,6 +3,8 @@ import type { ReactNode } from 'react';
 import type { AthleteSource } from '../../domain/athlete';
 import type { CatalogueEntry } from '../../domain/sports/catalogue';
 
+import { ShareSportButton } from './ShareSportButton';
+
 /** What a slot gets to draw its action. */
 export interface SportActionsContext {
   /** The sport (never a position: position addresses redirect to their sport). */
@@ -24,7 +26,7 @@ type Slot = ((ctx: SportActionsContext) => ReactNode) | null;
 // │ page" and its note, ShareSportButton). One line each.                                                         │
 // └──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 const COMPARE_SLOT: Slot = null;
-const SHARE_SLOT: Slot = null;
+const SHARE_SLOT: Slot = (ctx) => <ShareSportButton {...ctx} />;
 
 export interface SportActionsProps extends SportActionsContext {
   /** Tests (and the dev demo) fill the slots here; the app uses the slots above. */

@@ -92,7 +92,8 @@ export function useShell(titles: Titles): ShellModel {
 
   const hasList = variant === 'one' || variant === 'many';
   const current = hasList ? athletes.find((a) => a.id === selectedId) ?? athletes[0] ?? null : null;
-  const raisedId = pageKind === 'family' ? null : current?.id ?? null;
+  // No athlete is raised on family-wide pages or on the public sport page (G2-C6: "Follows the switcher? No").
+  const raisedId = pageKind === 'family' || matchPath({ path: routes.sport, end: true }, location.pathname) ? null : current?.id ?? null;
 
   let home: ShellModel['home'];
   if (variant === 'staff') home = { to: routes.sportScoreData, title: titles.staff };

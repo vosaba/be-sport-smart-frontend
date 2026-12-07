@@ -1686,7 +1686,40 @@
       "your": "your",
       "listAnd": "{{rest}} and {{last}}",
       "listSeparator": ", "
+    },
+    "share": {
+      "button": "Share sport page",
+      "note": "The shared page is {{host}}/sports/{{slug}}: about the sport only. It never shows a child, a card or a ranking.",
+      "title": "Share the {{sport}} page",
+      "text": "A public page about the sport: what it asks for and how to measure it at home.",
+      "addressLabel": "Page address",
+      "copy": "Copy link",
+      "copied": "Link copied",
+      "copyFailed": "The link couldn’t be copied. Select it and copy it by hand.",
+      "privacy": "No names, no card, no ranking. Anyone with the link can read it without an account.",
+      "close": "Close",
+      "shareTitle": "{{sport}} · {{brand}}"
     }
+  },
+  "sportPage": {
+    "groupIntro": "On Be Sport Smart, {{sport}} is ranked by position: {{positions}}.",
+    "plainIntro": "On Be Sport Smart, {{sport}} is ranked from the measures it asks for.",
+    "kicker": "Sport",
+    "usesHeading": "What {{sport}} asks for",
+    "howTo": "How to measure",
+    "howToLabel": "How to measure {{measure}}",
+    "coach": "Measured by a coach at Combine Day",
+    "positions": "Positions",
+    "start": "Start a free scorecard",
+    "open": "Open in standings",
+    "startText": "Measure at home, see how {{sport}} fits.",
+    "openText": "See where {{sport}} ranks on the scorecard.",
+    "loading": "Loading {{sport}}…",
+    "failed": "Couldn’t load this sport page.",
+    "failedTitle": "This sport page didn’t load",
+    "failedText": "Check the connection and try again.",
+    "retry": "Try again",
+    "documentTitle": "{{sport}} · {{brand}}"
   },
   "combineDayStaff": {
     "title": "Combine Day requests",
