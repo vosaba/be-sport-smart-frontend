@@ -182,17 +182,17 @@ test.describe('seed parent (Dana), read only', () => {
     await waitForCards(page)
     await page.getByRole('button', { name: 'Add athlete' }).focus()
     const order: string[] = []
-    for (let i = 0; i < 4; i++) {
+    for (let i = 0; i < 5; i++) {
       await page.keyboard.press('Tab')
       order.push(await page.evaluate(() => {
         const el = document.activeElement as HTMLElement
         return el.getAttribute('aria-label') ?? el.textContent?.trim() ?? el.tagName
       }))
     }
-    expect(order).toEqual(['Edit Leo', 'Request Combine Day', 'Leo’s scorecard', 'Edit Mia'])
-    await page.keyboard.press('Shift+Tab')
-    await page.keyboard.press('Shift+Tab')
-    await page.keyboard.press('Shift+Tab')
+    // G6-C6: Leo, 14, also has the read-only link button after his scorecard ("Share…" or, while a link is on, "Manage…").
+    expect(order.map((name) => (/read-only link/.test(name) ? 'read-only link' : name)))
+      .toEqual(['Edit Leo', 'Request Combine Day', 'Leo’s scorecard', 'read-only link', 'Edit Mia'])
+    for (let i = 0; i < 4; i++) await page.keyboard.press('Shift+Tab')
     await expect(page.getByRole('button', { name: 'Edit Leo' })).toBeFocused()
     await page.keyboard.press('Enter')
     const dialog = page.getByRole('dialog', { name: 'Edit Leo' })

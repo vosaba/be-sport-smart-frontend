@@ -107,6 +107,8 @@ test.describe('shared link, seed parent Dana', () => {
       await expect(page.getByRole('heading', { name: 'Turn off Leo’s link?' })).toBeVisible()
       await page.getByRole('button', { name: 'Turn link off' }).click()
       await expect(page.getByRole('heading', { name: 'A read-only link for Leo' })).toBeVisible()
+      // Focus moves to the new state's main control (the turned-off button is gone), so Escape reaches the dialog.
+      await expect(page.getByRole('button', { name: 'Create link' })).toBeFocused()
       await page.keyboard.press('Escape')
       await expect(page.getByRole('button', { name: 'Share a read-only link for Leo' })).toBeVisible()
 
