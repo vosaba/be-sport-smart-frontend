@@ -37,7 +37,7 @@ export function MeasureStateCell({ box, label, compact = false, onFill, onEditPr
   switch (box.state) {
     case 'profile': {
       if (compact) {
-        return <span className="sd-cell sd-val"><b>{value}</b><span className="sd-sr"> {sdText('fromProfile', t)}</span></span>;
+        return <span className="sd-cell sd-val"><b>{value}</b><VhIcon name="check" size={16} className="sd-check" /><span className="sd-sr"> {sdText('fromProfile', t)}</span></span>;
       }
       return (
         <span className="sd-cell sd-cell--profile">

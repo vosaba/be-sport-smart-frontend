@@ -499,8 +499,9 @@ describe('the actions row (C5 and C6 fill its two slots)', () => {
     expect(screen.queryByTestId('sport-actions')).toBeNull();
   });
 
-  it('the app\'s share slot is C6\'s "Share sport page" (the compare slot stays C5\'s)', () => {
+  it('the app\'s own slots: C5\'s "Compare with…" and C6\'s "Share sport page"', () => {
     renderAt(leoVolleyball());
+    expect(within(screen.getByTestId('sport-actions')).getByRole('button', { name: 'Compare with…' })).toBeInTheDocument();
     expect(within(screen.getByTestId('sport-actions')).getByRole('button', { name: 'Share sport page' })).toBeInTheDocument();
   });
 
