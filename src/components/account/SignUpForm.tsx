@@ -1,203 +1,174 @@
-import { zodResolver } from "@hookform/resolvers/zod";
-import Alert from "@mui/material/Alert";
-import Button from "@mui/material/Button";
-import Checkbox from "@mui/material/Checkbox";
-import FormControl from "@mui/material/FormControl";
-import FormControlLabel from "@mui/material/FormControlLabel";
-import FormHelperText from "@mui/material/FormHelperText";
-import InputLabel from "@mui/material/InputLabel";
-import Link from "@mui/material/Link";
-import OutlinedInput from "@mui/material/OutlinedInput";
-import Stack from "@mui/material/Stack";
-import Typography from "@mui/material/Typography";
-import { enqueueSnackbar } from "notistack";
-import * as React from "react";
-import { Controller, useForm } from "react-hook-form";
-import { Trans } from "react-i18next";
-import { Link as RouterLink, useNavigate } from "react-router-dom";
-import { z as zod } from "zod";
+// Create account (G6-C2; design p13 A). Email, password with a live checklist and the consent line; no first or last
+// name (they were never sent). Done → the parent is signed in straight away (signUp, then signIn: no "Account created"
+// message and no second sign-in form), and then G6-C4's guest-card import runs through `registerAfterSignUp`, or the
+// parent goes to `/`, where B3b's landing redirect opens Family's "Name your first athlete".
+import Button from '@mui/material/Button';
+import * as React from 'react';
+import { useId, useRef, useState } from 'react';
+import { Trans } from 'react-i18next';
+import { Link as RouterLink, useNavigate } from 'react-router-dom';
 
-import { useStaticTranslation } from "../../hooks/UseTranslation";
-import { routes } from "../../routes";
-import { ServerErrorResponse } from "../../stores/interfaces/ServerError";
-import { useUserStore } from "../../stores/UserStore";
+import { pronounsFor } from '../../domain/pronouns';
+import { type AuthError, toAuthError } from '../../features/auth/authErrors';
+import { runAfterSignUp, useGuestCardSummary } from '../../features/auth/authExtensions';
+import { AuthIcon } from '../../features/auth/authIcons';
+import { ConsentCheck, Field, Notice, PasswordChecklist, PasswordInput, ProviderButtons } from '../../features/auth/AuthParts';
+import { ErrorNotice } from '../../features/auth/ErrorNotice';
+import { looksLikeEmail } from '../../features/auth/maskEmail';
+import { passwordMeetsRules } from '../../features/auth/passwordRules';
+import { signInWithProvider } from '../../features/auth/providers';
+import { usePending } from '../../features/auth/useAuthForm';
+import { useIntent, useLeaveWhenSignedIn, useNext, wayInLink } from '../../features/auth/useAuthTarget';
+import { clearReturnTo } from '../../helpers/returnPath';
+import { useStaticTranslation } from '../../hooks/UseTranslation';
+import { routes } from '../../routes';
+import { useUserStore } from '../../stores/UserStore';
+
+type Errors = { email?: string; password?: string; consent?: string };
+type Failure = AuthError | { kind: 'signInFailed' };
 
 export function SignUpForm(): React.JSX.Element {
   const { t } = useStaticTranslation();
-  const schema = zod.object({
-    firstName: zod.string().optional(),
-    lastName: zod.string().optional(),
-    email: zod
-      .string()
-      .min(1, { message: t("auth.fields.validation.emailAddress") })
-      .email(),
-    password: zod
-      .string()
-      .min(6, { message: t("auth.fields.validation.passwordMinLength") }),
-    terms: zod
-      .boolean()
-      .refine((value) => value, t("auth.fields.validation.terms")),
-  });
-  type Values = zod.infer<typeof schema>;
-  const defaultValues = {
-    firstName: "",
-    lastName: "",
-    email: "",
-    password: "",
-    terms: false,
-  } satisfies Values;
-
-  const { signUp } = useUserStore();
   const navigate = useNavigate();
-  const { checkSession } = { checkSession: () => Promise.resolve() };
-  const [isPending, setIsPending] = React.useState<boolean>(false);
+  const next = useNext();
+  const intent = useIntent();
+  const guestCard = useGuestCardSummary();
+  const { pending, run } = usePending();
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [agreed, setAgreed] = useState(false);
+  const [errors, setErrors] = useState<Errors>({});
+  const [failure, setFailure] = useState<Failure | null>(null);
+  const [leaving, setLeaving] = useState(false);
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+  const consentId = useId();
+  const rulesId = useId();
 
-  const {
-    control,
-    handleSubmit,
-    setError,
-    formState: { errors },
-  } = useForm<Values>({ defaultValues, resolver: zodResolver(schema) });
+  useLeaveWhenSignedIn(pending || leaving || failure?.kind === 'signInFailed');
+  useReturnToCleared();
 
-  const onSubmit = React.useCallback(
-    async (values: Values): Promise<void> => {
-      setIsPending(true);
-
+  const attempt = () => {
+    const found: Errors = {};
+    if (!email.trim()) found.email = t('auth.common.errors.emailRequired');
+    else if (!looksLikeEmail(email)) found.email = t('auth.common.errors.emailInvalid');
+    if (!password) found.password = t('auth.common.errors.passwordRequired');
+    else if (!passwordMeetsRules(password)) found.password = t('auth.signUp.passwordRules');
+    if (!agreed) found.consent = t('auth.signUp.consentRequired');
+    setErrors(found);
+    setFailure(null);
+    if (found.email) return void emailRef.current?.focus();
+    if (found.password) return void passwordRef.current?.focus();
+    if (found.consent) return void document.getElementById(consentId)?.focus();
+    void run(async () => {
+      const address = email.trim();
       try {
-        await signUp(undefined, values.email, values.password);
-
-        enqueueSnackbar(t("auth.accountCreated", { email: values.email }), {
-          variant: "success",
-        });
-        navigate(routes.signIn);
-      } catch (error: unknown) {
-        const knownError = error as ServerErrorResponse;
-
-        const message = knownError.response?.data?.detail;
-
-        setError("root", { type: "server", message : (message || t("auth.errors.signUp")) });
+        await useUserStore.getState().signUp(undefined, address, password);
+      } catch (error) {
+        const failed = toAuthError(error);
+        if (failed.kind === 'invalid' && failed.details?.length) {
+          setErrors({ password: t('auth.signUp.passwordRules') });
+          passwordRef.current?.focus();
+        } else if (failed.kind === 'invalid') {
+          setErrors({ email: t('auth.common.errors.emailInvalid') });
+          emailRef.current?.focus();
+        } else {
+          setFailure(failed);
+        }
+        return;
       }
+      try {
+        await useUserStore.getState().signIn(undefined, address, password);
+      } catch {
+        setFailure({ kind: 'signInFailed' });
+        return;
+      }
+      setLeaving(true);
+      const handled = await runAfterSignUp({ next, intent, navigate });
+      if (!handled) navigate(routes.home, { replace: true });
+    });
+  };
 
-      setIsPending(false);
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    attempt();
+  };
 
-      // Refresh the auth state
-      await checkSession?.();
+  const filled = guestCard?.filledBoxes ?? [];
+  const hasCard = guestCard !== null && guestCard.name.trim() !== '';
 
-      // UserProvider, for this case, will not refresh the router
-      // After refresh, GuestGuard will handle the redirect
-      //router.refresh();
-    },
-    [checkSession, setError]
-  );
+  let notice: React.ReactNode = null;
+  if (failure?.kind === 'signInFailed') {
+    notice = (
+      <Notice tone="red" icon="info" role="alert" focus>
+        {t('auth.signUp.signInFailed')}{' '}
+        <RouterLink className="au-lk vh-hit" to={routes.signIn}>{t('auth.signUp.signIn')}</RouterLink>
+      </Notice>
+    );
+  } else if (failure) {
+    notice = (
+      <ErrorNotice error={failure} onRetry={attempt}
+        own={{
+          emailUsed: (
+            <>
+              <b>{t('auth.signUp.emailUsedTitle')}</b>{' '}
+              <Trans t={t as never} i18nKey="auth.signUp.emailUsedText"
+                components={{
+                  signIn: <RouterLink className="au-lk vh-hit" to={wayInLink(routes.signIn, next, intent)} />,
+                  reset: <RouterLink className="au-lk vh-hit" to={routes.forgotPassword} />,
+                }} />
+            </>
+          ),
+        }} />
+    );
+  }
 
   return (
-    <Stack spacing={3}>
-      <Stack spacing={1}>
-        <Typography variant="h4">Sign up</Typography>
-        <Typography color="text.secondary" variant="body2">
-          {t("auth.actions.alreadyHaveAccount")}{" "}
-          <Link
-            component={RouterLink}
-            to={routes.signIn}
-            underline="hover"
-            variant="subtitle2"
-          >
-            {t("auth.actions.signIn")}
-          </Link>
-        </Typography>
-      </Stack>
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Stack spacing={2}>
-          <Controller
-            control={control}
-            name="firstName"
-            render={({ field }) => (
-              <FormControl error={Boolean(errors.firstName)}>
-                <InputLabel>{t("auth.fields.firstName")}</InputLabel>
-                <OutlinedInput {...field} label={t("auth.fields.firstName")} />
-                {errors.firstName ? (
-                  <FormHelperText>{errors.firstName.message}</FormHelperText>
-                ) : null}
-              </FormControl>
-            )}
-          />
-          <Controller
-            control={control}
-            name="lastName"
-            render={({ field }) => (
-              <FormControl error={Boolean(errors.lastName)}>
-                <InputLabel>{t("auth.fields.lastName")}</InputLabel>
-                <OutlinedInput {...field} label={t("auth.fields.lastName")} />
-                {errors.lastName ? (
-                  <FormHelperText>{errors.lastName.message}</FormHelperText>
-                ) : null}
-              </FormControl>
-            )}
-          />
-          <Controller
-            control={control}
-            name="email"
-            render={({ field }) => (
-              <FormControl error={Boolean(errors.email)} required>
-                <InputLabel>{t("auth.fields.emailAddress")}</InputLabel>
-                <OutlinedInput
-                  {...field}
-                  label={t("auth.fields.emailAddress")}
-                  type="email"
-                />
-                {errors.email ? (
-                  <FormHelperText>{errors.email.message}</FormHelperText>
-                ) : null}
-              </FormControl>
-            )}
-          />
-          <Controller
-            control={control}
-            name="password"
-            render={({ field }) => (
-              <FormControl error={Boolean(errors.password)} required>
-                <InputLabel>{t("auth.fields.password")}</InputLabel>
-                <OutlinedInput
-                  {...field}
-                  label={t("auth.fields.password")}
-                  type="password"
-                />
-                {errors.password ? (
-                  <FormHelperText>{errors.password.message}</FormHelperText>
-                ) : null}
-              </FormControl>
-            )}
-          />
-          <Controller
-            control={control}
-            name="terms"
-            render={({ field }) => (
-              <div>
-                <FormControlLabel
-                  control={<Checkbox {...field} />}
-                  label={
-                    <Trans
-                      i18nKey="auth.actions.iHaveRead"
-                      components={[
-                        <Link component={RouterLink} to={routes.terms}></Link>,
-                      ]}
-                    />
-                  }
-                />
-                {errors.terms ? (
-                  <FormHelperText error>{errors.terms.message}</FormHelperText>
-                ) : null}
-              </div>
-            )}
-          />
-          {errors.root ? (
-            <Alert color="error">{errors.root.message}</Alert>
-          ) : null}
-          <Button disabled={isPending} type="submit" variant="contained">
-            {t("auth.actions.signUp")}
-          </Button>
-        </Stack>
+    <div className="au-f">
+      <h1>{t('auth.signUp.title')}</h1>
+      {filled.length > 0 && (
+        <Notice tone="green" icon="saved">
+          <b>{t('auth.signUp.cardTitle')}</b> {t('auth.signUp.filled', { count: filled.length, list: filled.join(', ') })}
+        </Notice>
+      )}
+      {hasCard && filled.length === 0 && (
+        <Notice tone="green" icon="saved" className="au-notice--phone">
+          <b>{t('auth.brand.saved', { name: guestCard.name })}</b> {t('auth.brand.savedMore', { possessive: pronounsFor(guestCard.gender).possessive })}
+        </Notice>
+      )}
+      {notice}
+      <form onSubmit={submit} noValidate aria-label={t('auth.signUp.title')}>
+        <Field label={t('auth.common.email')} error={errors.email}>
+          {({ id, describedBy, invalid }) => (
+            <input id={id} ref={emailRef} className={invalid ? 'au-input au-input--err' : 'au-input'} type="email" name="email" autoComplete="username"
+              inputMode="email" placeholder={t('auth.common.emailPlaceholder')} value={email} onChange={(e) => setEmail(e.target.value)}
+              aria-invalid={invalid || undefined} aria-describedby={describedBy} autoCapitalize="none" autoCorrect="off" spellCheck={false} />
+          )}
+        </Field>
+        <Field label={t('auth.common.password')} error={errors.password} extraDescribedBy={rulesId}>
+          {({ id, describedBy, invalid }) => (
+            <>
+              <PasswordInput id={id} inputRef={passwordRef} name="new-password" value={password} onChange={setPassword} describedBy={describedBy}
+                invalid={invalid} autoComplete="new-password" />
+              <PasswordChecklist value={password} id={rulesId} />
+            </>
+          )}
+        </Field>
+        <ConsentCheck id={consentId} checked={agreed} onChange={setAgreed} error={errors.consent} />
+        <Button type="submit" variant="contained" color="primary" className="au-btn" disabled={pending} aria-busy={pending}>
+          {pending ? (<><AuthIcon name="hourglass" />{t('auth.signUp.pending')}</>) : t('auth.signUp.submit')}
+        </Button>
       </form>
-    </Stack>
+      <ProviderButtons onProvider={(name) => signInWithProvider(name, next, intent)} disabled={pending} />
+      <p className="au-alt">
+        {t('auth.signUp.haveAccount')}
+        <RouterLink className="au-lk vh-hit" to={wayInLink(routes.signIn, next, intent)}>{t('auth.signUp.signIn')}</RouterLink>
+      </p>
+    </div>
   );
+}
+
+/** A path kept for a provider sign-in that was never finished must not catch a later sign-up. */
+function useReturnToCleared() {
+  React.useEffect(() => clearReturnTo(), []);
 }

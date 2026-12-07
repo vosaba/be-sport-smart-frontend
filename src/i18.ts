@@ -28,6 +28,8 @@ i18n
       useSuspense: false,
     },
     load: 'languageOnly',
+    // React escapes text itself; i18next's own escaping would show a name like O'Neil as "O&#39;Neil".
+    interpolation: { escapeValue: false },
   });
 
 export default i18n;

@@ -1,0 +1,118 @@
+/* Sport detail (G2-C4). From p06 A (redesign/03-varsity-heritage-individual-layouts/_src/d_g2.py CSS: .sd, .sd-head,
+   .sd-verdict, .sd-fam, .sd-pos, .sd-uses, .pips, .val, .fill, .sd-cd, .sd-acts, .sd.m, .ovl-panel.side) and p05 A's
+   panel beside the list (.stA). Tokens come from src/theme/vh/tokens.css. */
+
+.sd-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- the card ---------- */
+.sd { background: var(--surface); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 4px 0 rgba(20, 33, 61, .14); display: grid; min-width: 0; color: var(--ink); }
+.sd > * { padding: 14px 18px; border-bottom: 1px dashed var(--line-strong); min-width: 0; }
+.sd > *:last-child { border-bottom: 0; }
+
+/* Beside the list (1360 px and wider): in C3's 452 px column; it stays in view while the list scrolls. */
+.sd--beside { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+
+/* Over the list (600 to 1359 px): a 600 px side panel over the dimmed page (.ovl-panel.side). */
+.sd-over.MuiPaper-root { width: min(600px, 100vw - 24px); background: var(--page); border-left: 3px solid var(--ink); padding: 18px; box-shadow: -12px 0 40px rgba(12, 21, 40, .35); }
+.sd-over .vh-root { min-height: 100%; }
+
+/* ---------- header ---------- */
+.sd-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--navy-900); color: var(--cream-50); border-radius: 10px 10px 0 0; border-bottom: 0 !important; }
+.vh-root .sd-head h2 { font-family: var(--font-display); font-size: 28px; letter-spacing: .01em; margin: 1px 0 6px; line-height: 1.1; overflow-wrap: anywhere; }
+.sd-head h2:focus { outline: none; }
+.sd-head h2:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 2px; }
+.sd-k { font-family: var(--font-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 13.5px; color: var(--gold-400); }
+.sd-ch { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sd-head .vh-chip { border-color: var(--cream-50); }
+.sd-scv { font-family: var(--font-num); font-weight: 700; font-size: 14.5px; }
+.sd-x { color: var(--cream-50); align-self: start; margin: -8px -10px 0 0; }
+.vh-root .sd-x:focus-visible { outline-color: var(--gold-400); }
+
+/* ---------- verdict ---------- */
+.sd-verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: start; background: color-mix(in srgb, var(--kc, var(--navy-800)) 9%, var(--surface)); box-shadow: inset 6px 0 0 var(--kc, var(--navy-800)); }
+.vh-root .sd-verdict__title { font-family: var(--font-display); font-size: 18px; line-height: 1.25; }
+.sd-verdict__text { margin: 3px 0 0; font-size: 15.5px; line-height: 1.4; }
+.sd-verdict--none { background: var(--surface-sunken); box-shadow: inset 6px 0 0 var(--line-strong); }
+.sd-mi { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--cream-200); border: 2px solid var(--line-strong); flex: none; }
+.sd-mi .vh-ico { width: 16px; height: 16px; }
+
+/* The shared-sport line: a button that shows the other athlete (README decision 5). */
+.sd-fam { display: flex; gap: 8px; align-items: center; width: 100%; min-height: 44px; margin: 8px 0 0; padding: 6px 10px 6px 6px; border-radius: 10px; background: var(--gold-100);
+  border: 1.5px solid var(--gold-600); color: var(--ink); font: inherit; font-size: 14.5px; line-height: 1.3; text-align: left; cursor: pointer; }
+.sd-fam:hover { background: color-mix(in srgb, var(--gold-400) 30%, var(--gold-100)); }
+.sd-fam b { font-weight: 700; }
+.sd-fam .vh-av { flex: none; }
+
+/* ---------- sections ---------- */
+.vh-root .sd-sec h3 { font-family: var(--font-label); font-weight: 700; font-size: 14.5px; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 8px; }
+.sd-fine { font-size: 13.5px; color: var(--ink-2); margin: 8px 0 0; line-height: 1.4; }
+
+/* Positions */
+.sd-pos, .sd-uses { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sd-pos__row { display: grid; grid-template-columns: 142px minmax(0, 1fr) auto 44px; gap: 8px; align-items: center; padding: 5px 8px; border-radius: 8px; font-size: 15px; }
+.sd-pos__o { font-size: 13.5px; color: var(--ink-2); white-space: nowrap; }
+.sd-pos__o b { font-family: var(--font-display); font-weight: 400; font-size: 16px; color: var(--ink); margin-right: 2px; }
+.sd-pos__n { font-weight: 600; display: inline-flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.sd-pos .sd-scv, .sd-uses .sd-scv { font-size: 14px; text-align: right; }
+.sd-pos__row--on { background: color-mix(in srgb, var(--kc) 10%, var(--surface)); box-shadow: inset 0 0 0 2px var(--kc); }
+
+/* What this sport uses */
+.sd-leg { font-size: 13px; color: var(--ink-2); margin: 0 0 6px; display: flex; gap: 6px 12px; align-items: center; flex-wrap: wrap; }
+.sd-leg > span { display: inline-flex; gap: 6px; align-items: center; }
+.sd-leg__none { width: 39px; text-align: center; }
+.sd-uses li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 170px); gap: 8px; align-items: center; padding: 3px 0; font-size: 15px; }
+.sd-uses--public li { grid-template-columns: auto minmax(0, 1fr) auto; }
+.sd-u-n { font-weight: 600; }
+.sd-u-i { width: 26px; height: 26px; border-radius: 6px; background: var(--cream-200); display: inline-grid; place-items: center; flex: none; }
+.sd-u-i .vh-ico { width: 16px; height: 16px; }
+.sd-pips-skel { display: inline-flex; gap: 3px; }
+.sd-pips-skel i { width: 11px; height: 11px; border-radius: 2px; background: var(--cream-300); }
+.sd-skel { display: block; height: 22px; border-radius: 6px; background: var(--cream-300); }
+.sd-uses--skel li { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .sd-skel, .sd-pips-skel i { animation: sd-pulse 1.4s ease-in-out infinite; }
+}
+@keyframes sd-pulse { 50% { opacity: .55; } }
+
+.sd-cell { justify-self: end; text-align: right; min-width: 0; }
+.sd-val { display: inline-flex; gap: 5px; align-items: center; justify-content: flex-end; font-size: 14.5px; white-space: nowrap; }
+.sd-val b { font-family: var(--font-num); }
+.sd-check { width: 16px; height: 16px; color: var(--green-600); flex: none; }
+.sd-cell--profile { display: grid; justify-items: end; gap: 1px; }
+.sd-note { font-size: 12.5px; color: var(--ink-2); line-height: 1.3; }
+.sd-fill { font-size: 13.5px; color: var(--ink-2); line-height: 1.25; }
+.sd-lk { border: 0; background: none; padding: 0; font: inherit; color: var(--link); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.sd-cell .vh-badge { white-space: nowrap; }
+
+/* At Combine Day */
+.sd-cd > p { margin: 0 0 8px; font-size: 14.5px; color: var(--ink-2); }
+.sd-evs { list-style: none; margin: 0; padding: 0; display: flex; gap: 6px; flex-wrap: wrap; }
+.sd-ev { display: inline-flex; gap: 6px; align-items: center; height: 30px; padding: 0 10px 0 7px; border-radius: 6px; background: var(--gold-100); border: 1.5px solid var(--gold-600); font-weight: 600; font-size: 14px; }
+.sd-ev .vh-ico { width: 16px; height: 16px; }
+.sd-cd__act { margin-top: 10px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: 14px; }
+.sd-cd__act .MuiButton-root { min-height: 44px; }
+
+/* Actions (C5 and C6 fill them) */
+.sd-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ---------- phones: a full page (.sd.m) ---------- */
+.sd-page { display: grid; gap: 10px; min-width: 0; }
+.vh-root a.sd-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 8px 0 2px; justify-self: start; color: var(--ink); text-decoration: none;
+  font-family: var(--font-display); font-size: 18px; letter-spacing: .02em; }
+.sd-back .vh-ico { width: 20px; height: 20px; }
+.sd--page { border: 0; box-shadow: none; background: none; gap: 10px; }
+.sd--page > * { border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); padding: 12px; }
+.sd--page > *:last-child { border-bottom: 2px solid var(--ink); }
+.sd--page > .sd-head { background: var(--navy-900); border-radius: 12px; border-bottom: 2px solid var(--ink) !important; grid-template-columns: auto minmax(0, 1fr); }
+.sd--page > .sd-head .vh-pt--xl { width: 52px; height: 52px; }
+.vh-root .sd--page .sd-head h2 { font-size: 24px; }
+.sd--page > .sd-verdict { background: color-mix(in srgb, var(--kc, var(--navy-800)) 9%, var(--surface)); }
+.sd--page > .sd-verdict--none { background: var(--surface-sunken); }
+.sd--page .sd-pos__row { grid-template-columns: minmax(0, 1fr) auto 40px; }
+.sd--page .sd-pos__o { grid-column: 1 / -1; }
+.sd--page .sd-uses li { grid-template-columns: auto minmax(0, 1fr) auto auto; }
+.sd--page .sd-fill, .sd--page .sd-note { display: inline-block; max-width: 112px; }
+.sd--page .sd-cell--profile .sd-note { max-width: 132px; text-align: right; }
+/* The actions stay at the foot of the screen, above the bottom tabs (p06 A phones). */
+.sd--page > .sd-acts--foot { position: sticky; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); z-index: 2; border-radius: 0; margin: 0 -12px; border-width: 2px 0 0; }
+.sd-acts--foot > * { flex: 1 1 auto; min-width: 0; } /* two actions (Compare, Share) wrap rather than overflow at 375 */

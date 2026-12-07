@@ -1,0 +1,20 @@
+/* /unsubscribe (G5-C4): full screen, no shell, like sign-in. No design: the shell's page (cream with the dot grain),
+   the primary logo, and B3's card frame. Prefix unsub-. */
+.vh-root.unsub { min-height: 100vh; box-sizing: border-box; display: grid; place-items: start center; padding: 48px 16px 32px; background: var(--page);
+  background-image: radial-gradient(rgba(20, 33, 61, .045) 1px, transparent 1.2px); background-size: 7px 7px; }
+.unsub__in { width: 100%; max-width: 480px; display: grid; gap: 24px; justify-items: center; }
+.unsub__logo { display: inline-block; border-radius: 6px; }
+.unsub__logo img { display: block; height: 56px; width: auto; }
+.unsub__logo:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.unsub__card { width: 100%; }
+.unsub__msg { display: grid; justify-items: center; text-align: center; gap: 10px; padding: 12px 4px 8px; }
+.unsub__ic { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--gold-100); border: 2px solid var(--ink); color: var(--ink); }
+.unsub__ic--busy { background: var(--surface-sunken); }
+.vh-root .unsub__title { font-family: var(--font-display); font-size: 24px; font-weight: 400; line-height: 1.2; margin: 0; overflow-wrap: anywhere; }
+.unsub__text { margin: 0; color: var(--ink-2); font-size: 16px; line-height: 1.45; max-width: 380px; }
+.unsub__act { margin-top: 8px; }
+@media (max-width: 599.95px) {
+  .vh-root.unsub { padding: 28px 12px 24px; }
+  .unsub__logo img { height: 46px; }
+  .vh-root .unsub__title { font-size: 21px; }
+}

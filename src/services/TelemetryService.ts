@@ -5,6 +5,8 @@ import { createBrowserHistory } from 'history'
 
 import config from "../config";
 
+import { scrubTelemetryItem } from "./telemetryScrub";
+
 const plugin = new ReactPlugin();
 let applicationInsights: ApplicationInsights;
 export const reactPlugin = plugin;
@@ -34,6 +36,8 @@ export const getApplicationInsights = (): ApplicationInsights => {
       if (!telemetry) {
         return;
       }
+      // Route names for pages; no ?a=, fragments or share codes in addresses (01-base B3b item 10).
+      scrubTelemetryItem(telemetry);
       if (telemetry.tags) {
         telemetry.tags['ai.cloud.role'] = "webui";
       }

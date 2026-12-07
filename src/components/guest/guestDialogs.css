@@ -1,0 +1,22 @@
+/* G6-C4: the guest's small dialogs (the account prompt, "Save Mia's card?"). From the design's .adlg, .msheet and
+   .ok-note (p12 option A, "You need an account" moments and "After sign-up";
+   redesign/03-varsity-heritage-individual-layouts/assets/layouts-g56.css). Prefix gd-. */
+.MuiDialog-paper.gd-dlg { width: 540px; max-width: calc(100% - 32px); margin: 16px; background: var(--page); border: 2px solid var(--ink); border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(12, 21, 40, .45); overflow: hidden; color: var(--ink); }
+.vh-root.gd-scope { background: transparent; background-image: none; }
+.gd-head { position: relative; display: flex; align-items: center; gap: 12px; padding: 20px 8px 14px 22px; background: var(--surface); border-bottom: 2px solid var(--ink); }
+.gd-kline { position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--navy-900); }
+.gd-head h2 { font-family: var(--font-display); font-size: 21px; line-height: 1.2; margin-right: auto; text-transform: uppercase; letter-spacing: .02em; overflow-wrap: anywhere; }
+.gd-head > .vh-ico { flex: none; }
+.gd-close { flex: none; width: 44px; height: 44px; border-radius: 50%; border: 2px solid transparent; background: transparent; display: grid; place-items: center; color: var(--ink); cursor: pointer; }
+.gd-close:hover { background: rgba(20, 33, 61, .06); }
+.gd-body { display: grid; gap: 12px; padding: 16px 22px 18px; font-size: 16.5px; line-height: 1.45; background: var(--cream-100); }
+.gd-body p { margin: 0; }
+.gd-foot { background: var(--surface); border-top: 2px solid var(--line); }
+.gd-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 14px 22px 18px; }
+.gd-note { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; border-radius: 8px; background: var(--green-100); border: 1.5px solid var(--green-600); font-size: 15px; line-height: 1.4; }
+.gd-note .vh-ico { flex: none; margin-top: 1px; color: var(--green-600); }
+.gd-note span { min-width: 0; overflow-wrap: anywhere; }
+.vh-sheet__body .gd-body { padding: 4px 4px 8px; background: transparent; }
+.vh-sheet__foot .gd-actions { padding: 0; }
+@media (max-width: 480px) { .gd-actions .MuiButton-root { flex: 1 1 auto; } }

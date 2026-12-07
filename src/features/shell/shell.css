@@ -1,0 +1,148 @@
+/* App shell B (G1-C3). Shapes and values from the design: redesign/03-varsity-heritage-individual-layouts,
+   _src/d_shell.py (CSS block) and assets/vh-kit.css (.appbar, .iconbtn, .who, .m-top, .tabbar). Tokens come from
+   theme/vh/tokens.css; the tab row and tabs are B3a's (.vh-atabs, .vh-atab in components/vh/vh.css).
+   The chrome sits inside .vh-root (VhThemeProvider); page content does not, so today's pages keep their look. */
+
+/* ---------- frame ---------- */
+.shell { min-height: 100vh; display: flex; flex-direction: column; background: var(--page);
+  background-image: radial-gradient(rgba(20, 33, 61, .045) 1px, transparent 1.2px); background-size: 7px 7px; }
+.vh-root.shell-top { position: relative; z-index: 7; background: transparent; background-image: none; }
+/* Phone: the top bar stays on screen while the page scrolls (the Scorecard's strip sticks under it, G1-C4). */
+.shell--phone .vh-root.shell-top { position: sticky; top: 0; }
+.shell-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.shell--tabbar .shell-main { padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px)); }
+.shell-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- desktop bar (.appbar) ---------- */
+.shell-bar { display: flex; align-items: center; gap: 20px; height: 64px; padding: 0 28px; background: var(--surface); border-bottom: 3px solid var(--ink); }
+.shell-logo { display: grid; place-items: center; flex: none; min-width: 44px; min-height: 44px; border-radius: 6px; }
+.shell-logo img { height: 38px; width: auto; display: block; }
+.shell-nav { display: flex; gap: 4px; margin-left: 18px; min-width: 0; }
+.shell-nav a, .vh-root .shell-nav a { font-family: var(--font-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 15px; color: var(--ink);
+  text-decoration: none; padding: 9px 12px; min-height: 44px; border-radius: 8px; display: flex; gap: 7px; align-items: center; white-space: nowrap; }
+.shell-nav a:hover { background: rgba(20, 33, 61, .06); }
+.shell-nav a.on, .vh-root .shell-nav a.on { background: var(--navy-800); color: var(--cream-50); }
+.shell-nav .vh-ico { width: 18px; height: 18px; }
+.shell-sp { flex: 1; }
+.shell-end { display: flex; align-items: center; gap: 10px; flex: none; }
+.shell-email { font-size: 15px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 28ch; }
+
+/* The fifth destination with one athlete: "Profile" (.famlink). */
+.shell-famlink, .vh-root .shell-famlink { font-family: var(--font-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 15px; color: var(--ink);
+  text-decoration: none; padding: 7px 12px; min-height: 44px; border-radius: 8px; display: flex; gap: 7px; align-items: center; border: 2px solid var(--ink); white-space: nowrap; }
+.shell-famlink .vh-ico { width: 18px; height: 18px; }
+.shell-famlink.on, .vh-root .shell-famlink.on { background: var(--navy-800); color: var(--cream-50); border-color: var(--navy-950); }
+
+/* Bell (.iconbtn with .cnt): the 40 px circle is drawn inside a 44 x 44 button. */
+.shell-bell { position: relative; width: 44px; height: 44px; border: 0; background: transparent; padding: 0; display: grid; place-items: center; color: var(--ink); cursor: pointer; flex: none; border-radius: 50%; }
+.shell-bell::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; }
+.shell-bell:hover::after { background: rgba(20, 33, 61, .06); }
+.shell-bell[aria-expanded="true"]::after { box-shadow: 0 0 0 4px rgba(47, 92, 168, .3); }
+.shell-bell__cnt { position: absolute; right: 1px; top: 1px; min-width: 12px; height: 16px; padding: 0 2px; border-radius: 9px; background: var(--red-600); color: #fff;
+  font: 700 11px/16px var(--font-label); text-align: center; border: 2px solid var(--surface); box-sizing: content-box; z-index: 1; }
+
+/* ---------- athlete tab row (B3a .vh-atabs) ---------- */
+.shell-tabs { z-index: 6; }
+.shell-tabs .vh-atab b { max-width: 14ch; overflow: hidden; text-overflow: ellipsis; }
+.shell-tabs .vh-atab--fam { padding-left: 12px; }
+.shell-tabs .vh-atab--fam .vh-ico { width: 18px; height: 18px; }
+.vh-atab--fam.vh-atab--on .vh-ico { color: #fff; }
+.shell-tabs--busy .vh-atab--skel { cursor: default; color: transparent; }
+.vh-atab--skel i { display: block; height: 14px; width: 64px; border-radius: 7px; background: var(--cream-300); }
+.vh-atab--skel .vh-av { background: var(--cream-300); border-color: var(--line-strong); }
+
+/* Pill (.who) for 7 or more athletes on desktop, 5 or more on phones. */
+.shell-who { display: flex; align-items: center; gap: 8px; padding: 5px 12px 5px 5px; min-height: 44px; border: 2px solid var(--ink); border-radius: 999px; background: var(--surface);
+  font: 600 15px var(--font-body); color: var(--ink); white-space: nowrap; cursor: pointer; flex: none; max-width: 100%; }
+.shell-who b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.shell-who .vh-ico { width: 16px; height: 16px; }
+.shell-who[aria-expanded="true"] { box-shadow: 0 0 0 4px rgba(47, 92, 168, .3); }
+.shell-who--fam .shell-who__mark { width: 30px; height: 30px; border-radius: 50%; background: var(--navy-800); color: var(--gold-400); border: 2px solid var(--navy-900); display: grid; place-items: center; flex: none; }
+.shell-who--fam .shell-who__mark .vh-ico { width: 16px; height: 16px; }
+.shell-tabs .shell-who { margin-bottom: 8px; }
+
+/* Menus (.menu, .mi): the switch menu and the Admin menu, on MUI's Menu. */
+.shell-menu .MuiPaper-root { width: 312px; background: var(--surface); border: 2px solid var(--ink); border-radius: 12px;
+  box-shadow: 0 6px 0 rgba(20, 33, 61, .16), 0 18px 40px rgba(12, 21, 40, .22); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; line-height: 1.3; } /* menus render outside .vh-root (MUI portal) */
+.shell-menu .MuiList-root { padding: 8px; }
+.shell-menu__h { padding: 4px 8px 8px; font-family: var(--font-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; color: var(--ink-2); list-style: none; }
+.shell-menu__n { margin: 6px 8px 4px; font-size: 13.5px; color: var(--ink-2); line-height: 1.35; list-style: none; max-width: 280px; white-space: normal; }
+.shell-menu__hr { margin: 6px 0; border: 0; border-top: 1px solid var(--line); list-style: none; }
+.shell-menu .shell-mi { display: grid; grid-template-columns: auto 1fr auto; gap: 0 10px; align-items: center; padding: 7px 8px; min-height: 44px; border-radius: 8px; font-family: var(--font-body); font-size: 15px; color: inherit; white-space: normal; }
+.shell-mi b { display: block; font-size: 16px; font-weight: 600; } .shell-mi small { display: block; font-size: 13.5px; color: var(--ink-2); }
+.shell-menu .shell-mi.on { background: var(--gold-100); box-shadow: inset 0 0 0 2px var(--navy-900); }
+.shell-mi > .vh-ico { width: 20px; height: 20px; color: var(--green-600); }
+.shell-mi__i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-sunken); border: 2px solid var(--line-strong); }
+.shell-mi__i .vh-ico { width: 16px; height: 16px; }
+.shell-menu--admin .MuiPaper-root { width: 240px; }
+.shell-menu--admin .shell-mi { grid-template-columns: auto 1fr; }
+
+/* Phone sheet rows (.mi.big). */
+.shell-sheet-rows { display: grid; gap: 8px; }
+.shell-sheet-row { display: grid; grid-template-columns: auto 1fr auto; gap: 0 10px; align-items: center; width: 100%; padding: 10px; min-height: 56px; border: 2px solid var(--line-strong); border-radius: 10px;
+  background: transparent; text-align: left; font-family: var(--font-body); font-size: 15px; line-height: 1.3; color: var(--ink); cursor: pointer; }
+.shell-sheet-row b { display: block; font-size: 18px; font-weight: 600; } .shell-sheet-row small { display: block; font-size: 13.5px; color: var(--ink-2); }
+.shell-sheet-row[aria-pressed="true"] { border-color: var(--navy-900); box-shadow: 0 3px 0 var(--navy-950); background: var(--gold-100); }
+.shell-sheet-row > .vh-ico { width: 20px; height: 20px; color: var(--green-600); }
+.shell-sheet-note { margin: 10px 2px 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.35; }
+
+/* ---------- switch toast ---------- */
+.shell-toast { position: absolute; right: 40px; top: calc(100% + 16px); z-index: 8; width: max-content; max-width: min(440px, calc(100vw - 32px)); }
+.shell-toast .vh-toast { box-shadow: 0 6px 18px rgba(12, 21, 40, .28); font-size: 15.5px; line-height: 1.35; }
+.shell-toast--phone { position: fixed; left: 12px; right: 12px; top: auto; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); width: auto; max-width: none; z-index: 1200; }
+
+/* ---------- phone top bar (.m-top) ---------- */
+.shell-mtop { display: flex; align-items: center; gap: 6px; padding: 4px 8px 4px 6px; min-height: 52px; background: var(--surface); border-bottom: 3px solid var(--ink);
+  position: sticky; top: 0; z-index: 7; }
+.shell-mtop .shell-logo img { width: 28px; height: auto; }
+.shell-chips { display: flex; gap: 2px; align-items: center; min-width: 0; }
+.shell-chip { display: flex; align-items: center; gap: 6px; padding: 3px 10px 3px 3px; border: 2px solid var(--kc, var(--ink)); border-radius: 999px; background: var(--surface);
+  font: 600 14.5px var(--font-body); white-space: nowrap; box-shadow: inset 0 -3px 0 var(--kc, var(--ink)); color: var(--ink); min-width: 0; margin: 0 4px; }
+.shell-chip .vh-av { width: 26px; height: 26px; font-size: 13px; }
+.shell-chip span { overflow: hidden; text-overflow: ellipsis; }
+.shell-mtop .vh-avbtn .vh-av { opacity: 1; } /* the design's .78 lowers the initials' contrast */
+.shell-mtop .shell-who { font-size: 14.5px; padding: 3px 10px 3px 3px; min-width: 0; }
+.shell-mtop .shell-who .vh-av, .shell-mtop .shell-who__mark { width: 26px; height: 26px; font-size: 13px; }
+.shell-mtop .shell-end { gap: 2px; }
+.shell-mtop .shell-email { font-size: 14px; max-width: 16ch; }
+.shell-mtop .shell-end { min-width: 0; flex: 0 1 auto; } /* G5-C9: staff have two admin icons; the email gives way (ellipsis) before it overlaps them */
+.shell-iconlink, .vh-root a.shell-iconlink { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); flex: none; border: 0; background: none; cursor: pointer; padding: 0; }
+.vh-root .shell-iconlink[aria-current="page"] { background: var(--navy-800); color: var(--cream-50); }
+
+/* ---------- phone bottom tabs (.tabbar.t5) ---------- */
+.shell-tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1100; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--surface); border-top: 3px solid var(--ink);
+  padding-bottom: env(safe-area-inset-bottom, 0px); }
+.shell-tabbar a, .vh-root .shell-tabbar a { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 56px; padding: 7px 0 8px; font-family: var(--font-label); font-weight: 700;
+  font-size: 11.5px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; min-width: 0; }
+.shell-tabbar .vh-ico { width: 22px; height: 22px; }
+.shell-tabbar a.on, .vh-root .shell-tabbar a.on { color: var(--ink); box-shadow: inset 0 4px 0 var(--gold-400); background: var(--cream-200); }
+.vh-root .shell-tabbar a:focus-visible { outline-offset: -4px; }
+
+/* ---------- in between: smaller laptops and tablets ---------- */
+@media (max-width: 1099.95px) {
+  .shell-bar { gap: 12px; padding: 0 16px; }
+  .shell-nav { margin-left: 4px; }
+  .shell-nav a { padding: 9px 10px; }
+  .shell-nav a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .vh-atabs.shell-tabs { padding-left: 16px; padding-right: 16px; }
+  .shell-toast { right: 16px; }
+  .shell-email { max-width: 18ch; }
+}
+.shell-tabs .vh-atab .vh-av { width: 24px; height: 24px; font-size: 12px; }
+
+/* Today's phone dashboard (until G1-C4) has a bottom drawer, "Measure form": while closed, its 56 px pull tab and
+   swipe area sit at the bottom edge. With the bottom tabs both move up above the tabs, so both stay usable. (MUI
+   places the closed paper off screen from its measured position, so the pull tab itself is moved.) */
+html.shell-has-tabbar .EvaluationDrawer.MuiDrawer-root > .MuiPaper-root[style*="hidden"] > div:first-child { margin-top: calc(-115px - env(safe-area-inset-bottom, 0px)) !important; }
+html.shell-has-tabbar .PrivateSwipeArea-root { bottom: calc(59px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- guest (G6-C3): the card's name where parents have the athlete switcher, the phone's Guest tag ---------- */
+.shell-gwho { display: flex; gap: 8px; align-items: center; min-height: 44px; font-size: 16px; padding: 4px 12px 4px 4px; border-radius: 999px; background: var(--surface-sunken);
+  border: 2px solid var(--line-strong); margin-right: 6px; white-space: nowrap; max-width: 240px; }
+.shell-gwho b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.shell-gwho .vh-av { width: 28px; height: 28px; font-size: 14px; flex: none; }
+.shell-gwho--none { padding-left: 14px; }
+.shell-mtitle { font-family: var(--font-display); font-weight: 400; font-size: 17px; margin-left: 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shell-mtop .vh-tag.shell-gtag { background: transparent; color: var(--ink-2); border-color: var(--line-strong); }
+.shell-end .shell-signin, .shell-end .shell-signup { white-space: nowrap; }

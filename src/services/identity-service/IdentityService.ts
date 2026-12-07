@@ -1,3 +1,4 @@
+import type { RequestPasswordResetRequest, ResetPasswordRequest } from "../../api/types";
 import config from "../../config";
 import { RestServiceBase } from "../RestService";
 
@@ -35,6 +36,16 @@ export class IdentityService extends RestServiceBase {
 
   public async getUserInfo(): Promise<UserInfo> {
     return await this.post<UserInfo>('getUserInfo');
+  }
+
+  /** "Forgot password" (G6-C1): 204 whether or not the address has an account. */
+  public async requestPasswordReset(email: string): Promise<void> {
+    await this.post('requestPasswordReset', { email } satisfies RequestPasswordResetRequest);
+  }
+
+  /** The new password from a reset link: 204, or 400 ResetLinkInvalid / InvalidRequest. */
+  public async resetPassword(userId: string, token: string, newPassword: string): Promise<void> {
+    await this.post('resetPassword', { userId, token, newPassword } satisfies ResetPasswordRequest);
   }
 
   public getOAuthUrl(provider: string): string {

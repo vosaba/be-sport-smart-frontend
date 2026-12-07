@@ -1,0 +1,133 @@
+/* G4-C5: the Family page (Family A, athlete cards) and the one-athlete Profile. From the design's .d-head, .tgrid,
+   .tcard, .tc-*, .addtile, .pgrid, .add-quiet, .m-row, .m-h, .tcard.m, .shn, .tc-nx
+   (redesign/03-varsity-heritage-individual-layouts/assets/layouts.css and vh-kit.css). Prefix fam-. */
+
+.fam-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- page and header ---------- */
+.fam-pad { padding: 22px 16px 34px; display: grid; gap: 0; min-width: 0; }
+.fam-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-items: center; margin-bottom: 18px; }
+.fam-head h1 { font-family: var(--font-display); font-size: 30px; letter-spacing: .01em; overflow-wrap: anywhere; }
+.fam-head p { margin: 4px 0 0; color: var(--ink-2); font-size: 16px; }
+.fam-add { display: grid; justify-items: end; gap: 6px; }
+.fam-add__full { margin: 0; max-width: 240px; text-align: right; font-size: 14px; color: var(--ink-2); line-height: 1.35; }
+
+/* ---------- the cards ---------- */
+.fam-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+.fam-grid > li { display: flex; min-width: 0; }
+.fam-grid > li > * { flex: 1; }
+@media (max-width: 1199.95px) { .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.fam-card { display: flex; flex-direction: column; background: var(--surface); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 rgba(20, 33, 61, .14);
+  overflow: hidden; min-width: 0; }
+.fam-card__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 14px 14px 12px 16px;
+  border-top: 8px solid var(--kc); border-bottom: 2px solid var(--ink); background: color-mix(in srgb, var(--kc) 8%, var(--surface)); }
+.fam-card__who { min-width: 0; }
+.fam-card h3 { font-family: var(--font-display); font-size: 26px; overflow-wrap: anywhere; }
+.fam-card__who p { margin: 2px 0 0; font-size: 14.5px; color: var(--ink-2); }
+
+.fam-iconbtn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid transparent; background: transparent; display: grid; place-items: center; color: var(--ink);
+  cursor: pointer; flex: none; padding: 0; }
+.fam-iconbtn:hover { background: rgba(20, 33, 61, .06); }
+.fam-iconbtn svg { width: 20px; height: 20px; }
+.fam-iconbtn--sm { width: 36px; height: 36px; }
+.fam-iconbtn--sm svg { width: 18px; height: 18px; }
+
+.fam-card__body { padding: 14px 16px; display: grid; gap: 12px; flex: 1; align-content: start; }
+.fam-card__p { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: center; }
+.fam-card__no1 { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0;
+  border-top: 1px dashed var(--line-strong); border-bottom: 1px dashed var(--line-strong); }
+.fam-card__no1-none { width: 44px; height: 44px; border-radius: 50%; border: 2px dashed var(--line-strong); }
+.fam-card__no1-t { min-width: 0; display: grid; }
+.fam-card__no1-t small { display: block; font-family: var(--font-label); font-weight: 700; font-size: 12.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--ink-2); }
+.fam-card__no1-t b { font-size: 19px; overflow-wrap: anywhere; }
+.fam-card__pl { display: grid; gap: 2px; justify-items: end; text-align: right; }
+.fam-card__pl small { font-size: 13.5px; font-weight: 500; color: var(--ink-2); }
+.fam-card__failed { margin: 0; padding: 10px 0; border-top: 1px dashed var(--line-strong); border-bottom: 1px dashed var(--line-strong); color: var(--ink-2); font-size: 15px; }
+
+.fam-next { display: grid; gap: 8px; justify-items: start; padding: 10px 12px; border-radius: 10px; background: var(--gold-100); border: 1.5px solid var(--gold-600); }
+.fam-next p { margin: 0; font-size: 14.5px; line-height: 1.4; }
+.fam-next__lab { font-family: var(--font-label); font-weight: 700; font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--gold-700); }
+.fam-next--wait { background: var(--surface-sunken); border-color: var(--line-strong); }
+
+.fam-linkbtn { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; margin: -10px 0; font: 600 15px var(--font-body); color: var(--link);
+  text-decoration: underline; text-underline-offset: 3px; }
+.fam-linkbtn svg { width: 18px; height: 18px; }
+
+.fam-card__foot { display: flex; gap: 14px; align-items: center; justify-content: space-between; padding: 10px 16px; border-top: 2px solid var(--ink); background: var(--surface-sunken); }
+
+/* skeletons while an athlete's values and results arrive */
+.fam-skel { display: block; border-radius: 8px; background: linear-gradient(90deg, var(--surface-sunken) 0%, var(--line) 50%, var(--surface-sunken) 100%);
+  background-size: 200% 100%; animation: fam-skel 1.4s ease-in-out infinite; }
+.fam-skel--patches { width: 178px; height: 30px; }
+.fam-skel--line { width: 120px; height: 22px; margin-top: 2px; }
+.fam-skel--next { height: 92px; border-radius: 10px; }
+@keyframes fam-skel { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .fam-skel { animation: none; } }
+
+/* the "Add another athlete" tile */
+.fam-addtile { display: grid; align-content: center; justify-items: center; gap: 6px; text-align: center; padding: 24px; border: 2px dashed var(--line-strong);
+  border-radius: 14px; background: transparent; color: var(--ink-2); min-height: 150px; font: inherit; cursor: pointer; width: 100%; }
+.fam-addtile:hover { background: rgba(20, 33, 61, .03); border-color: var(--ink-2); }
+.fam-addtile svg { width: 30px; height: 30px; color: var(--ink); }
+.fam-addtile b { font-family: var(--font-display); font-weight: 400; font-size: 20px; color: var(--ink); }
+.fam-addtile span { font-size: 14.5px; max-width: 260px; }
+
+/* ---------- one athlete: Profile ---------- */
+.fam-pgrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 20px; align-items: start; }
+.fam-pgrid__side { display: grid; gap: 0; align-content: start; min-width: 0; }
+@media (max-width: 1099.95px) { .fam-pgrid { grid-template-columns: minmax(0, 1fr); } }
+.fam-addquiet { display: flex; gap: 4px 8px; align-items: center; flex-wrap: wrap; margin: 14px 0 0; font-size: 15px; color: var(--ink-2); }
+.fam-addquiet .MuiButton-root, .fam-addquiet .MuiButton-root:hover { text-transform: none; letter-spacing: 0; font: 600 15px var(--font-body); color: var(--link); padding: 0 4px;
+  box-shadow: none; border-color: transparent; transform: none; }
+
+/* ---------- phone ---------- */
+.fam-phone { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; min-width: 0; }
+.fam-mrow { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.fam-mrow .fam-add { justify-items: end; }
+.fam-mh { font-family: var(--font-display); font-size: 21px; line-height: 1.12; overflow-wrap: anywhere; }
+.fam-mlist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+
+.fam-mcard { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; min-width: 0; }
+.fam-mcard__head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 10px; align-items: center; padding: 8px 6px 8px 10px;
+  border-top: 6px solid var(--kc); background: color-mix(in srgb, var(--kc) 8%, var(--surface)); }
+.fam-mcard__who { min-width: 0; }
+.fam-mcard h3 { font-family: var(--font-display); font-size: 20px; overflow-wrap: anywhere; }
+.fam-mcard__who p { margin: 1px 0 0; font-size: 13.5px; color: var(--ink-2); }
+/* The name's link covers the whole card: one tap target, one tab stop. The pencil sits above it. */
+.fam-mcard__open { color: inherit; text-decoration: none; }
+.vh-root .fam-mcard__open { color: inherit; }
+.fam-mcard__open::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 10px; }
+.fam-mcard__open:focus-visible { outline: none; }
+.fam-mcard:has(.fam-mcard__open:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
+.fam-mcard .fam-iconbtn { position: relative; z-index: 2; }
+.fam-shn { font-family: var(--font-num); font-size: 13px; color: var(--ink-2); white-space: nowrap; }
+.fam-shn b { font-size: 22px; color: var(--ink); }
+.fam-mcard__body { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; padding: 8px 10px; border-top: 1px dashed var(--line-strong); }
+.fam-mcard__body .vh-patches--sm { gap: 5px; }
+.fam-mcard__no1 { font-size: 14px; color: var(--ink-2); text-align: right; }
+.fam-mcard__no1 b { color: var(--ink); }
+.fam-mcard__nx { display: flex; gap: 8px; align-items: center; padding: 7px 10px; background: var(--gold-100); border-top: 1.5px solid var(--gold-600); font-size: 14px; }
+.fam-mcard__nx > span:not(.vh-badge) { flex: 1; min-width: 0; }
+.fam-mcard__nx svg { width: 16px; height: 16px; flex: none; }
+
+/* ---------- no athlete yet (until G4-C4's first-athlete page) ---------- */
+
+/* The shell's page area centres short pages vertically (MainLayout); Family starts at the top like the design. */
+.MuiContainer-root:has(> .vh-root.fam-page) { flex: 1 0 auto; }
+
+/* ---------- G4-C6: shared-sport hints (design .famhint, .fh-av, .fh-sp, .fh-go; _src/d_g4.py) ---------- */
+.fam-hints { display: grid; gap: 12px; margin-top: 18px; min-width: 0; }
+.fam-hints--phone { margin-top: 0; }
+.fam-hint { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 16px; border-radius: 12px; background: var(--gold-100);
+  border: 1.5px solid var(--gold-600); min-width: 0; }
+.fam-hint__t { flex: 1 1 230px; min-width: 0; }
+.fam-hint__t b { display: block; font-size: 16.5px; line-height: 1.3; overflow-wrap: anywhere; }
+.fam-hint__t p { margin: 1px 0 0; font-size: 14.5px; color: var(--ink-2); }
+.fam-hint__av { display: flex; }
+.fam-hint__av .vh-av + .vh-av { margin-left: -8px; }
+.fam-hint__sp { display: flex; gap: 4px; align-items: center; }
+.fam-hint__go { display: flex; gap: 6px 16px; flex-wrap: wrap; }
+.fam-hint__go .fam-linkbtn { font-size: 14.5px; }
+.fam-hints--phone .fam-hint { padding: 9px 12px; gap: 6px 10px; }
+.fam-hints--phone .fam-hint__t b { font-size: 15px; }
