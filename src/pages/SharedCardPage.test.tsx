@@ -4,7 +4,6 @@ import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import type { SharedAthleteResponse } from '../api/types';
 import { setCatalogue } from '../features/standings/__tests__/fixtures';
 import { useMeasuresStore } from '../stores/MeasuresStore';
 import { useSportCatalogStore } from '../stores/SportCatalogStore';

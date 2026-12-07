@@ -1,11 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-
 import { describe, expect, it } from 'vitest';
+
+import raw from '../staticwebapp.config.json?raw';
 
 // G6-C6: the shared page's headers. Static Web Apps applies route headers to the page; whether it does so for a
 // navigationFallback rewrite is checked on the first preview deploy (README open question 10).
-const config = JSON.parse(readFileSync(resolve(__dirname, '../staticwebapp.config.json'), 'utf8')) as {
+const config = JSON.parse(raw) as {
   navigationFallback: { rewrite: string; exclude: string[] };
   routes: { route: string; headers: Record<string, string> }[];
 };

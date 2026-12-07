@@ -86,7 +86,27 @@ interface BodyProps {
   setConfirmOff: (on: boolean) => void;
 }
 
-function ShareLinkBody({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyProps) {
+/**
+ * The state's main control takes focus each time the state changes (dialogs and sheets both: a modal's own focus trap
+ * would otherwise leave focus on the frame). `display: contents` keeps the wrapper out of the layout.
+ */
+function ShareLinkBody(props: BodyProps) {
+  const entry = useShareLink(props.athlete.id);
+  const root = useRef<HTMLDivElement>(null);
+  const stateKey = `${entry.status}-${entry.active}-${Boolean(entry.code)}-${props.confirmOff}`;
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const box = root.current;
+      // Focus already on a control of this state (the address after a blocked copy, say): leave it.
+      if (!box || (document.activeElement && box.contains(document.activeElement) && document.activeElement !== box)) return;
+      box.querySelector<HTMLElement>('[data-autofocus]')?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [stateKey]);
+  return <div ref={root} className="shl-state"><ShareLinkStates {...props} /></div>;
+}
+
+function ShareLinkStates({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyProps) {
   const entry = useShareLink(athlete.id);
   const name = athlete.name;
   const [busy, setBusy] = useState<'create' | 'replace' | 'revoke' | null>(null);
@@ -168,7 +188,7 @@ function ShareLinkBody({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyP
         <p className="shl-text" id="shl-off-text">{shareCopy.offText(t)}</p>
         {alert}
         <div className="shl-acts">
-          <Button variant="contained" color="secondary" autoFocus startIcon={<VhIcon name="cancel" />} disabled={busy !== null}
+          <Button variant="contained" color="secondary" data-autofocus startIcon={<VhIcon name="cancel" />} disabled={busy !== null}
             aria-describedby="shl-off-text" onClick={() => { void turnOff(); }}>
             {busy === 'revoke' ? shareCopy.working(t) : shareCopy.turnOff(t)}
           </Button>
@@ -185,7 +205,7 @@ function ShareLinkBody({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyP
         <p className="shl-note"><VhIcon name="shield" />{shareCopy.beforeNote(athlete.gender, t)}</p>
         {alert}
         <div className="shl-acts">
-          <Button variant="contained" autoFocus startIcon={<VhIcon name="link" />} disabled={busy !== null} onClick={() => { void make(false); }}>
+          <Button variant="contained" data-autofocus startIcon={<VhIcon name="link" />} disabled={busy !== null} onClick={() => { void make(false); }}>
             {busy === 'create' ? shareCopy.creating(t) : shareCopy.create(t)}
           </Button>
           <Button variant="text" disabled={busy !== null} onClick={onClose}>{shareCopy.notNow(t)}</Button>
@@ -204,7 +224,7 @@ function ShareLinkBody({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyP
           <div className="shl-addr">
             <input ref={input} className="shl-url" readOnly value={url} aria-label={shareCopy.address(t)} onFocus={(e) => e.currentTarget.select()}
               data-testid="share-url" />
-            <Button variant="contained" autoFocus startIcon={<VhIcon name="copy" />} onClick={() => { void copy(url); }}>{shareCopy.copy(t)}</Button>
+            <Button variant="contained" data-autofocus startIcon={<VhIcon name="copy" />} onClick={() => { void copy(url); }}>{shareCopy.copy(t)}</Button>
           </div>
           <p className="shl-note"><VhIcon name="eye" />{shareCopy.createdLine(name, date, t)}</p>
         </>
@@ -216,7 +236,7 @@ function ShareLinkBody({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyP
       {alert}
       <div className="shl-acts">
         {!url && (
-          <Button variant="contained" autoFocus startIcon={<VhIcon name="copy" />} disabled={busy !== null} onClick={() => { void make(true); }}>
+          <Button variant="contained" data-autofocus startIcon={<VhIcon name="copy" />} disabled={busy !== null} onClick={() => { void make(true); }}>
             {busy === 'replace' ? shareCopy.working(t) : shareCopy.copyNew(t)}
           </Button>
         )}

@@ -224,7 +224,7 @@ describe('the flow', () => {
     renderAction();
     const open = await screen.findByRole('button', { name: 'Share a read-only link for Leo' });
     await user.click(open);
-    await screen.findByRole('dialog');
+    await waitFor(() => expect(within(screen.getByRole('dialog')).getByRole('button', { name: 'Create link' })).toHaveFocus());
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
     expect(open).toHaveFocus();

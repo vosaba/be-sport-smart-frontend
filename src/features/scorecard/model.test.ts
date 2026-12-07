@@ -386,7 +386,7 @@ describe('the top 5 (B4 topSports)', () => {
 });
 
 describe('private boxes (G6-C6, the shared link)', () => {
-  const hidden = { ...LEO_LATEST, [MEASURE.weight]: { measure: MEASURE.weight, value: null, notation: null, measuredOn: null, source: 'Home' as const, hidden: true } };
+  const hidden: typeof LEO_LATEST = { ...LEO_LATEST, [MEASURE.weight]: { measure: MEASURE.weight, value: null, notation: null, measuredOn: null, source: 'Home' as const, hidden: true } };
   const leo = (latest = hidden) => buildScorecard({ measures: DESIGN_MEASURES, latest, athlete: LEO, results: results(), today: TODAY });
 
   it('a hidden value is a "private" box with no value, counted as filled', () => {

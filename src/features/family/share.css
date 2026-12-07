@@ -26,3 +26,4 @@
 .fam-share button.fam-share__btn { background: none; border: 0; padding: 0 6px; min-height: 44px; font: 600 15px var(--font-body); color: var(--link); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; border-radius: 6px; }
 .fam-share button.fam-share__btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
 .fam-mcard__share { position: relative; z-index: 2; display: flex; justify-content: flex-start; padding: 0 10px 4px; border-top: 1.5px solid var(--line); }
+.shl-state { display: contents; }
