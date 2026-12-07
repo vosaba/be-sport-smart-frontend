@@ -14,7 +14,7 @@ import { ErrorNotice } from '../../features/auth/ErrorNotice';
 import { looksLikeEmail } from '../../features/auth/maskEmail';
 import { signInWithProvider } from '../../features/auth/providers';
 import { usePending } from '../../features/auth/useAuthForm';
-import { useLeaveWhenSignedIn, useNext } from '../../features/auth/useAuthTarget';
+import { useIntent, useLeaveWhenSignedIn, useNext, wayInLink } from '../../features/auth/useAuthTarget';
 import { clearReturnTo } from '../../helpers/returnPath';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { routes } from '../../routes';
@@ -27,6 +27,7 @@ export function SignInForm(): React.JSX.Element {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const next = useNext();
+  const intent = useIntent();
   const guestCard = useGuestCardSummary();
   const { pending, run } = usePending();
   const [email, setEmail] = useState('');
@@ -61,7 +62,7 @@ export function SignInForm(): React.JSX.Element {
         return;
       }
       setLeaving(true);
-      const handled = await runAfterSignIn({ next, navigate });
+      const handled = await runAfterSignIn({ next, intent, navigate });
       if (!handled) navigate(next ?? routes.home, { replace: true });
     });
   };
@@ -71,7 +72,7 @@ export function SignInForm(): React.JSX.Element {
     attempt();
   };
 
-  const provider = (name: 'google' | 'github') => signInWithProvider(name, next);
+  const provider = (name: 'google' | 'github') => signInWithProvider(name, next, intent);
 
   let notice: React.ReactNode = null;
   if (failure) {
@@ -120,7 +121,7 @@ export function SignInForm(): React.JSX.Element {
       <ProviderButtons onProvider={provider} disabled={pending} />
       <p className="au-alt">
         {t('auth.signIn.newHere')}
-        <RouterLink className="au-lk vh-hit" to={routes.signUp + (next ? `?next=${encodeURIComponent(next)}` : '')}>{t('auth.signIn.create')}</RouterLink>
+        <RouterLink className="au-lk vh-hit" to={wayInLink(routes.signUp, next, intent)}>{t('auth.signIn.create')}</RouterLink>
       </p>
       <LegalLinks />
     </div>

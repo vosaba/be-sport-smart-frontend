@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { RETURN_TO_KEY } from '../../helpers/returnPath';
+import { IMPORT_CONTEXT_KEY } from '../guest/importContext';
 
 import { signInWithProvider } from './providers';
 
@@ -26,5 +27,11 @@ describe('signInWithProvider', () => {
     signInWithProvider('github', '//evil.com');
     expect(sessionStorage.getItem(RETURN_TO_KEY)).toBeNull();
     expect(String(assign.mock.calls[0][0])).toMatch(/provider=github$/);
+  });
+
+  it('keeps where the parent was going and why, for the guest-card import after the round trip (no name)', () => {
+    vi.stubGlobal('location', { assign: vi.fn() });
+    signInWithProvider('google', '/combine-day', 'combine-day');
+    expect(JSON.parse(sessionStorage.getItem(IMPORT_CONTEXT_KEY) as string)).toEqual({ next: '/combine-day', intent: 'combine-day' });
   });
 });

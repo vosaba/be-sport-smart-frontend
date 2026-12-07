@@ -116,6 +116,8 @@ test.describe('desktop, 1440', () => {
     await expect(page.getByTestId('growth-guest-keep')).toBeVisible()
     await shot(page, 'desk-1440-growth')
     await page.getByTestId('growth-guest-keep').getByRole('button', { name: 'Create free account' }).click()
+    // G6-C4: the account prompt says why before it goes on.
+    await page.getByRole('dialog', { name: 'Create a free account to see every growth number.' }).getByRole('button', { name: 'Create free account' }).click()
     await expect(page).toHaveURL(/\/sign-up\?next=%2Fgrowth&intent=growth$/)
   })
 

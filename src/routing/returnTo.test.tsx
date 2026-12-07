@@ -26,7 +26,7 @@ function openRoot(account: TestAccount) {
       <MemoryRouter initialEntries={['/']}>
         <AthleteSync />
         <Routes>
-          <Route path="/" element={<LandingRedirect />} />
+          <Route path="/" element={<LandingRedirect landing={<div data-testid="landing" />} />} />
           <Route path="*" element={<div />} />
         </Routes>
         <Probe />
@@ -75,7 +75,8 @@ describe('the landing redirect and bss.returnTo', () => {
   it('a guest on / keeps the usual landing and the key (it is not theirs to use)', async () => {
     sessionStorage.setItem(RETURN_TO_KEY, '/standings');
     openRoot('guest');
-    await waitFor(() => expect(at()).toBe('/scorecard'));
+    expect(await screen.findByTestId('landing')).toBeInTheDocument();
+    expect(at()).toBe('/');
     expect(sessionStorage.getItem(RETURN_TO_KEY)).toBe('/standings');
   });
 
