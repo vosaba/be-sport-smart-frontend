@@ -12,7 +12,8 @@ import MainRoutes from "./MainRoutes";
 
 import "../styles/global.css"
 
-const fullScreenPages: string[] = [routes.signIn, routes.signUp];
+// The way-in pages and the legal pages draw their own frame (G6-C2): no app shell.
+const fullScreenPages: string[] = [routes.signIn, routes.signUp, routes.forgotPassword, routes.terms, routes.privacy];
 
 // Development-only pages (/dev/components, the Varsity Heritage component demo). import.meta.env.DEV is false in
 // production builds, so the import below is dropped from the bundle.

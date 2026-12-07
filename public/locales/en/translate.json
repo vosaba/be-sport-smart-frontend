@@ -78,33 +78,117 @@
     }
   },
   "auth": {
-    "fields": {
-      "emailAddress": "Email address",
+    "actions": {
+      "signUp": "Sign up"
+    },
+    "common": {
+      "brand": "Be Sport Smart",
+      "home": "Home",
+      "homeLabel": "Home",
+      "email": "Email",
+      "emailPlaceholder": "you@example.com",
       "password": "Password",
-      "firstName": "First name",
-      "lastName": "Last name",
-      "validation": {
-        "emailAddress": "Email address is required",
-        "password": "Password is required",
-        "passwordMinLength": "Password must be at least 6 characters long",
-        "terms": "You must accept the terms and conditions"
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "or": "or",
+      "google": "Continue with Google",
+      "github": "Continue with GitHub",
+      "providers": "Or use an account you already have",
+      "terms": "Terms",
+      "privacy": "Privacy",
+      "legalLinks": "Terms and Privacy",
+      "placeholderTag": "placeholder text",
+      "backToSignIn": "Back to sign in",
+      "brandImageAlt": "A gym on tryout day",
+      "retry": "Retry",
+      "passwordRulesLabel": "Your password needs",
+      "errors": {
+        "emailRequired": "Type your email.",
+        "emailInvalid": "That email doesn’t look right.",
+        "passwordRequired": "Type your password.",
+        "tooManyTries": "Too many tries.",
+        "tooManyTriesWait": "Wait a minute and try again.",
+        "tooManyTriesIn_one": "Wait {{count}} minute and try again.",
+        "tooManyTriesIn_other": "Wait {{count}} minutes and try again.",
+        "offlineTitle": "You’re offline.",
+        "offlineText": "Nothing was sent.",
+        "serverTitle": "Something went wrong on our side.",
+        "serverText": "Try again in a moment."
       }
     },
-    "actions": {
-      "signUp": "Sign up",
-      "signIn": "Sign in",
-      "signInWithGithub": "Sign in with Github",
-      "signInWithGoogle": "Sign in with Google",
-      "dontHaveAccount": "Don't have an account?",
-      "alreadyHaveAccount": "Already have an account?",
-      "forgotPassword": "Forgot password?",
-      "iHaveRead": "I have read the <0>terms and conditions</0>"
+    "brand": {
+      "welcomeBack": "Welcome back to the gym.",
+      "welcome": "Welcome to the gym.",
+      "tag": "There’s a sport with your name on it.",
+      "savedHeading": "Nothing typed is lost.",
+      "saved": "Your card is saved for {{name}}.",
+      "savedMore": "Sign in or create an account and it becomes {{possessive}} card.",
+      "patches": "The five SMART patches"
     },
-    "welcomeTo": "Welcome to",
-    "accountCreated": "Account {{email}} created successfully!",
-    "errors": {
-      "signIn": "Sign in failed. Please try again later.",
-      "signUp": "Sign up failed. Please try again later."
+    "signIn": {
+      "title": "Sign in",
+      "submit": "Sign in",
+      "pending": "Signing in…",
+      "forgot": "Forgot password?",
+      "newHere": "New here?",
+      "create": "Create a free account",
+      "wrongPairTitle": "That email and password don’t match.",
+      "wrongPairText": "Try again or reset your password.",
+      "providerTitle": "Google or GitHub sign-in didn’t finish.",
+      "providerText": "Try again or use email.",
+      "expiredTitle": "You were signed out.",
+      "expiredText": "Sign in to carry on.",
+      "signedOut": "You’re signed out.",
+      "passwordCurrent": "Password"
+    },
+    "signUp": {
+      "title": "Create a free account",
+      "submit": "Create free account",
+      "pending": "Creating…",
+      "cardTitle": "Your card comes with you.",
+      "filled_one": "{{count}} box filled: {{list}}.",
+      "filled_other": "{{count}} boxes filled: {{list}}.",
+      "consent": "I agree to the <terms>Terms</terms> and the <privacy>Privacy notice</privacy>.",
+      "consentRequired": "Tick the box to agree.",
+      "passwordRules": "Your password needs every item in the list.",
+      "haveAccount": "Already have an account?",
+      "signIn": "Sign in",
+      "emailUsedTitle": "There’s already an account with this email.",
+      "emailUsedText": "<signIn>Sign in</signIn> or <reset>reset your password</reset>.",
+      "signInFailed": "Your account is made, but signing in didn’t work. Sign in to carry on.",
+      "rules": {
+        "length": "6 or more characters",
+        "upper": "A capital letter",
+        "lower": "A small letter",
+        "digit": "A number",
+        "symbol": "A symbol"
+      },
+      "ruleDone": "done"
+    },
+    "forgot": {
+      "title": "Forgot password",
+      "text": "Type the email of your account. We’ll send a link to set a new password.",
+      "send": "Send link",
+      "sending": "Sending…",
+      "sentTitle": "Check your email",
+      "sentText": "If there’s an account for <email>{{email}}</email>, a link is on its way. It works for 1 hour.",
+      "sendAgain": "Send again",
+      "sendAgainIn": "Send again in {{time}}",
+      "expiredTitle": "This link has expired or was already used.",
+      "expiredText": "Links work for 1 hour and only once.",
+      "newLink": "Send a new link"
+    },
+    "reset": {
+      "title": "Set a new password",
+      "newPassword": "New password",
+      "confirm": "Confirm",
+      "save": "Save password",
+      "saving": "Saving…",
+      "mismatch": "The two passwords don’t match.",
+      "confirmRequired": "Type the new password again.",
+      "doneTitle": "Password changed.",
+      "doneText": "Sign in with your new password. Other devices were signed out.",
+      "doneAction": "Sign in"
     }
   },
   "widgets": {
@@ -1144,6 +1228,37 @@
       "noScoresNoName": "Fill a few boxes on your scorecard to rank your sports.",
       "toScorecard": "Open {{name}}’s scorecard",
       "toScorecardNoName": "Open the scorecard"
+    }
+  },
+  "legal": {
+    "updatedOn": "Last updated {{date}}",
+    "PLACEHOLDER_updated": "1 December 2026",
+    "summaryTitle": "In plain words",
+    "fullTitle": "The full text",
+    "contact": "Questions:",
+    "PLACEHOLDER_contact": "privacy@besportsmart.example",
+    "signIn": "Sign in",
+    "logoTitle": "Home",
+    "terms": {
+      "title": "Terms",
+      "PLACEHOLDER_summary": [
+        "You use Be Sport Smart for your own children or children in your care.",
+        "The rankings are a guide for choosing sports to try, not medical or coaching advice.",
+        "Combine Day requests are free in version 1; we agree every date with you.",
+        "You can delete your account and every card at any time."
+      ],
+      "PLACEHOLDER_body": "Placeholder. The full terms text goes here once it is written and reviewed: sections, definitions and the legal basis."
+    },
+    "privacy": {
+      "title": "Privacy",
+      "PLACEHOLDER_summary": [
+        "A guest’s card stays on the device until an account is made.",
+        "We store a child’s first name or nickname, birth month and year, gender and the values you stamp.",
+        "Names never appear in web addresses, email subjects or shared links.",
+        "A shared link shows one athlete’s card, read only, and you can turn it off.",
+        "Download or delete everything from the Family page."
+      ],
+      "PLACEHOLDER_body": "Placeholder. The full privacy text goes here once it is written and reviewed: sections, definitions and the legal basis."
     }
   }
 }
