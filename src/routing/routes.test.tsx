@@ -51,7 +51,6 @@ function renderAt(path: string, account: TestAccount, state?: unknown) {
 
 const location = () => screen.getByTestId('location');
 const pathIs = (path: string) => waitFor(() => expect(location()).toHaveAttribute('data-path', path));
-const placeholder = (page: string) => waitFor(() => expect(screen.getByTestId('coming-soon')).toHaveAttribute('data-page', page));
 const store = () => useAthleteStore.getState();
 
 beforeEach(() => {

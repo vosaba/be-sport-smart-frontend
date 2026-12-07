@@ -24,17 +24,11 @@ import SportManagerPage from "../pages/SportManager";
 import { UnsubscribePage } from "../pages/UnsubscribePage";
 import { routes } from "../routes";
 import { AthleteSync } from "../routing/AthleteSync";
-import { ComingSoon } from "../routing/ComingSoon";
 import { DocumentTitle } from "../routing/DocumentTitle";
 import { AthletePage, EvaluationRedirect, FamilyWidePage, LandingRedirect } from "../routing/guards";
 
 import { SignInForm } from "./account/SignInForm";
 import { SignUpForm } from "./account/SignUpForm";
-
-// Routes for pages not built yet show a "Coming soon" placeholder in development builds only; production builds
-// answer them with the 404 page (01-base B3b item 4).
-const soon = (page: string, chunk: string, athletePage = false): ReactElement =>
-  import.meta.env.DEV ? <ComingSoon page={page} chunk={chunk} athletePage={athletePage} /> : <NotFoundPage />;
 
 /** /family: the Family page (G4-C5) for parents; a guest goes to sign in and comes back here (G6-C3). */
 const FamilyRoute: FC = (): ReactElement => (
