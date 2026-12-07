@@ -115,4 +115,4 @@
 .sd--page .sd-cell--profile .sd-note { max-width: 132px; text-align: right; }
 /* The actions stay at the foot of the screen, above the bottom tabs (p06 A phones). */
 .sd--page > .sd-acts--foot { position: sticky; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); z-index: 2; border-radius: 0; margin: 0 -12px; border-width: 2px 0 0; }
-.sd-acts--foot > * { flex: 1; }
+.sd-acts--foot > * { flex: 1 1 auto; min-width: 0; } /* two actions (Compare, Share) wrap rather than overflow at 375 */
