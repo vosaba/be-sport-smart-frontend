@@ -140,8 +140,8 @@ test.describe('seed parent, real API (read only)', () => {
       await expect(region.getByRole('heading', { level: 3, name: 'At Combine Day' })).toBeVisible()
       await expect(region.getByRole('link', { name: 'Request Combine Day' })).toHaveAttribute('href', '/combine-day')
     }
-    // The actions row stays hidden until C5 and C6 fill it.
-    await expect(region.getByTestId('sport-actions')).toHaveCount(0)
+    // The actions row: C6's "Share sport page" (C5 adds "Compare with…" beside it).
+    await expect(region.getByTestId('sport-actions').getByRole('button', { name: 'Share sport page' })).toHaveCount(1)
     expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
     await shot(page, 'app-1440-leo-volleyball')
     await shot(region, 'app-1440-leo-volleyball-panel')
