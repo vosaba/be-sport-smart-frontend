@@ -196,6 +196,12 @@ function PhoneView({ source, t }: { source: AthleteSource; t: Translate }) {
             {top.length > 0
               ? <SharedRows rows={top} name={name} colour={a.colour} openKeys={playedKeys} phone />
               : <p className="shr-note">{notRankedText(name, t)}</p>}
+            {groups.filter((g) => !top.some((r) => r.key === g.key)).map((g) => (
+              <div key={g.key} className="shr-pos">
+                <h2 className="shr-h2">{positionsHeading(sportName(g.key), t)}</h2>
+                <SharedRows rows={[g]} name={name} colour={a.colour} openKeys={new Set([g.key])} phone caption={positionsHeading(sportName(g.key), t)} />
+              </div>
+            ))}
             <PlaysLine source={source} t={t} />
           </div>
         ) : (

@@ -1,5 +1,5 @@
 /* G6-C6: the shared read-only page (p11 B). Built on the Scorecard's (.sc-*) and Standings' (.st-*) own styles. */
-.shr-page { min-height: 100vh; background: var(--page); color: var(--ink); --shell-phone-top: 59px; }
+.shr-page { min-height: 100vh; background: var(--page); color: var(--ink); --shell-phone-top: 0px; }
 .shr-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .shr-sp { flex: 1; }
 
@@ -53,3 +53,7 @@
   .shr-bar { padding: 6px 12px; gap: 10px; }
   .shr-state { padding: 28px 12px 48px; }
 }
+
+/* The design's lists carry no header row; the table keeps one for screen readers. */
+.shr-rest .st-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.shr-phone .shr-h2 { font-size: 20px; margin-top: 6px; }
