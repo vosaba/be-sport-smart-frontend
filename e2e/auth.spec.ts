@@ -148,7 +148,7 @@ for (const viewport of [DESK, PHONE]) {
       await offline(page, 'signIn')
       await page.getByRole('button', { name: 'Sign in', exact: true }).click()
       await expect(page.getByRole('alert')).toContainText('You’re offline. Nothing was sent.')
-      await expect(page.getByRole('button', { name: 'Retry' })).toBeVisible()
+      await expect(page.getByRole('alert').getByRole('button', { name: 'Retry' })).toBeVisible()
       await expect(page.getByLabel('Email')).not.toHaveValue('')
       await shot(page, 'sign-in-offline')
       await context.close()
@@ -231,7 +231,7 @@ for (const viewport of [DESK, PHONE]) {
 
       // The answer is 204 for any address, so this one is answered in the browser: nothing is queued for a seed address.
       await answer(page, 'requestPasswordReset', 204)
-      await page.getByRole('button', { name: 'Retry' }).click()
+      await page.getByRole('alert').getByRole('button', { name: 'Retry' }).click()
       await expect(page.getByRole('heading', { level: 1, name: 'Check your email' })).toBeFocused()
       await expect(page.getByText('d…@parker.test')).toBeVisible()
       await expect(page.getByRole('button', { name: 'Send again' })).toBeDisabled()
