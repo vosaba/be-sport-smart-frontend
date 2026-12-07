@@ -59,3 +59,13 @@ export type ChannelPreferencesDto = S['ChannelPreferencesDto'];
 export type UpdateNotificationPreferencesRequest = S['UpdateNotificationPreferencesRequest'];
 export type UnsubscribeEmailRequest = S['UnsubscribeEmailRequest'];
 export type UnsubscribeEmailResponse = S['UnsubscribeEmailResponse'];
+
+// Combine Day, parent side (G5-C5 requests, G5-C7 results; G5-C8's page).
+export type CombineDayRequestDto = S['CombineDayRequestDto'];
+export type CombineDayTicketDto = S['CombineDayTicketDto'];
+export type CombineDayTicketResultsDto = S['CombineDayTicketResultsDto'];
+export type CombineDayResultValueDto = S['CombineDayResultValueDto'];
+export type GetCombineDayRequestsResponse = S['GetCombineDayRequestsResponse'];
+export type CreateCombineDayRequestRequest = S['CreateCombineDayRequestRequest'];
+export type AskCombineDayRescheduleRequest = S['AskCombineDayRescheduleRequest'];
+export type CancelCombineDayTicketsRequest = S['CancelCombineDayTicketsRequest'];

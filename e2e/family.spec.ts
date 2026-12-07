@@ -145,12 +145,12 @@ test.describe('seed parent (Dana), read only', () => {
     await expect(card(page, 'Mia').getByText('11 · Girl · born August 2015')).toBeVisible()
     await expect(card(page, 'Ava').getByText('9 · Girl · born January 2017')).toBeVisible()
 
-    // Next steps: Ava has home boxes left; Leo and Mia request Combine Day (G5's status is a stub: never "Requested").
+    // Next steps: Ava has home boxes left; Leo requests Combine Day; Mia's request is open in the seed (G5-C8).
     await expect(card(page, 'Ava').getByText('5 home boxes left, 1 “not sure”. About ten minutes with a tape measure.', { exact: false })).toBeVisible()
     await expect(card(page, 'Ava').getByRole('button', { name: 'Open Ava’s scorecard' })).toBeVisible()
-    for (const who of ['Leo', 'Mia']) {
-      await expect(card(page, who).getByRole('link', { name: 'Request Combine Day' })).toHaveAttribute('href', `/combine-day?a=${byName[who].athlete.id}`)
-    }
+    await expect(card(page, 'Leo').getByRole('link', { name: 'Request Combine Day' })).toHaveAttribute('href', `/combine-day?a=${byName.Leo.athlete.id}`)
+    await expect(card(page, 'Mia').getByText(/Combine Day requested/)).toBeVisible()
+    await expect(card(page, 'Mia').getByRole('link', { name: 'Request Combine Day' })).toHaveCount(0)
     const text = await page.locator('main, #root').first().innerText()
     expect(text).not.toMatch(/ahead of|better than|behind|best in the family|\bvs\b/i)
     expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)

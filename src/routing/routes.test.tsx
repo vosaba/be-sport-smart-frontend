@@ -33,6 +33,7 @@ const api = (overrides: Record<string, CommandHandler> = {}) => mockCommands({
   'athletes/getAthletes': () => athletesResponse(),
   'athletes/getAthleteValues': (b) => valuesResponse(b.athleteId as string),
   'athletes/evaluateAthlete': (b) => evaluationResponse(b.athleteId as string),
+  'combineDay/getCombineDayRequests': () => ({ requests: [] }),
   ...overrides,
 });
 
@@ -133,7 +134,7 @@ describe('routes and redirects', () => {
   });
 
   it.each([
-    ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'],
+    ['/sports/volleyball', 'SportPage'],
     ['/shared/AbC123', 'SharedCard'],
     ['/admin/combine-day', 'CombineDayAdmin'],
   ])('%s shows its development placeholder (%s)', async (path, page) => {
@@ -181,10 +182,10 @@ describe('routes and redirects', () => {
     },
   );
 
-  it('/combine-day keeps a parent without athletes (G5 draws "No athlete yet")', async () => {
+  it('/combine-day keeps a parent without athletes and draws "Add your first athlete first" (G5-C8)', async () => {
     api({ 'athletes/getAthletes': () => athletesResponse([]) });
     renderAt('/combine-day', 'parent');
-    await placeholder('CombineDay');
+    expect(await screen.findByRole('heading', { name: 'Add your first athlete first.' })).toBeInTheDocument();
     await waitFor(() => expect(store().status).toBe('ready'));
     expect(location()).toHaveAttribute('data-path', '/combine-day');
   });
@@ -293,7 +294,7 @@ describe('?a= on family-wide pages', () => {
   it('router state requestFor from a link reaches the page as is', async () => {
     api();
     renderAt('/combine-day', 'parent', { requestFor: 'ava-id' });
-    await placeholder('CombineDay');
+    expect(await screen.findByRole('heading', { level: 1, name: /Combine Day/ })).toBeInTheDocument();
     expect(location()).toHaveAttribute('data-preselected', 'ava-id');
   });
 });

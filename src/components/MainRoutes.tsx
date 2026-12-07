@@ -1,6 +1,8 @@
 import { FC, ReactElement } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
+import { CombineDayPage } from "../features/combine-day/CombineDayPage";
+import { CombineDaySync } from "../features/combine-day/CombineDaySync";
 import { FamilyPage } from "../features/family/FamilyPage";
 import { GrowthPage } from "../features/growth/GrowthPage";
 import { signInPath } from "../features/guest/guestLinks";
@@ -39,6 +41,7 @@ const MainRoutes: FC = (): ReactElement => {
   return (
     <>
       <AthleteSync />
+      <CombineDaySync />
       <PendingStampsSync />
       <DocumentTitle />
       <Routes>
@@ -55,7 +58,7 @@ const MainRoutes: FC = (): ReactElement => {
 
         {/* Family-wide pages. */}
         <Route path={routes.family} element={<FamilyWidePage needsAthletes><FamilyRoute /></FamilyWidePage>} />
-        <Route path={routes.combineDay} element={<FamilyWidePage>{soon("CombineDay", "G5")}</FamilyWidePage>} />
+        <Route path={routes.combineDay} element={<FamilyWidePage><CombineDayPage /></FamilyWidePage>} />
 
         {/* Public pages. */}
         <Route path={routes.sport} element={soon("SportPage", "G2")} />

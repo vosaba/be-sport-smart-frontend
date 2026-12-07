@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 
 import type { AthleteView } from '../../domain/athlete';
 import type { FamilyResults } from '../../stores/athleteSource';
+import { FamilyCombineDaySection } from '../combine-day/FamilyCombineDaySection';
 
 import { AccountSection } from './account/AccountSection';
 
@@ -23,10 +24,9 @@ export interface SharedSportHintsProps {
  */
 export { SharedSportHints } from './SharedSportHint';
 
-/** G5: the "Combine Day requests" section (`FamilyCombineDaySection`), after the hints. */
-export function FamilyCombineDaySlot(props: { layout: FamilyLayout }): ReactNode {
-  void props;
-  return null;
+/** G5-C8: the "Combine Day requests" section (`FamilyCombineDaySection`), after the hints; nothing without a request. */
+export function FamilyCombineDaySlot({ layout }: { layout: FamilyLayout }): ReactNode {
+  return <FamilyCombineDaySection layout={layout} />;
 }
 
 /**

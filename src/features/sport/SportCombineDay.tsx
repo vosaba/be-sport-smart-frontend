@@ -51,7 +51,7 @@ export function SportCombineDay({ block, combineDay = NO_COMBINE_DAY, athleteId,
       act = <><Badge kind="booked">{sdText('askedToMoveBadge', t)}</Badge><span>{sdText('askedToMove', t)}</span>{view}</>;
       break;
     case 'booked': {
-      const when = bookedText(combineDay.scheduledOn, combineDay.startsAt, combineDay.placeName, t);
+      const when = bookedText(combineDay.scheduledOn, combineDay.startTime ?? combineDay.startsAt, combineDay.placeName, t);
       act = <><Badge kind="booked">{sdText('bookedBadge', t)}</Badge>{when && <span>{when}</span>}{view}</>;
       break;
     }

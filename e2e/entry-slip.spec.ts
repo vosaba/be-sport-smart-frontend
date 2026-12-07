@@ -245,6 +245,8 @@ test.describe('seed parent, real API', () => {
   })
 
   test('the facility slip: no input, Combine Day; 1440 and 375', async ({ page }) => {
+    // Mia's seeded request is real now (G5-C8): the "none" look is forced with the dev override, as before.
+    await page.addInitScript(([key, value]) => localStorage.setItem(key, value), [DEV_STATUS_KEY, JSON.stringify({ state: 'none' })])
     await open(page, 'Mia')
     await page.getByRole('button', { name: 'Shuttle run, measured at a facility' }).click()
     const s = slip(page, 'Entry slip: Mia, Shuttle run')
