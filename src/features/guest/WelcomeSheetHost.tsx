@@ -9,6 +9,7 @@ import { routes } from '../../routes';
 import { useGuestCardStore } from '../../stores/GuestCardStore';
 import { useMeasuresStore } from '../../stores/MeasuresStore';
 import { PHONE_QUERY } from '../shell/useShell';
+import { useSessionExpiryStore } from '../states/sessionExpiry';
 
 import { closeWelcomeSheet, useWelcomeStore } from './welcomeStore';
 
@@ -31,7 +32,9 @@ export function WelcomeSheetHost() {
   const today = useMemo(() => now(), []);
 
   const guest = account === 'guest';
-  const first = guest && !welcomeSeen && pathname === routes.scorecard;
+  // A parent whose session just ran out sees the "signed out" strip, not a sheet asking who the card is for.
+  const expired = useSessionExpiryStore((s) => s.open);
+  const first = guest && !welcomeSeen && !expired && pathname === routes.scorecard;
   const open = guest && (asked || first);
 
   // A guest who signs in while the sheet is open leaves nothing open behind.

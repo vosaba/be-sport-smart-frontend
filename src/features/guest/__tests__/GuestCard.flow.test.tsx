@@ -14,6 +14,7 @@ import { evaluateComputationsHandler, resetGuest } from '../../../test/guestFixt
 import i18nForTests from '../../../test/i18nForTests';
 import { setAccount } from '../../../test/sessions';
 import { AppShell } from '../../shell/AppShell';
+import { closeSessionExpired, useSessionExpiryStore } from '../../states/sessionExpiry';
 import { closeAccountPrompt } from '../accountPrompt';
 import { closeWelcomeSheet } from '../welcomeStore';
 
@@ -125,6 +126,17 @@ describe('the welcome sheet', () => {
     await user.keyboard('{Escape}');
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Who are you measuring?' })).toBeNull());
     expect(useGuestCardStore.getState().welcomeSeen).toBe(true);
+  });
+
+  it('a parent whose session just ran out (the signed-out strip is up) is not asked who the card is for', async () => {
+    useSessionExpiryStore.setState({ open: true, next: '/scorecard' });
+    try {
+      renderAt('/scorecard');
+      await screen.findByRole('heading', { level: 1, name: 'Your tryout scorecard' });
+      expect(screen.queryByRole('dialog', { name: 'Who are you measuring?' })).toBeNull();
+    } finally {
+      closeSessionExpired();
+    }
   });
 
   it('on a phone it is a bottom sheet with the same answers', async () => {
