@@ -4,10 +4,10 @@ import { expect, type Page, test } from '@playwright/test'
 // Vite's dev server is a development build, so routes for pages not built yet show their "Coming soon" placeholder.
 
 const PLACEHOLDERS: [string, string][] = [
-  ['/sports/volleyball', 'SportPage'], ['/shared/AbC123', 'SharedCard'],
+  ['/shared/AbC123', 'SharedCard'],
 ]
 
-const ALL_ROUTES = ['/', '/scorecard', '/standings', '/standings/volleyball', '/sign-in', '/sign-up', '/forgot-password', '/terms', '/privacy', '/sport-score-data', '/no-such-page', '/growth', '/family', '/combine-day', ...PLACEHOLDERS.map(([p]) => p)]
+const ALL_ROUTES = ['/', '/scorecard', '/standings', '/standings/volleyball', '/sign-in', '/sign-up', '/forgot-password', '/terms', '/privacy', '/sport-score-data', '/no-such-page', '/growth', '/family', '/combine-day', '/sports/volleyball', ...PLACEHOLDERS.map(([p]) => p)]
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = []

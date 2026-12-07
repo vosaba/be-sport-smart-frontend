@@ -5,7 +5,7 @@
 .sd-share__note .vh-ico { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--green-600); }
 .sd-share__note span { min-width: 0; overflow-wrap: anywhere; }
 
-.sd-share-dlg .MuiDialog-paper { background: var(--surface); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 6px 0 rgba(20, 33, 61, .16); width: min(480px, calc(100% - 24px)); margin: 12px; }
+.sd-share-dlg .MuiDialog-paper { background: var(--surface); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 6px 0 rgba(20, 33, 61, .16); width: min(560px, calc(100% - 24px)); margin: 12px; }
 .sd-share { display: grid; gap: 10px; padding: 16px 18px 18px; color: var(--ink); min-width: 0; }
 .sd-share--sheet { padding: 4px 0 12px; }
 .sd-share__h { display: flex; align-items: flex-start; gap: 10px; }
