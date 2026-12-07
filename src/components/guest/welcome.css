@@ -1,0 +1,20 @@
+/* G6-C3: the welcome sheet. From the design's .adlg.sd (p12 option A, state 2), .msheet.xs and .wl-note
+   (redesign/03-varsity-heritage-individual-layouts/assets/layouts-g56.css). The fields are the athlete form's (af-). */
+.MuiDialog-paper.wl-dlg { width: 500px; max-width: calc(100% - 32px); margin: 16px; background: var(--page); border: 2px solid var(--ink); border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(12, 21, 40, .45); overflow: hidden; color: var(--ink); }
+.vh-root.wl-scope { background: transparent; background-image: none; display: flex; flex-direction: column; min-height: 0; }
+.wl-form { display: flex; flex-direction: column; min-height: 0; }
+.wl-head { position: relative; display: flex; align-items: center; gap: 12px; padding: 18px 8px 12px 22px; background: var(--surface); border-bottom: 2px solid var(--ink); }
+.wl-kline { position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--navy-900); }
+.wl-head h2 { font-family: var(--font-display); font-size: 22px; margin-right: auto; line-height: 1.15; }
+.wl-close { width: 44px; height: 44px; border-radius: 50%; border: 2px solid transparent; background: transparent; display: grid; place-items: center; color: var(--ink); cursor: pointer; }
+.wl-close:hover { background: rgba(20, 33, 61, .06); }
+.wl-body { padding: 18px 22px 8px; overflow-y: auto; }
+.wl-fields { gap: 16px; }
+.wl-note { display: flex; gap: 9px; align-items: flex-start; margin: 0; font-size: 14.5px; line-height: 1.4; color: var(--ink-2); }
+.wl-note .vh-ico { flex: none; margin-top: 2px; }
+.wl-foot { display: flex; gap: 12px; align-items: center; padding: 12px 22px 16px; flex-wrap: wrap; }
+.wl-sp { flex: 1; }
+.wl-skipnote { font-size: 13.5px; color: var(--ink-2); }
+.wl-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding-top: 6px; }
+.vh-sheet__body .wl-form { padding-bottom: 6px; }

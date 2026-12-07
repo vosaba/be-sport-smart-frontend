@@ -33,6 +33,13 @@ export const extraAthletes = (n: number): AthleteSummaryDto[] =>
 const json = (body: unknown) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
 
 export async function mockAccount(page: Page, account: MockAccount): Promise<void> {
+  // A guest's first visit opens the welcome sheet (G6-C3), a modal; these tests are about the shell, so it was answered before.
+  if (account.kind === 'guest') {
+    await page.addInitScript(() => {
+      const stored = JSON.parse(localStorage.getItem('bss.guestCard.v1') ?? '{"state":{},"version":1}')
+      localStorage.setItem('bss.guestCard.v1', JSON.stringify({ ...stored, state: { ...stored.state, welcomeSeen: true } }))
+    })
+  }
   if (account.kind === 'parent' && account.selected) {
     const selected = account.selected
     await page.addInitScript(([key, id]) => { if (!localStorage.getItem(key)) localStorage.setItem(key, id) },
@@ -48,10 +55,14 @@ export async function mockAccount(page: Page, account: MockAccount): Promise<voi
   await page.route('**/api/v1/identity/getAccount', (route) => account.kind === 'guest'
     ? route.fulfill({ status: 401, body: '' })
     : route.fulfill(json({ email: EMAIL, displayName: 'Dana Parker', hasPassword: true, isAdmin: account.kind === 'staff' || (account.kind === 'parent' && !!account.admin) })))
+  // Sport score data (today's admin page) lists no sports here: the page only needs to open. Every admin call it makes
+  // is answered here, because an unanswered one reaches the real API without a session, gets 401, and G6-C7's
+  // session-expired handling then signs the mocked account out.
+  if (account.kind === 'staff' || (account.kind === 'parent' && account.admin)) {
+    await page.route('**/api/v1/core/admin/sportManager/**', (route) => route.fulfill(json([])))
+  }
   if (account.kind !== 'parent') {
     await page.route('**/api/v1/athletes/**', (route) => route.fulfill({ status: 403, body: '' }))
-    // Sport score data (today's admin page) lists no sports here: the page only needs to open.
-    if (account.kind === 'staff') await page.route('**/api/v1/core/admin/sportManager/getSports', (route) => route.fulfill(json([])))
     return
   }
   await page.route('**/api/v1/athletes/getAthletes', (route) => {

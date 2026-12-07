@@ -45,14 +45,15 @@ export function GrowthNumbers({ data, variant, text, t }: GrowthNumbersProps) {
   const unit = (u: string) => <small>{u}</small>;
 
   const about = aboutCm(data.metrics.heightAt18);
+  const sampleHero = !!data.sample?.heightAt18;
   const hero = (
-    <Num hero testId="growth-height-at-18" label={text('heightAt18')} tag={estimate}
-      value={!noHeight && about !== null ? <><span className="gr-num__ab">{text('about')}</span>{about}{unit(text('cm'))}</> : DASH}
-      note={noHeight ? text('needsHeight') : about === null ? text('notYet') : undefined} />
+    <Num hero testId="growth-height-at-18" label={text('heightAt18')} sample={sampleHero} tag={sampleHero ? <Tag>{text('sample')}</Tag> : estimate}
+      value={(!noHeight || sampleHero) && about !== null ? <><span className="gr-num__ab">{text('about')}</span>{about}{unit(text('cm'))}</> : DASH}
+      note={sampleHero ? text('sampleNote') : noHeight ? text('needsHeight') : about === null ? text('notYet') : undefined} />
   );
 
   const sampleVelocity = !!data.sample?.velocity;
-  const velocityValue = !noHeight && data.velocity !== null
+  const velocityValue = (!noHeight || sampleVelocity) && data.velocity !== null
     ? <>{oneDp(data.velocity)}{unit(text(phone ? 'cmPerYearShort' : 'cmPerYear'))}</>
     : DASH;
   const velocityNote = sampleVelocity

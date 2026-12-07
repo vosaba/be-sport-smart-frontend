@@ -72,7 +72,31 @@ export function toSportCatalogue(dto: SportCatalogDto): SportCatalogue {
   return { total: dto.total > 0 ? dto.total : sports.length, sports, profilesReady: dto.profilesReady === true };
 }
 
+/** One formula result: a number, or null for "NaN" and anything else that is not a finite number. */
+export interface ComputationResult {
+  name: string;
+  result: number | null;
+}
+
+const toResultNumber = (value: unknown): number | null => {
+  const n = typeof value === 'string' && value.trim() !== '' ? Number(value) : value;
+  return typeof n === 'number' && Number.isFinite(n) ? n : null;
+};
+
 export const coreApi = {
+  /**
+   * EvaluateComputations: the stateless evaluation (no sign-in). A guest card sends its values here; the answer
+   * lists only the computations a guest may see (a metric whose availability is User comes back missing).
+   */
+  async evaluateComputations(type: 'Sport' | 'Metric', measureValues: Record<string, string>, names?: string[]): Promise<ComputationResult[]> {
+    try {
+      const list = await command<{ name?: string | null; result?: unknown }[]>('core/evaluateComputations', { type, names: names ?? [], measureValues });
+      return (list ?? []).filter((r) => !!r.name).map((r) => ({ name: r.name as string, result: toResultNumber(r.result) }));
+    } catch (error) {
+      throw toSaveError(error);
+    }
+  },
+
   async getAvailableMeasures(request: GetAvailableMeasuresRequest = { includeFacility: true }): Promise<Measure[]> {
     try {
       const measures = await command<AvailableMeasureDto[]>('core/getAvailableMeasures', request);

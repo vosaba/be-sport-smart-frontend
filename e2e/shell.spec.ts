@@ -127,7 +127,10 @@ test.describe('desktop, 1440', () => {
     await open(page, { kind: 'guest' }, '/scorecard')
     await expect(page.getByRole('link', { name: 'Sign in' })).toBeVisible()
     await expect(page.getByRole('link', { name: 'Create free account' })).toBeVisible()
-    await expect(page.getByRole('navigation')).toHaveCount(0)
+    // G6-C3: a guest has the product tabs (no athlete tabs, no bell) and Sign in comes back to this page.
+    await expect(page.getByRole('navigation', { name: 'Product' })).toBeVisible()
+    await expect(page.getByRole('navigation', { name: 'Athletes and family' })).toHaveCount(0)
+    await expect(page.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in?next=%2Fscorecard')
     await shot(page, 'desk-1440-guest')
   })
 
@@ -261,7 +264,7 @@ test.describe('phone, 375', () => {
     await expect(page.getByText('Now showing Leo')).toBeVisible()
   })
 
-  test('no athlete, guest, staff: no bottom tabs, nothing sideways', async ({ page }) => {
+  test('no athlete, guest, staff: no bottom tabs (a guest has them, with Sign in), nothing sideways', async ({ page }) => {
     for (const [account, path, name] of [
       [{ kind: 'parent', athletes: [] }, '/family', 'phone-375-no-athlete'],
       [{ kind: 'guest' }, '/scorecard', 'phone-375-guest'],
@@ -271,7 +274,7 @@ test.describe('phone, 375', () => {
       await open(page, account, path, PHONE)
       await expect(page.getByRole('banner')).toBeVisible()
       await page.waitForLoadState('networkidle')
-      await expect(page.locator('.shell-tabbar')).toHaveCount(0)
+      await expect(page.locator('.shell-tabbar')).toHaveCount(account.kind === 'guest' ? 1 : 0)
       expect(await sidewaysScroll(page), name).toBe(0)
       await shot(page, name)
     }

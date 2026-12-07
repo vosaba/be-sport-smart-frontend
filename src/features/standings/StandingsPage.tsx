@@ -1,6 +1,5 @@
 import Button from '@mui/material/Button';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useSnackbar } from 'notistack';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router-dom';
 
@@ -10,6 +9,7 @@ import type { Translate } from '../../domain/translate';
 import { useSportName } from '../../hooks/useSportName';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { paths, routes } from '../../routes';
+import { announceServerError, clearServerError } from '../../stores/ConnectionStore';
 import type { RankTier } from '../../theme/vh/tokens';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
 import { openEdit } from '../family/athletes/athleteEditorStore';
@@ -33,13 +33,28 @@ export const COMPACT_TABLE_QUERY = '(max-width: 899.95px)';
 /** From this width C4's panel sits beside the list, in a 452 px column (README architect decision 3). */
 export const PANEL_BESIDE_QUERY = '(min-width: 1360px)';
 
+/**
+ * Where the sport detail sits (README architect decision 3): beside the list from 1360 px, over the list from 600 px,
+ * and on phones a full page in place of the list (only while a sport is in the address).
+ */
+export type StandingsPanelMode = 'beside' | 'over' | 'page';
+
+export interface StandingsPanelContext {
+  data: StandingsData;
+  /** The sport in the address; null on /standings. */
+  entry: CatalogueEntry | null;
+  /** mode === 'beside'. */
+  beside: boolean;
+  mode: StandingsPanelMode;
+}
+
 /** What C4 and C5 plug into the page. */
 export interface StandingsSlots {
   /**
    * C4: the sport detail for the sport in the address (or, beside the list, the No. 1 sport). Drawn in the right column
    * from 1360 px; below that C4 decides (over the list, or a full page on phones). Null: the list takes the width.
    */
-  panel?: (ctx: { data: StandingsData; entry: CatalogueEntry | null; beside: boolean }) => ReactNode;
+  panel?: (ctx: StandingsPanelContext) => ReactNode;
   /** C5: the compare tick box per sport row. */
   lead?: StandingsRowLead;
   /** C5: the note at the end of the chip row ("Tick 2 or 3 sports to compare them."). */
@@ -121,7 +136,6 @@ export function StandingsView({ data, entry, onSportPage, panel, lead, filtersEx
   const compact = useMediaQuery(COMPACT_TABLE_QUERY, { noSsr: true });
   const beside = useMediaQuery(PANEL_BESIDE_QUERY, { noSsr: true });
   const navigate = useNavigate();
-  const { enqueueSnackbar, closeSnackbar } = useSnackbar();
 
   const { athlete, rows, total, status, ranking, boxes, source, retry } = data;
   const name = athlete?.name ?? null;
@@ -163,31 +177,30 @@ export function StandingsView({ data, entry, onSportPage, panel, lead, filtersEx
   // C4's rule for addresses: push from /standings, replace between sports, so Back returns to /standings.
   const openSport = useCallback((slug: string) => navigate(paths.standingsSport(slug), { replace: onSportPage }), [navigate, onSportPage]);
 
-  // An update failed but earlier results are still drawn: keep them and offer Retry in a toast.
+  // An update failed but earlier results are still drawn: keep them and say so in the announcer strip, with Retry
+  // (G6-C7, p14 B). The strip takes the line back when the update works or the page goes away.
   const failedWithRows = status === 'error' && rows.length > 0;
   const retryRef = useRef(retry);
   retryRef.current = retry;
+  const serverError = ts('states.serverError.standings');
+  const keptLast = ts('states.serverError.keptLast');
   useEffect(() => {
     if (!failedWithRows) return;
-    const key = enqueueSnackbar(copy.toast, {
-      variant: 'error',
-      preventDuplicate: true,
-      persist: true,
-      action: (id) => (
-        <Button size="small" color="inherit" onClick={() => { closeSnackbar(id); retryRef.current(); }}>{copy.toastRetry}</Button>
-      ),
-    });
-    return () => { closeSnackbar(key); };
-  }, [failedWithRows, copy.toast, copy.toastRetry, enqueueSnackbar, closeSnackbar]);
+    announceServerError({ source: 'standings', lead: serverError, rest: keptLast, retry: () => retryRef.current() });
+    return () => clearServerError('standings');
+  }, [failedWithRows, serverError, keptLast]);
 
   // Opening /standings/<slug> brings its row into view.
-  const selectedSlug = entry?.sport.slug ?? null;
+  const addressSlug = entry?.sport.slug ?? null;
   const listRef = useRef<HTMLDivElement>(null);
   const hasRows = views.length > 0;
   useEffect(() => {
-    if (!selectedSlug || !hasRows) return;
-    listRef.current?.querySelector(`[data-slug="${selectedSlug}"]`)?.scrollIntoView?.({ block: 'nearest' });
-  }, [selectedSlug, hasRows]);
+    if (!addressSlug || !hasRows) return;
+    listRef.current?.querySelector(`[data-slug="${addressSlug}"]`)?.scrollIntoView?.({ block: 'nearest' });
+  }, [addressSlug, hasRows]);
+  // Beside the list, /standings shows the No. 1 sport in the panel (C4): its row is drawn as the open one.
+  const mode: StandingsPanelMode = phone ? 'page' : beside ? 'beside' : 'over';
+  const selectedSlug = addressSlug ?? (panel && mode === 'beside' && ranking === 'ranked' ? rows[0]?.slug ?? null : null);
 
   const editProfile = source.kind === 'signedIn' && source.athleteId ? () => { void openEdit(source.athleteId as string); } : undefined;
 
@@ -232,7 +245,11 @@ export function StandingsView({ data, entry, onSportPage, panel, lead, filtersEx
     );
   }
 
-  const aside = panel?.({ data, entry, beside }) ?? null;
+  // Phones: a sport in the address is a full page in place of the list (C4), with its own way back.
+  if (mode === 'page' && entry && panel) {
+    return <div className="st-pad st-pad--phone">{panel({ data, entry, beside: false, mode })}</div>;
+  }
+  const aside = panel?.({ data, entry, beside, mode }) ?? null;
   return (
     <div className={phone ? 'st-pad st-pad--phone' : 'st-pad'}>
       <StandingsHeader name={name} total={total} sharpness={data.sharpness} boxes={boxes} phone={phone} t={t} />

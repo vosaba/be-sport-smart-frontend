@@ -1,5 +1,6 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useCallback, useEffect, useId, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 
 import { now } from '../../../domain/clock';
@@ -107,8 +108,9 @@ export function AccountSection({ layout }: { layout: AccountLayout }) {
 
   const deleted = () => {
     setDialog(null);
+    // Home first, committed before the session ends: a guest on /family is sent to sign in (G6-C3), not to the start page.
+    flushSync(() => navigate(routes.home));
     forgetDeletedAccount();
-    navigate(routes.home);
     showEditorToast(k('delete.done'));
   };
   const signInAgain = () => {

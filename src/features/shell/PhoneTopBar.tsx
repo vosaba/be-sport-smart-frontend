@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Link as RouterLink, useNavigate } from 'react-router-dom';
 
-import { AthleteAvatar, AthleteAvatarButton, athleteColourStyle, VhIcon } from '../../components/vh';
+import { AthleteAvatar, AthleteAvatarButton, athleteColourStyle, Tag, VhIcon } from '../../components/vh';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { routes } from '../../routes';
 
 import { AdminMenu } from './AdminMenu';
-import { GuestActions, SignOutGroup } from './AppBar';
+import { SignOutGroup } from './AppBar';
 import { AthleteSwitchSheet } from './AthleteSwitchSheet';
 import { Bell, type BellNotifications } from './Bell';
 import { ShellLogo } from './ShellLogo';
@@ -85,6 +85,7 @@ export interface PhoneTopBarProps {
 
 /** Phone (below 600 px): crest, the athlete chips, bell; the variants' actions at the end. */
 export function PhoneTopBar({ shell, notifications }: PhoneTopBarProps) {
+  const { t } = useStaticTranslation();
   const { variant, home } = shell;
   const parent = variant === 'loading' || variant === 'error' || variant === 'one' || variant === 'many';
   return (
@@ -92,9 +93,14 @@ export function PhoneTopBar({ shell, notifications }: PhoneTopBarProps) {
       <ShellLogo to={home.to} title={home.title} mark />
       {(variant === 'loading' || variant === 'one' || variant === 'many') && <Chips shell={shell} />}
       {variant === 'staff' && <StaffLinks pathname={shell.pathname} />}
+      {shell.guestCard && (
+        <b className="shell-mtitle">
+          {shell.guestCard.name ? t('guest.nav.cardOf', { name: shell.guestCard.name }) : t('guest.nav.yourCard')}
+        </b>
+      )}
       <span className="shell-sp" />
       <div className="shell-end">
-        {variant === 'guest' && <GuestActions />}
+        {variant === 'guest' && <Tag className="shell-gtag">{t('guest.nav.guestTag')}</Tag>}
         {variant === 'staff' && <SignOutGroup email={shell.email} />}
         {variant === 'none' && <>{shell.isAdmin && <AdminMenu compact />}<SignOutGroup email={shell.email} /></>}
         {parent && (

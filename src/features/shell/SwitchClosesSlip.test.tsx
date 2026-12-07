@@ -22,7 +22,6 @@ import { AppShell } from './AppShell';
 // second line, a tab click too; "Right child?" → "No, switch athlete" puts focus on the tab row.
 
 vi.mock('../../i18', () => import('../../test/i18nForTests'));
-vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div>EvaluationDashboard</div> }));
 vi.mock('../../pages/SportManager', () => ({ default: () => <div>SportScoreData</div> }));
 vi.mock('../../helpers/evaluationErrorHelpers', () => ({ notifyEvaluationFailed: vi.fn() }));
 

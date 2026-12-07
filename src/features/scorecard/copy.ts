@@ -29,6 +29,8 @@ const TIMED_DEFAULTS = {
 export function eventCountText(count: EventCount, name: string | null, t: Translate): string {
   switch (count.kind) {
     case 'profile':
+      if (count.guest === 'waits') return t('guest.scorecard.countWaits');
+      if (count.guest === 'card') return name ? t('guest.scorecard.countCard', { name }) : t('guest.scorecard.countCardNoName');
       return name
         ? t('scorecard.count.profile', { defaultValue: COUNT_DEFAULTS.profile, name })
         : t('scorecard.count.profileNoName', { defaultValue: COUNT_DEFAULTS.profileNoName });

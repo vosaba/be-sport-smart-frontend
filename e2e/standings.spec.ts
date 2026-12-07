@@ -258,7 +258,9 @@ test.describe('seed parent, real API (read only)', () => {
     // A tap on a row opens the sport.
     await page.locator('[data-slug="rowing"] .st-mrow__sc').click()
     await expect(page).toHaveURL(/\/standings\/rowing$/)
-    await expect(page.locator('[data-slug="rowing"]')).toHaveClass(/st-mrow--sel/)
+    // On a phone the sport is a full page in place of the list (G2-C4), with its way back.
+    await expect(page.getByRole('region', { name: /^Rowing for / })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Standings' }).first()).toBeVisible()
   })
 
   test('768: the table without "What counts most", the chip under the name, no sideways scroll', async ({ page }) => {

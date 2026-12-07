@@ -32,7 +32,6 @@ import { ScorecardPage } from './ScorecardPage';
 // mover), a fixed clock (5 Dec 2026). The page and the slip's host render together, as AppShell mounts them.
 
 vi.mock('../../i18', () => import('../../test/i18nForTests'));
-vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div data-testid="old-dashboard">EvaluationDashboard</div> }));
 vi.mock('../../helpers/evaluationErrorHelpers', () => ({ notifyEvaluationFailed: vi.fn() }));
 
 const combineDay = vi.hoisted(() => ({ status: null as CombineDayStatus | null }));
@@ -311,7 +310,8 @@ describe('saving', () => {
     expect(await within(slip()).findByRole('alert')).toHaveTextContent(text);
     expect(within(slip()).getByRole('textbox', { name: 'Value in cm' })).toHaveValue('150');
     // The bar goes back to resting; nothing was saved.
-    expect(screen.getByText('Stamps save to Mia’s card by themselves.', { selector: '.sc-savebar span' })).toBeInTheDocument();
+    // (a guest's bar says where the card is kept: on this device)
+    expect(screen.getByText(error.kind === 'invalid' ? 'Stamps save to Mia’s card by themselves.' : 'Kept on this device', { selector: '.sc-savebar span, .sc-savebar b' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Height, 148 cm, stamped' })).toBeInTheDocument();
   });
 

@@ -1,23 +1,26 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useCallback, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 import type { AthleteSource } from '../../domain/athlete';
-import { notifyEvaluationFailed } from '../../helpers/evaluationErrorHelpers';
 import { useSportName } from '../../hooks/useSportName';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
-import EvaluationDashboard from '../../pages/EvaluationDashboard';
-import { routes } from '../../routes';
+import { signInPath } from '../../routing/returnPath';
 import { useCurrentAthlete } from '../../stores/athleteSource';
+import { useAthleteStore } from '../../stores/AthleteStore';
+import { announceServerError, clearServerError } from '../../stores/ConnectionStore';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
+import { openAccountPrompt } from '../guest/accountPrompt';
+import { clearGuestCard } from '../guest/clearCard';
 import { PHONE_QUERY } from '../shell/useShell';
+import { announceFailure } from '../states/serverErrorStrip';
 
 import { scorecardTitle } from './boardCopy';
 import { openEntrySlip, setTraySlot, useEntrySlipStore } from './entrySlipStore';
 import { GrowthLine } from './GrowthLine';
 import type { ScoreBox } from './model';
 import { SaveBar } from './SaveBar';
-import { Scoreboard } from './Scoreboard';
+import { AddChildButton, Scoreboard } from './Scoreboard';
 import { ScorecardCard } from './ScorecardCard';
 import { ScorecardSkeleton } from './ScorecardSkeleton';
 import { ScoreSheet } from './ScoreSheet';
@@ -29,12 +32,11 @@ import './scorecard.css';
 
 /**
  * `/scorecard` (G1-C4): the current athlete's scorecard, as scorecard C draws it. Reads the athlete only through
- * useCurrentAthlete(), so signed-in parents, guests (G6) and the shared link (G6, read-only) get the same page.
- * Until G6 fills the guest source, a signed-out visitor (guest source still empty) keeps today's dashboard.
+ * useCurrentAthlete(), so signed-in parents, guests (G6-C3: the card on this device) and the shared link (G6, read-only)
+ * get the same page.
  */
 export function ScorecardPage() {
   const source = useCurrentAthlete();
-  if (source.kind === 'guest' && source.athlete === null) return <EvaluationDashboard />;
   return (
     <VhThemeProvider className="sc-page">
       <ScorecardView source={source} />
@@ -66,20 +68,29 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
   const readOnly = source.readOnly;
   const { athleteId } = source;
   const navigate = useNavigate();
-  // The signed-out save bar's "Sign in" (G1-C6; G6-C7's session-expired dialog replaces it): kept stamps flush after.
-  const signIn = useCallback(() => navigate(routes.signIn), [navigate]);
+  // The signed-out save bar's "Sign in" (G1-C6): back to this page after signing in (G6-C7); kept stamps flush after.
+  const { pathname, search } = useLocation();
+  const signIn = useCallback(() => navigate(signInPath({ next: `${pathname}${search}` })), [navigate, pathname, search]);
 
-  // Evaluation failed: B0's snackbar; the band keeps the last tiles it had (or says it couldn't work them out).
+  const retry = useCallback(() => { source.refresh().catch(() => undefined); }, [source]);
+
+  // Evaluation failed: the announcer strip says so with Retry (G6-C7, p14 B; the short message for the failure from
+  // apiErrors, never the server's text); the band keeps the last tiles it had (B0), or says it couldn't work them
+  // out. A re-evaluation that failed after a save keeps the last results and their error.
+  const evaluationError = useAthleteStore((s) => (given.kind === 'signedIn' && athleteId ? s.results[athleteId]?.error ?? null : null));
   const evaluationFailed = board === 'failed';
+  const failedLead = t('states.serverError.scorecard');
+  const keptLast = t('states.serverError.keptLast');
   useEffect(() => {
-    if (evaluationFailed) notifyEvaluationFailed(new Error('EvaluateAthlete failed'));
-  }, [evaluationFailed, athleteId]);
+    if (evaluationError) announceFailure(evaluationError, { source: 'scorecard', lead: failedLead, retry }, t);
+    else if (evaluationFailed) announceServerError({ source: 'scorecard', lead: failedLead, rest: keptLast, retry });
+    return () => clearServerError('scorecard');
+  }, [evaluationError, evaluationFailed, athleteId, failedLead, keptLast, retry, t]);
 
   const onOpenBox = useCallback((box: ScoreBox) => {
     if (!athleteId || readOnly) return;
     void openEntrySlip({ athleteId, measure: box.measure });
   }, [athleteId, readOnly]);
-  const retry = useCallback(() => { source.refresh().catch(() => undefined); }, [source]);
 
   if (status === 'loading') {
     return <ScorecardSkeleton phone={phone} label={t('scorecard.page.loading', { defaultValue: 'Loading the scorecard' })} />;
@@ -102,10 +113,15 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
 
   const shared = { model, name, athleteId, label, t, readOnly, onOpenBox };
   const heightAt18 = source.results?.metrics.height_at_18 ?? null;
+  // A guest's card (G6-C3): "Kept on this device · 4 boxes" with Clear card, and "Add another child" asks for an account.
+  const guest = source.kind === 'guest'
+    ? { count: Object.values(source.latest).filter((v) => v.source === 'Home' && v.value !== null).length, onClear: clearGuestCard }
+    : undefined;
+  const addChild = guest ? () => openAccountPrompt('add-athlete') : undefined;
   const end = (
     <>
       <GrowthLine heightAt18={heightAt18} name={name} t={t} link={!readOnly} />
-      {!readOnly && <SaveBar name={name} athleteId={athleteId} t={t} phone={phone} onSignIn={signIn} />}
+      {!readOnly && <SaveBar name={name} athleteId={athleteId} t={t} phone={phone} onSignIn={signIn} guest={guest} />}
     </>
   );
 
@@ -117,7 +133,10 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
         <div className="sc-phone">
           <div>
             <h1>{scorecardTitle(name, t)}</h1>
-            <p className="sc-phone__sub">{t('scorecard.page.subPhone', { defaultValue: 'One line per box.' })}</p>
+            <p className="sc-phone__sub">
+              {t('scorecard.page.subPhone', { defaultValue: 'One line per box.' })}
+              {addChild && <> <AddChildButton t={t} onClick={addChild} /></>}
+            </p>
           </div>
           <ScoreSheet {...shared} />
           {end}
@@ -128,7 +147,8 @@ export function ScorecardView({ source: given }: { source: AthleteSource }) {
 
   return (
     <>
-      <Scoreboard model={model} name={name} colour={source.athlete?.colour ?? null} t={t} sportName={sportName} board={board} onRetry={retry} />
+      <Scoreboard model={model} name={name} colour={source.athlete?.colour ?? null} t={t} sportName={sportName} board={board} onRetry={retry}
+        onAddChild={addChild} />
       <div className="sc-pad">
         <ScorecardCard {...shared} profileEditable={source.kind === 'signedIn'} />
         {/* The entry slip's tray (G1-C5): EntrySlipHost draws the open slip here on the desktop layout. */}

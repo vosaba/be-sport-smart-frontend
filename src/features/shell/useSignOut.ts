@@ -23,7 +23,7 @@ export function useSignOut(): () => Promise<void> {
       await useUserStore.getState().signOut();
       useAccountStore.getState().reset();
       useNotificationPreferencesStore.getState().reset();
-      navigate(routes.signIn);
+      navigate(`${routes.signIn}?reason=signed-out`);
     } catch {
       enqueueSnackbar(t('shell.signOutFailed'), { variant: 'error' });
     }

@@ -4,13 +4,12 @@ import { expect, type Page, test } from '@playwright/test'
 // Vite's dev server is a development build, so routes for pages not built yet show their "Coming soon" placeholder.
 
 const PLACEHOLDERS: [string, string][] = [
-  ['/growth', 'Growth'], ['/family', 'Family'],
   ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'], ['/shared/AbC123', 'SharedCard'],
-  ['/forgot-password', 'ForgotPassword'], ['/terms', 'Terms'], ['/privacy', 'Privacy'], ['/unsubscribe', 'Unsubscribe'],
+  ['/unsubscribe', 'Unsubscribe'],
   ['/admin/combine-day', 'CombineDayAdmin'],
 ]
 
-const ALL_ROUTES = ['/', '/scorecard', '/standings', '/standings/volleyball', '/sign-in', '/sign-up', '/sport-score-data', '/no-such-page', ...PLACEHOLDERS.map(([p]) => p)]
+const ALL_ROUTES = ['/', '/scorecard', '/standings', '/standings/volleyball', '/sign-in', '/sign-up', '/forgot-password', '/terms', '/privacy', '/sport-score-data', '/no-such-page', '/growth', '/family', ...PLACEHOLDERS.map(([p]) => p)]
 
 function collectErrors(page: Page): string[] {
   const errors: string[] = []
@@ -47,11 +46,21 @@ for (const [path, name] of PLACEHOLDERS) {
   })
 }
 
+test('/growth for a guest asks who the card is for (G6-C3); /family sends a guest to sign in, coming back', async ({ page }) => {
+  const errors = collectErrors(page)
+  await page.goto('/growth')
+  await expect(page.getByRole('dialog', { name: 'Who are you measuring?' }).or(page.getByTestId('growth-guest-who'))).toBeVisible()
+  await page.goto('/family')
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Ffamily$/)
+  expect(errors).toEqual([])
+})
+
 for (const path of ['/standings', '/standings/volleyball']) {
   test(`${path} shows the standings (G2-C3)`, async ({ page }) => {
     const errors = collectErrors(page)
     await page.goto(path)
-    await expect(page.getByRole('heading', { level: 1, name: /standings/ })).toBeVisible()
+    // includeHidden: on a sport address the modal sport panel (G2-C4) hides the list from the accessibility tree.
+    await expect(page.getByRole('heading', { level: 1, name: /standings/, includeHidden: true })).toBeVisible()
     await expect(page).toHaveURL(new RegExp(`${path.replace(/\//g, '\\/')}$`))
     expect(errors).toEqual([])
   })
@@ -62,7 +71,8 @@ test('an unknown address shows the 404 page', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'This page didn\'t make the cut' })).toBeVisible()
   await expect(page).toHaveTitle('Page not found · Be Sport Smart')
   // A MUI button rendered as a link keeps its own text colour (navy on gold), not B3a's link blue (tokens.css).
-  const button = page.getByRole('link', { name: 'Back to the start' })
+  // G6-C7: a guest's way back is "Home" (and "Standings").
+  const button = page.getByRole('link', { name: 'Home', exact: true })
   await expect(button).toHaveCSS('color', 'rgb(20, 33, 61)')
   await expect(button).toHaveCSS('text-decoration-line', 'none')
   const SHOTS = process.env.NOTIFICATION_SHOTS

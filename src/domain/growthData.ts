@@ -44,7 +44,7 @@ export interface GrowthData {
   /** The header date: the later of the latest height's and weight's dates; null with neither. */
   basedOn: string | null;
   /** G6: values shown as samples on the guest teaser (hatched, "Sample" tag). */
-  sample?: { bmi?: boolean; bmiAt18?: boolean; velocity?: boolean };
+  sample?: { bmi?: boolean; bmiAt18?: boolean; velocity?: boolean; heightAt18?: boolean };
 }
 
 export type GrowthInput = {

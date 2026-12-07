@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 import { matchPath, useLocation, useNavigate } from 'react-router-dom';
 
+import { ageOn } from '../../domain/age';
 import { type AthleteView, type SwitchSource } from '../../domain/athlete';
 import { toAthleteView } from '../../domain/athleteView';
 import { now } from '../../domain/clock';
@@ -10,6 +11,7 @@ import { ADMIN_ROLE } from '../../domain/roles';
 import { useAccountKind } from '../../hooks/useAccountKind';
 import { athletePages, familyWidePages, paths, routes } from '../../routes';
 import { useAthleteStore } from '../../stores/AthleteStore';
+import { useGuestCardStore } from '../../stores/GuestCardStore';
 import { useUserStore } from '../../stores/UserStore';
 
 /**
@@ -48,6 +50,8 @@ export interface ShellModel {
   athletes: AthleteView[];
   /** The selected athlete (null with no athlete). */
   current: AthleteView | null;
+  /** Guest: the card's name and age ("Mia, 11"); name null when the card has none ("Your card"). Null for everyone else. */
+  guestCard: { name: string | null; age: number | null } | null;
   /** The athlete shown as current in the switcher: none on family-wide pages. */
   raisedId: string | null;
   email: string | undefined;
@@ -72,6 +76,9 @@ export function useShell(titles: Titles): ShellModel {
   const location = useLocation();
   const navigate = useNavigate();
   const pageKind = pageKindOf(location.pathname);
+  const cardName = useGuestCardStore((s) => s.name);
+  const cardYear = useGuestCardStore((s) => s.birthYear);
+  const cardMonth = useGuestCardStore((s) => s.birthMonth);
 
   const athletes = useMemo(() => {
     const today = now();
@@ -93,6 +100,7 @@ export function useShell(titles: Titles): ShellModel {
   let home: ShellModel['home'];
   if (variant === 'staff') home = { to: routes.sportScoreData, title: titles.staff };
   else if (variant === 'none') home = { to: routes.family, title: titles.family };
+  else if (variant === 'guest') home = { to: routes.home, title: titles.guest };
   else if (current?.name) home = { to: routes.scorecard, title: titles.athlete(current.name) };
   else home = { to: routes.scorecard, title: titles.guest };
 
@@ -112,6 +120,9 @@ export function useShell(titles: Titles): ShellModel {
     pathname: location.pathname,
     athletes: hasList ? athletes : [],
     current,
+    guestCard: variant === 'guest'
+      ? { name: cardName, age: cardYear !== null && cardMonth !== null ? ageOn(cardYear, cardMonth, now()) : null }
+      : null,
     raisedId,
     email,
     isAdmin: account !== 'guest' && !!roles?.includes(ADMIN_ROLE),

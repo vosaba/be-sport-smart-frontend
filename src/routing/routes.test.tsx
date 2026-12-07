@@ -8,13 +8,14 @@ import { resetClock, setClock } from '../domain/clock';
 import { useAthleteStore } from '../stores/AthleteStore';
 import { bodiesFor, type CommandHandler, httpError, mockCommands } from '../test/apiMock';
 import { athletesResponse, evaluationResponse, valuesResponse } from '../test/athleteFixtures';
+import { evaluateComputationsHandler, resetGuest } from '../test/guestFixtures';
 import i18nForTests from '../test/i18nForTests';
 import { setAccount, type TestAccount } from '../test/sessions';
 
 import { usePreselectedAthleteId } from './linkParam';
 
 // Today's pages are heavy and covered elsewhere; here they only need to show which one rendered.
-vi.mock('../pages/EvaluationDashboard', () => ({ default: () => <div data-testid="page">EvaluationDashboard</div> }));
+vi.mock('../helpers/evaluationErrorHelpers', () => ({ notifyEvaluationFailed: vi.fn() }));
 vi.mock('../pages/SportManager', () => ({ default: () => <div data-testid="page">SportScoreData</div> }));
 vi.mock('../components/account/SignInForm', () => ({ SignInForm: () => <div data-testid="page">SignIn</div> }));
 vi.mock('../components/account/SignUpForm', () => ({ SignUpForm: () => <div data-testid="page">SignUp</div> }));
@@ -54,6 +55,7 @@ const store = () => useAthleteStore.getState();
 
 beforeEach(() => {
   localStorage.clear();
+  resetGuest(undefined, true);
   setClock(() => new Date(2026, 11, 5, 12));
 });
 afterEach(() => resetClock());
@@ -88,10 +90,12 @@ describe('who lands where on /', () => {
     await pathIs('/scorecard');
   });
 
-  it('a guest goes to the scorecard (today\'s page until G6\'s landing)', async () => {
+  it('a guest goes to the scorecard (G6-C4 puts the landing here), the card on this device', async () => {
+    const spy = api({ 'core/evaluateComputations': evaluateComputationsHandler });
     renderAt('/', 'guest');
     await pathIs('/scorecard');
-    expect(screen.getByTestId('page')).toHaveTextContent('EvaluationDashboard');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Your tryout scorecard' })).toBeInTheDocument();
+    expect(bodiesFor(spy, 'athletes/getAthletes')).toHaveLength(0);
   });
 
   it('nothing redirects before the user check answers', () => {
@@ -122,6 +126,7 @@ describe('who lands where on /', () => {
 
 describe('routes and redirects', () => {
   it('/evaluation redirects to /scorecard, keeping the query', async () => {
+    api({ 'core/evaluateComputations': evaluateComputationsHandler });
     renderAt('/evaluation?x=1', 'guest');
     await pathIs('/scorecard');
     expect(location()).toHaveAttribute('data-search', '?x=1');
@@ -129,7 +134,7 @@ describe('routes and redirects', () => {
 
   it.each([
     ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'],
-    ['/shared/AbC123', 'SharedCard'], ['/forgot-password', 'ForgotPassword'], ['/terms', 'Terms'], ['/privacy', 'Privacy'],
+    ['/shared/AbC123', 'SharedCard'],
     ['/admin/combine-day', 'CombineDayAdmin'],
   ])('%s shows its development placeholder (%s)', async (path, page) => {
     api();
@@ -150,12 +155,13 @@ describe('routes and redirects', () => {
   it.each(['/standings', '/standings/volleyball'])('%s shows the standings (G2-C3)', async (path) => {
     api();
     renderAt(path, 'parent');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Leo’s standings · 33 sports' })).toBeInTheDocument();
+    // hidden: true: on a sport address the modal sport panel (G2-C4) hides the list from the accessibility tree.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Leo’s standings · 33 sports', hidden: true })).toBeInTheDocument();
     expect(location()).toHaveAttribute('data-path', path);
   });
 
   it.each([
-    ['/scorecard', 'EvaluationDashboard'], ['/sign-in', 'SignIn'], ['/sign-up', 'SignUp'], ['/sport-score-data', 'SportScoreData'],
+    ['/sign-in', 'SignIn'], ['/sign-up', 'SignUp'], ['/sport-score-data', 'SportScoreData'],
   ])('%s keeps today\'s page', async (path, page) => {
     api();
     renderAt(path, path === '/sport-score-data' ? 'staff' : 'guest');
@@ -190,14 +196,15 @@ describe('routes and redirects', () => {
     },
   );
 
-  it('/family is the Family page for a parent (G4-C5), the placeholder for a guest (G6)', async () => {
+  it('/family is the Family page for a parent (G4-C5); a guest goes to sign in and comes back (G6-C3)', async () => {
     api();
     renderAt('/family', 'parent');
     expect(await screen.findByRole('heading', { level: 1, name: 'My athletes' })).toBeInTheDocument();
     expect(screen.queryByTestId('coming-soon')).toBeNull();
     cleanup();
     renderAt('/family', 'guest');
-    await placeholder('Family');
+    await pathIs('/sign-in');
+    expect(location()).toHaveAttribute('data-search', '?next=%2Ffamily');
   });
 
   it('/family shows Retry when GetAthletes failed', async () => {
@@ -251,12 +258,14 @@ describe('?a= on athlete pages', () => {
     expect(bodiesFor(spy, 'athletes/getAthleteValues').some((b) => b.includeHistory === true)).toBe(true);
   });
 
-  it('a guest on /growth keeps the placeholder until G6 builds the guest teaser', async () => {
+  it('a guest on /growth without a birth month is asked who the card is for (G6-C3)', async () => {
+    api({ 'core/evaluateComputations': evaluateComputationsHandler });
     renderAt('/growth', 'guest');
-    await placeholder('Growth');
+    expect(await screen.findByTestId('growth-guest-who')).toBeInTheDocument();
   });
 
   it('a guest\'s ?a= is removed', async () => {
+    api({ 'core/evaluateComputations': evaluateComputationsHandler });
     renderAt('/scorecard?a=mia-id', 'guest');
     await waitFor(() => expect(location()).toHaveAttribute('data-search', ''));
     expect(location()).toHaveAttribute('data-path', '/scorecard');

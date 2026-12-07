@@ -5,8 +5,8 @@ import { rankTierText } from '../../components/vh/strings';
 import { paths, routes } from '../../routes';
 import type { AthleteColour } from '../../theme/vh/tokens';
 
-import { type BoardState, boardEmptyText, scorecardTitle, scoreText, sharpnessAria, sharpnessLegend } from './boardCopy';
-import type { ScorecardModel, SportTile } from './model';
+import { type BoardState, boardEmptyText, scorecardTitle, scoreText, sharpnessAria, sharpnessLegend, splitTiles } from './boardCopy';
+import { type ScorecardModel, type SportTile, TOP_SPORTS_COUNT } from './model';
 import type { Translate } from './translate';
 
 export interface ScoreboardProps {
@@ -18,6 +18,17 @@ export interface ScoreboardProps {
   board: BoardState;
   /** "Try again" when the standings could not be worked out. */
   onRetry?: () => void;
+  /** A guest's "Add another child" link after the sentence under the title (G6-C3); the page decides what it opens. */
+  onAddChild?: () => void;
+}
+
+/** "Add another child": a guest needs a free account for a second child (G6-C4's prompt). */
+export function AddChildButton({ t, onClick }: { t: Translate; onClick: () => void }) {
+  return (
+    <button type="button" className="sc-addchild" onClick={onClick}>
+      <VhIcon name="plus" />{t('guest.scorecard.addAnother')}
+    </button>
+  );
 }
 
 function Tile({ tile, first, name, colour, sportName, t }: { tile: SportTile; first: boolean; name: string; colour: AthleteColour | null; sportName: string; t: Translate }) {
@@ -47,11 +58,13 @@ function Tile({ tile, first, name, colour, sportName, t }: { tile: SportTile; fi
 
 /**
  * Desktop: the navy scoreboard band over the card. Title, sharpness ruler, "Standings · top 5 of {total}" and the
- * tiles from B4's topSports(rows, 5) (a tie at No. 5 shows every tied sport), each linking to /standings/{slug},
+ * first 5 tiles of B4's topSports(rows, 5) (a tie past No. 5 goes to "All" as "+n tied"), each linking to /standings/{slug},
  * and "All {total} sports".
  */
-export function Scoreboard({ model, name, colour, t, sportName, board, onRetry }: ScoreboardProps) {
-  const { total, tiles } = model.board;
+export function Scoreboard({ model, name, colour, t, sportName, board, onRetry, onAddChild }: ScoreboardProps) {
+  const { total } = model.board;
+  // A tie at No. 5 gives more than 5 tiles; the band keeps 5 and says how many tied sports are in "All".
+  const { shown: tiles, extra } = splitTiles(model.board.tiles, TOP_SPORTS_COUNT);
   const sharpness = model.sharpness;
   const rulerLabel = t('scorecard.board.sharpness', { defaultValue: 'Ranking sharpness' });
   const label = total === null
@@ -67,7 +80,10 @@ export function Scoreboard({ model, name, colour, t, sportName, board, onRetry }
       <div className="sc-band__top">
         <div>
           <h1>{scorecardTitle(name, t)}</h1>
-          <p>{t('scorecard.page.sub', { defaultValue: 'Fill any box, in any order. The scoreboard above the card moves with every stamp.' })}</p>
+          <p>
+            {t('scorecard.page.sub', { defaultValue: 'Fill any box, in any order. The scoreboard above the card moves with every stamp.' })}
+            {onAddChild && <> <AddChildButton t={t} onClick={onAddChild} /></>}
+          </p>
         </div>
         <div className="sc-band__sharp">
           {sharpness === null ? <span className="sc-skel sc-skel--ruler" aria-hidden="true" /> : (
@@ -96,6 +112,9 @@ export function Scoreboard({ model, name, colour, t, sportName, board, onRetry }
         <Link className="sc-all" to={routes.standings}>
           <b>{total === null ? t('scorecard.board.allNoTotal', { defaultValue: 'All' }) : t('scorecard.board.all', { defaultValue: 'All {{total}}', total })}</b>
           <span>{t('scorecard.board.sports', { defaultValue: 'sports' })}<VhIcon name="arrow-right" /></span>
+          {board === 'ranked' && extra > 0 && (
+            <small className="sc-all__tied">{t('scorecard.board.tied', { defaultValue: '+{{count}} tied', count: extra })}</small>
+          )}
         </Link>
       </div>
     </section>

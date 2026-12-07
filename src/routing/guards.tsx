@@ -13,6 +13,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 
 import { AthletesLoadError } from '../features/states/AthletesLoadError';
 import { PageLoading } from '../features/states/PageLoading';
+import { clearReturnTo, peekReturnTo } from '../helpers/returnPath';
 import { useAccountKind } from '../hooks/useAccountKind';
 import { routes } from '../routes';
 import { useAthleteStore } from '../stores/AthleteStore';
@@ -29,8 +30,15 @@ function useListState() {
 export function LandingRedirect() {
   const account = useAccountKind();
   const { listReady, listFailed, hasAthletes } = useListState();
+  // Back from Google or GitHub (G6-C2): the page the parent came for was kept in sessionStorage `bss.returnTo`. It is
+  // used once, and only for a signed-in parent (a guest on `/` keeps the usual landing).
+  const returnTo = account === 'parent' || account === 'staff' ? peekReturnTo() : null;
+  useEffect(() => {
+    if (returnTo) clearReturnTo();
+  }, [returnTo]);
 
   if (account === 'loading') return <PageLoading />;
+  if (returnTo) return <Navigate to={returnTo} replace />;
   if (account === 'staff') return <Navigate to={routes.sportScoreData} replace />;
   if (account === 'guest') return <Navigate to={routes.scorecard} replace />;
   if (listFailed) return <AthletesLoadError />;

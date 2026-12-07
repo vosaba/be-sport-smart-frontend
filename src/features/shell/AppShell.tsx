@@ -1,9 +1,11 @@
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { type ReactNode, useEffect } from 'react';
 
+import { AnnouncerStrip } from '../../components/common/AnnouncerStrip';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
 import { AthleteEditorHost } from '../family/athletes/AthleteEditorHost';
+import { GuestHosts } from '../guest/GuestHosts';
 import { EntrySlipHost } from '../scorecard/EntrySlipHost';
 
 import { AppBar } from './AppBar';
@@ -44,7 +46,8 @@ export function AppShell({ children, notifications }: AppShellProps) {
   });
   const { variant } = shell;
   const parent = variant === 'loading' || variant === 'error' || variant === 'one' || variant === 'many';
-  const tabbar = phone && parent;
+  const guest = variant === 'guest';
+  const tabbar = phone && (parent || guest);
 
   // Lets fixed parts of today's pages (the old phone dashboard's drawer) make room for the bottom tabs.
   useEffect(() => {
@@ -65,15 +68,23 @@ export function AppShell({ children, notifications }: AppShellProps) {
           </>
         )}
         {parent && !phone && <SwitchToast athletes={shell.athletes} />}
+        {/* G6-C7: the announcer strip under the bar (p14 B) on every page: on phones it sticks with the top bar. */}
+        {phone && <AnnouncerStrip />}
       </VhThemeProvider>
-      <main className="shell-main">{children}</main>
+      <main className="shell-main">
+        {/* On the desktop the bar scrolls away; the strip sticks to the top of the window instead. */}
+        {!phone && <AnnouncerStrip className="vh-strip-live--sticky" />}
+        {children}
+      </main>
       {/* The entry slip, opened from any page with openEntrySlip (G1-C5). */}
       <EntrySlipHost />
       {/* Add, edit and delete an athlete, opened from any page with openAdd / openEdit (G4-C3). */}
       <AthleteEditorHost />
+      {/* The welcome sheet, "Add another child", the Clear card undo: for a guest only (G6-C3). */}
+      {guest && <GuestHosts phone={phone} />}
       {tabbar && (
         <VhThemeProvider className="shell-bottom">
-          <PhoneTabBar pathname={shell.pathname} one={variant === 'one'} />
+          <PhoneTabBar pathname={shell.pathname} one={variant === 'one'} guest={guest} />
           <SwitchToast athletes={shell.athletes} phone />
         </VhThemeProvider>
       )}

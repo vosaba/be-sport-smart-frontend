@@ -38,13 +38,13 @@ export function BmiPair({ data, text, onAddWeight }: BmiPairProps) {
 
   const sampleToday = !!data.sample?.bmi;
   const sampleAt18 = !!data.sample?.bmiAt18;
-  const todayValue = needs || metrics.bmi === null ? DASH : oneDp(metrics.bmi);
+  const todayValue = (needs && !sampleToday) || metrics.bmi === null ? DASH : oneDp(metrics.bmi);
   const todayNote = sampleToday
     ? text('sampleNote')
     : needs ?? (metrics.bmi === null || !latest || !data.latestWeight
       ? text('notYet')
       : text('bmiFrom', { kg: String(data.latestWeight.kg), cm: String(latest.cm) }));
-  const at18Value = needs || metrics.bmiAt18 === null ? DASH : oneDp(metrics.bmiAt18);
+  const at18Value = (needs && !sampleAt18) || metrics.bmiAt18 === null ? DASH : oneDp(metrics.bmiAt18);
   const at18Note = sampleAt18 ? text('sampleNote') : needs ?? (metrics.bmiAt18 === null ? text('notYet') : text('bmiUsualPath'));
 
   return (

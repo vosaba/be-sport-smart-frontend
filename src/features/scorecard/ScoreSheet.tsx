@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 
 import { VhIcon } from '../../components/vh';
 import { measureIcon } from '../../domain/measures';
+import { openWelcomeSheet } from '../guest/welcomeStore';
 
 import { boxAria, boxPoints, boxText, opensSlip } from './boxCopy';
 import { combineDayIcon, combineDayPhoneLine } from './combineDayCopy';
@@ -57,6 +58,7 @@ function valueAndMark(box: ScoreBoxModel, t: Translate): [JSX.Element, JSX.Eleme
       return [<span className="sc-line__v sc-line__v--s">{combineDayPhoneLine(phase, t)}</span>, mark(combineDayIcon(phase))];
     }
     case 'empty':
+      if (box.event === 'S') return [<span className="sc-line__v sc-line__v--s sc-line__v--e">{t('guest.scorecard.fromSheetShort')}</span>, <span className="sc-line__mk sc-line__mk--none" />];
       return box.readOnly
         ? [<span className="sc-line__v" />, mark('lock')]
         : [<span className="sc-line__v sc-line__v--s sc-line__v--e">{boxText('tapToFill', t)}</span>, <span className="sc-line__mk sc-line__mk--none" />];
@@ -104,6 +106,11 @@ export function ScoreSheet({ model, name, athleteId, label, t, readOnly = false,
               <div className="sc-group__h">
                 <h2><b>{event.letter}</b>{title}</h2>
                 <p>{count}</p>
+                {event.letter === 'S' && event.count.kind === 'profile' && event.count.guest && (
+                  <button type="button" className="sc-lkbtn sc-group__edit" onClick={openWelcomeSheet}>
+                    {event.count.guest === 'card' ? t('guest.scorecard.edit') : t('guest.scorecard.whoShort')}
+                  </button>
+                )}
               </div>
               {event.boxes.map((box) => (
                 <ScoreLine key={box.measure} box={box} label={label(box.measure)} name={name} t={t} readOnly={readOnly} onOpen={onOpenBox} />

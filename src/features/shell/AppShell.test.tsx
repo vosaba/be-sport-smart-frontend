@@ -11,6 +11,7 @@ import { useAthleteStore } from '../../stores/AthleteStore';
 import { useUserStore } from '../../stores/UserStore';
 import { type CommandHandler, httpError, mockCommands } from '../../test/apiMock';
 import { athletesResponse, ava, evaluationResponse, leo, mia, valuesResponse } from '../../test/athleteFixtures';
+import { evaluateComputationsHandler, resetGuest } from '../../test/guestFixtures';
 import i18nForTests from '../../test/i18nForTests';
 import { setAccount, type TestAccount } from '../../test/sessions';
 
@@ -20,7 +21,7 @@ import { playsLine } from './playsLine';
 import { SWITCH_TOAST_MS } from './SwitchToast';
 
 // Today's pages are heavy and covered elsewhere; here they only need to show which one rendered.
-vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div data-testid="page">EvaluationDashboard</div> }));
+vi.mock('../../helpers/evaluationErrorHelpers', () => ({ notifyEvaluationFailed: vi.fn() }));
 vi.mock('../../pages/SportManager', () => ({ default: () => <div data-testid="page">SportScoreData</div> }));
 vi.mock('../../pages/SignPage', () => ({ SignPage: () => <div data-testid="page">SignPage</div> }));
 
@@ -70,7 +71,8 @@ function renderAt(path: string, account: TestAccount = 'parent') {
 const location = () => screen.getByTestId('location');
 const pathIs = (path: string) => waitFor(() => expect(location()).toHaveAttribute('data-path', path));
 const tabRow = () => screen.getByRole('navigation', { name: 'Athletes and family' });
-const findTabRow = () => screen.findByRole('navigation', { name: 'Athletes and family' });
+// hidden: true: on a sport address the modal sport panel (G2-C4) marks the shell aria-hidden, as it should.
+const findTabRow = () => screen.findByRole('navigation', { name: 'Athletes and family', hidden: true });
 const tabNames = (row: HTMLElement) => within(row).getAllByRole('link').map((l) => l.getAttribute('aria-label') ?? l.textContent);
 const store = () => useAthleteStore.getState();
 const toast = () => screen.queryByText(/^Now showing/);
@@ -95,14 +97,32 @@ describe('before the user check', () => {
 });
 
 describe('guest', () => {
-  it('gets the logo, Sign in and Create free account; no tabs, no bell, no bottom tabs', async () => {
+  beforeEach(() => resetGuest({ name: 'Mia', birthYear: 2015, birthMonth: 3, gender: 'Female' }));
+
+  it('desktop: the tabs, the card\'s name and age, Sign in and Create free account coming back here; no bell', async () => {
+    api([], { 'core/evaluateComputations': evaluateComputationsHandler });
+    renderAt('/standings', 'guest');
+    expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in?next=%2Fstandings');
+    expect(screen.getByRole('link', { name: 'Create free account' })).toHaveAttribute('href', '/sign-up?next=%2Fstandings');
+    const nav = screen.getByRole('navigation', { name: 'Product' });
+    expect(within(nav).getAllByRole('link').map((l) => l.textContent)).toEqual(expect.arrayContaining(['Scorecard', 'Standings', 'Growth']));
+    expect(within(screen.getAllByRole('banner')[0]).getByText(/Mia, 11/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Notifications/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Sign out' })).toBeNull();
+    // The logo goes to the home page, not the scorecard.
+    expect(screen.getByRole('link', { name: 'Be Sport Smart' })).toHaveAttribute('href', '/');
+  });
+
+  it('phone: "Mia’s card" and a Guest tag at the top, Sign in as the last tab, no bell', async () => {
+    api([], { 'core/evaluateComputations': evaluateComputationsHandler });
     setPhone(true);
     renderAt('/scorecard', 'guest');
-    expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in');
-    expect(screen.getByRole('link', { name: 'Create free account' })).toHaveAttribute('href', '/sign-up');
-    expect(screen.queryByRole('navigation')).toBeNull();
+    const tabs = await screen.findByRole('navigation', { name: 'Product' });
+    expect(within(tabs).getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in?next=%2Fscorecard');
+    expect(within(tabs).queryByRole('link', { name: 'Family' })).toBeNull();
+    expect(within(screen.getByRole('banner')).getByText('Mia’s card')).toBeInTheDocument();
+    expect(within(screen.getByRole('banner')).getByText('Guest')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Notifications/ })).toBeNull();
-    expect(screen.getByTestId('page')).toHaveTextContent('EvaluationDashboard');
   });
 });
 
@@ -262,9 +282,9 @@ describe('two or more athletes', () => {
     api();
     renderAt('/standings/volleyball');
     await findTabRow();
-    const nav = screen.getByRole('navigation', { name: 'Product' });
-    expect(within(nav).getByRole('link', { name: 'Standings' })).toHaveAttribute('aria-current', 'page');
-    expect(within(nav).getByRole('link', { name: 'Scorecard' })).not.toHaveAttribute('aria-current');
+    const nav = screen.getByRole('navigation', { name: 'Product', hidden: true });
+    expect(within(nav).getByRole('link', { name: 'Standings', hidden: true })).toHaveAttribute('aria-current', 'page');
+    expect(within(nav).getByRole('link', { name: 'Scorecard', hidden: true })).not.toHaveAttribute('aria-current');
   });
 
   it.each(['/family', '/combine-day'])('%s: no athlete tab is raised; Family is', async (path) => {
@@ -292,14 +312,14 @@ describe('switching', () => {
     renderAt('/standings/volleyball');
     const row = await findTabRow();
     await waitFor(() => expect(store().selectedAthleteId).toBe('leo-id'));
-    const tab = within(row).getByRole('link', { name: 'Ava, 9' });
+    const tab = within(row).getByRole('link', { name: 'Ava, 9', hidden: true });
     expect(tab).toHaveAttribute('href', '/standings/volleyball?a=ava-id');
     fireEvent.click(tab);
     expect(store().selectedAthleteId).toBe('ava-id');
     expect(store().lastSwitch?.source).toBe('tab');
     expect(location()).toHaveAttribute('data-path', '/standings/volleyball');
     expect(location()).toHaveAttribute('data-search', '');
-    await waitFor(() => expect(within(row).getByRole('link', { name: 'Ava, 9' })).toHaveAttribute('aria-current', 'true'));
+    await waitFor(() => expect(within(row).getByRole('link', { name: 'Ava, 9', hidden: true })).toHaveAttribute('aria-current', 'true'));
     expect(toast()).toBeNull();
   });
 

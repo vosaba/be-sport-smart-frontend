@@ -27,7 +27,6 @@ import { FamilyPage } from './FamilyPage';
 // 5 Dec 2026.
 
 vi.mock('../../i18', () => import('../../test/i18nForTests'));
-vi.mock('../../pages/EvaluationDashboard', () => ({ default: () => <div data-testid="old-dashboard" /> }));
 
 const fam = vi.hoisted(() => ({ value: null as FamilyResults | null }));
 vi.mock('../../stores/athleteSource', async (importOriginal) => ({
