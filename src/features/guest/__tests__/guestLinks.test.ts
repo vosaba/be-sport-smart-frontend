@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { signInPath, signUpPath } from '../guestLinks';
+import { signInPath, signUpPath, toAccountIntent } from '../guestLinks';
 
 describe('the guest\'s way to an account', () => {
   it('keeps the page the guest is on as `next`, with slashes readable', () => {
@@ -18,5 +18,12 @@ describe('the guest\'s way to an account', () => {
   });
   it('a query inside `next` is encoded, so it stays one value', () => {
     expect(signInPath('/scorecard?a=x')).toBe('/sign-in?next=%2Fscorecard%3Fa%3Dx');
+  });
+  it('Sign in carries the intent too, and only one of the three words counts', () => {
+    expect(signInPath('/growth', 'growth')).toBe('/sign-in?next=%2Fgrowth&intent=growth');
+    expect(signInPath(null, 'combine-day')).toBe('/sign-in?intent=combine-day');
+    expect(toAccountIntent('add-athlete')).toBe('add-athlete');
+    expect(toAccountIntent('Mia')).toBeNull();
+    expect(toAccountIntent(null)).toBeNull();
   });
 });

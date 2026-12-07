@@ -14,7 +14,9 @@ export function DocumentTitle() {
   useEffect(() => {
     const brand = t('common.brand');
     const page = t(`routeTitles.${name}`, { defaultValue: '' });
-    document.title = page && page !== brand ? `${page} · ${brand}` : brand;
+    // The landing keeps its search title; the other pages are "Page · Be Sport Smart".
+    if (name === 'Home') document.title = t('guest.landing.documentTitle', { defaultValue: brand });
+    else document.title = page && page !== brand ? `${page} · ${brand}` : brand;
   }, [name, t]);
 
   return null;

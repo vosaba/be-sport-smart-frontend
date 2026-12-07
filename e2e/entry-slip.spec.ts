@@ -38,8 +38,9 @@ async function shot(target: Page | Locator, name: string, fullPage = false) {
 async function expectHit(locator: Locator, what: string) {
   const box = await locator.boundingBox()
   expect(box, what).not.toBeNull()
-  expect(box!.width, `${what} width`).toBeGreaterThanOrEqual(44)
-  expect(box!.height, `${what} height`).toBeGreaterThanOrEqual(44)
+  // Rounded: a sheet's transform can leave a 44 px control at 43.9999 px, which no finger can tell from 44.
+  expect(Math.round(box!.width), `${what} width`).toBeGreaterThanOrEqual(44)
+  expect(Math.round(box!.height), `${what} height`).toBeGreaterThanOrEqual(44)
 }
 
 /** The hit area of a control drawn smaller, enlarged by a ::before layer (.vh-hit, MUI small buttons). */

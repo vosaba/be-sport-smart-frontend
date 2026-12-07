@@ -6,8 +6,18 @@ import { safeNextPath, signInPath as signInWith } from '../../routing/returnPath
 
 export type AccountIntent = 'add-athlete' | 'combine-day' | 'growth';
 
-/** `/sign-in?next=<path>`: back to the page the guest was on; the landing (`/`) leaves `next` out. */
-export const signInPath = (next: string | null): string => signInWith({ next: next === routes.home ? null : next });
+export const ACCOUNT_INTENTS: readonly AccountIntent[] = ['add-athlete', 'combine-day', 'growth'];
+
+/** An intent from an address or storage, or null when it isn't one of the three. */
+export function toAccountIntent(value: string | null | undefined): AccountIntent | null {
+  return ACCOUNT_INTENTS.find((intent) => intent === value) ?? null;
+}
+
+/** `/sign-in?next=<path>[&intent=…]`: back to the page the guest was on; the landing (`/`) leaves `next` out. */
+export function signInPath(next: string | null, intent?: AccountIntent | null): string {
+  const base = signInWith({ next: next === routes.home ? null : next });
+  return intent ? `${base}${base.includes('?') ? '&' : '?'}intent=${intent}` : base;
+}
 
 /** `/sign-up?next=<path>[&intent=…]`. */
 export function signUpPath(next: string | null, intent?: AccountIntent): string {

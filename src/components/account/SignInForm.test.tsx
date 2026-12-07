@@ -185,8 +185,8 @@ describe('Sign in', () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: /Continue with Google/ }));
     await user.click(screen.getByRole('button', { name: /Continue with GitHub/ }));
-    expect(leave).toHaveBeenNthCalledWith(1, 'google', '/standings');
-    expect(leave).toHaveBeenNthCalledWith(2, 'github', '/standings');
+    expect(leave).toHaveBeenNthCalledWith(1, 'google', '/standings', null);
+    expect(leave).toHaveBeenNthCalledWith(2, 'github', '/standings', null);
   });
 
   it('links to Forgot password, Create a free account, Terms and Privacy', () => {

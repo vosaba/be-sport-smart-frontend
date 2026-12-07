@@ -1,6 +1,6 @@
-// "You need an account" moments, one call for every page (G6-C4 owns the sheet itself). G6-C3 ships the seam: any
-// page calls openAccountPrompt(intent); until C4 draws the prompt, the host takes the guest straight to "Create a free
-// account" with `next` and `intent`, so the link works today and C4 only replaces what the host draws.
+// "You need an account" moments, one call for every page (G6-C4 draws the sheet: components/guest/AccountPromptSheet).
+// Any page calls openAccountPrompt(intent); the sheet explains why, keeps the card, and offers Create free account,
+// Sign in and Not now with `next` and `intent` (never a name).
 import { create } from 'zustand';
 
 import type { AccountIntent } from './guestLinks';

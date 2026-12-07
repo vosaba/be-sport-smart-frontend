@@ -2,6 +2,7 @@ import Button from '@mui/material/Button';
 import { useEffect, useId, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 
+import { CardComesNote } from '../../../components/guest/CardComesNote';
 import { VhIcon } from '../../../components/vh';
 import emptyScorecard from '../../../components/vh/assets/empty-scorecard.svg';
 import type { Athlete } from '../../../domain/athlete';
@@ -72,6 +73,8 @@ export function FirstAthletePage() {
           </ul>
         )}
       </div>
+      {/* G6-C4: while a guest card is being saved as this athlete, say which boxes come with it. */}
+      {request && <CardComesNote />}
       {/* A newer openAdd (G6's prefilled values) starts the form again with its values. */}
       <FirstAthleteForm key={request?.id ?? 'page'} requestId={request?.id ?? null} initialValues={request?.initialValues} inputs={inputs} savingState={savingState} />
       <FamilyAccountSlot layout="none" />

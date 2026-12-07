@@ -18,7 +18,7 @@ import { looksLikeEmail } from '../../features/auth/maskEmail';
 import { passwordMeetsRules } from '../../features/auth/passwordRules';
 import { signInWithProvider } from '../../features/auth/providers';
 import { usePending } from '../../features/auth/useAuthForm';
-import { useLeaveWhenSignedIn, useNext } from '../../features/auth/useAuthTarget';
+import { useIntent, useLeaveWhenSignedIn, useNext, wayInLink } from '../../features/auth/useAuthTarget';
 import { clearReturnTo } from '../../helpers/returnPath';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { routes } from '../../routes';
@@ -31,6 +31,7 @@ export function SignUpForm(): React.JSX.Element {
   const { t } = useStaticTranslation();
   const navigate = useNavigate();
   const next = useNext();
+  const intent = useIntent();
   const guestCard = useGuestCardSummary();
   const { pending, run } = usePending();
   const [email, setEmail] = useState('');
@@ -83,7 +84,7 @@ export function SignUpForm(): React.JSX.Element {
         return;
       }
       setLeaving(true);
-      const handled = await runAfterSignUp({ next, navigate });
+      const handled = await runAfterSignUp({ next, intent, navigate });
       if (!handled) navigate(routes.home, { replace: true });
     });
   };
@@ -113,7 +114,7 @@ export function SignUpForm(): React.JSX.Element {
               <b>{t('auth.signUp.emailUsedTitle')}</b>{' '}
               <Trans t={t as never} i18nKey="auth.signUp.emailUsedText"
                 components={{
-                  signIn: <RouterLink className="au-lk vh-hit" to={routes.signIn + (next ? `?next=${encodeURIComponent(next)}` : '')} />,
+                  signIn: <RouterLink className="au-lk vh-hit" to={wayInLink(routes.signIn, next, intent)} />,
                   reset: <RouterLink className="au-lk vh-hit" to={routes.forgotPassword} />,
                 }} />
             </>
@@ -158,10 +159,10 @@ export function SignUpForm(): React.JSX.Element {
           {pending ? (<><AuthIcon name="hourglass" />{t('auth.signUp.pending')}</>) : t('auth.signUp.submit')}
         </Button>
       </form>
-      <ProviderButtons onProvider={(name) => signInWithProvider(name, next)} disabled={pending} />
+      <ProviderButtons onProvider={(name) => signInWithProvider(name, next, intent)} disabled={pending} />
       <p className="au-alt">
         {t('auth.signUp.haveAccount')}
-        <RouterLink className="au-lk vh-hit" to={routes.signIn + (next ? `?next=${encodeURIComponent(next)}` : '')}>{t('auth.signUp.signIn')}</RouterLink>
+        <RouterLink className="au-lk vh-hit" to={wayInLink(routes.signIn, next, intent)}>{t('auth.signUp.signIn')}</RouterLink>
       </p>
     </div>
   );
