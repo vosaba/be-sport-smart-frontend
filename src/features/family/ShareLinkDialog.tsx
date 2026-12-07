@@ -1,7 +1,7 @@
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useCallback, useEffect, useId, useRef, useState } from 'react';
+import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { apiErrorMessage } from '../../helpers/apiErrors';
 import { AthleteAvatar, athleteColourStyle, BottomSheet, ToastCard, VhIcon } from '../../components/vh';
@@ -150,7 +150,7 @@ function ShareLinkBody({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyP
   }
   if (entry.status === 'error') {
     return (
-      <>
+      <Fragment key="failed">
         <p className="shl-alert" role="alert"><VhIcon name="info" />{shareCopy.loadFailed(t)}</p>
         <div className="shl-acts">
           <Button variant="contained" onClick={() => { useShareLinkStore.getState().load(athlete.id, { force: true }).catch(() => undefined); }}>
@@ -158,13 +158,13 @@ function ShareLinkBody({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyP
           </Button>
           <Button variant="text" onClick={onClose}>{shareCopy.close(t)}</Button>
         </div>
-      </>
+      </Fragment>
     );
   }
 
   if (confirmOff) {
     return (
-      <>
+      <Fragment key="confirm">
         <p className="shl-text" id="shl-off-text">{shareCopy.offText(t)}</p>
         {alert}
         <div className="shl-acts">
@@ -174,13 +174,13 @@ function ShareLinkBody({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyP
           </Button>
           <Button variant="text" disabled={busy !== null} onClick={() => setConfirmOff(false)}>{shareCopy.keepOn(t)}</Button>
         </div>
-      </>
+      </Fragment>
     );
   }
 
   if (!entry.active) {
     return (
-      <>
+      <Fragment key="before">
         <p className="shl-text">{shareCopy.beforeText(name, athlete.gender, t)}</p>
         <p className="shl-note"><VhIcon name="shield" />{shareCopy.beforeNote(athlete.gender, t)}</p>
         {alert}
@@ -190,20 +190,21 @@ function ShareLinkBody({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyP
           </Button>
           <Button variant="text" disabled={busy !== null} onClick={onClose}>{shareCopy.notNow(t)}</Button>
         </div>
-      </>
+      </Fragment>
     );
   }
 
   const date = createdOn(entry.createdAt);
   const url = entry.code ? sharedUrl(entry.code) : null;
+  // Each state is its own element, so the control that takes focus (autoFocus) is mounted fresh and focus never falls to the page.
   return (
-    <>
+    <Fragment key={url ? 'on' : 'hidden'}>
       {url ? (
         <>
           <div className="shl-addr">
             <input ref={input} className="shl-url" readOnly value={url} aria-label={shareCopy.address(t)} onFocus={(e) => e.currentTarget.select()}
               data-testid="share-url" />
-            <Button variant="contained" startIcon={<VhIcon name="copy" />} onClick={() => { void copy(url); }}>{shareCopy.copy(t)}</Button>
+            <Button variant="contained" autoFocus startIcon={<VhIcon name="copy" />} onClick={() => { void copy(url); }}>{shareCopy.copy(t)}</Button>
           </div>
           <p className="shl-note"><VhIcon name="eye" />{shareCopy.createdLine(name, date, t)}</p>
         </>
@@ -215,7 +216,7 @@ function ShareLinkBody({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyP
       {alert}
       <div className="shl-acts">
         {!url && (
-          <Button variant="contained" startIcon={<VhIcon name="copy" />} disabled={busy !== null} onClick={() => { void make(true); }}>
+          <Button variant="contained" autoFocus startIcon={<VhIcon name="copy" />} disabled={busy !== null} onClick={() => { void make(true); }}>
             {busy === 'replace' ? shareCopy.working(t) : shareCopy.copyNew(t)}
           </Button>
         )}
@@ -228,6 +229,6 @@ function ShareLinkBody({ athlete, t, onClose, confirmOff, setConfirmOff }: BodyP
           </a>
         )}
       </div>
-    </>
+    </Fragment>
   );
 }

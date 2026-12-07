@@ -96,7 +96,7 @@ function DesktopView({ source, t }: { source: AthleteSource; t: Translate }) {
   const jump = () => {
     const el = restRef.current;
     if (!el) return;
-    el.scrollIntoView({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    el.scrollIntoView?.({ behavior: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     document.getElementById(headingId)?.focus({ preventScroll: true });
   };
   const [restText, restHint] = restLabel(t);
