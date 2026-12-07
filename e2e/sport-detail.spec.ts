@@ -88,7 +88,7 @@ test.describe('seed parent, real API (read only)', () => {
     await page.goto(`${path}?a=${athletes[name].id}`)
     await expect(page.locator('main').getByRole('heading').first()).toBeVisible()
     const close = page.getByRole('status').getByRole('button', { name: 'Close' })
-    await close.waitFor({ timeout: 3000 }).then(() => close.click(), () => undefined)
+    await close.waitFor({ timeout: 3000 }).then(() => close.click({ timeout: 1500 }), () => undefined).catch(() => undefined)
   }
 
   async function latestOf(context: BrowserContext, name: string): Promise<Record<string, Latest>> {

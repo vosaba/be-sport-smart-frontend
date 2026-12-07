@@ -141,7 +141,8 @@ describe('routes and redirects', () => {
   it.each(['/standings', '/standings/volleyball'])('%s shows the standings (G2-C3)', async (path) => {
     api();
     renderAt(path, 'parent');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Leo’s standings · 33 sports' })).toBeInTheDocument();
+    // hidden: true: on a sport address the modal sport panel (G2-C4) hides the list from the accessibility tree.
+    expect(await screen.findByRole('heading', { level: 1, name: 'Leo’s standings · 33 sports', hidden: true })).toBeInTheDocument();
     expect(location()).toHaveAttribute('data-path', path);
   });
 

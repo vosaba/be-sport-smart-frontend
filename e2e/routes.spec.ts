@@ -51,7 +51,8 @@ for (const path of ['/standings', '/standings/volleyball']) {
   test(`${path} shows the standings (G2-C3)`, async ({ page }) => {
     const errors = collectErrors(page)
     await page.goto(path)
-    await expect(page.getByRole('heading', { level: 1, name: /standings/ })).toBeVisible()
+    // includeHidden: on a sport address the modal sport panel (G2-C4) hides the list from the accessibility tree.
+    await expect(page.getByRole('heading', { level: 1, name: /standings/, includeHidden: true })).toBeVisible()
     await expect(page).toHaveURL(new RegExp(`${path.replace(/\//g, '\\/')}$`))
     expect(errors).toEqual([])
   })
