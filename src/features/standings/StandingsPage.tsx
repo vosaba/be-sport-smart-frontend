@@ -1,6 +1,5 @@
 import Button from '@mui/material/Button';
 import useMediaQuery from '@mui/material/useMediaQuery';
-import { useSnackbar } from 'notistack';
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router-dom';
 
@@ -10,6 +9,7 @@ import type { Translate } from '../../domain/translate';
 import { useSportName } from '../../hooks/useSportName';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { paths, routes } from '../../routes';
+import { announceServerError, clearServerError } from '../../stores/ConnectionStore';
 import type { RankTier } from '../../theme/vh/tokens';
 import { VhThemeProvider } from '../../theme/vh/VhThemeProvider';
 import { openEdit } from '../family/athletes/athleteEditorStore';
@@ -136,7 +136,6 @@ export function StandingsView({ data, entry, onSportPage, panel, lead, filtersEx
   const compact = useMediaQuery(COMPACT_TABLE_QUERY, { noSsr: true });
   const beside = useMediaQuery(PANEL_BESIDE_QUERY, { noSsr: true });
   const navigate = useNavigate();
-  const { enqueueSnackbar, closeSnackbar } = useSnackbar();
 
   const { athlete, rows, total, status, ranking, boxes, source, retry } = data;
   const name = athlete?.name ?? null;
@@ -178,22 +177,18 @@ export function StandingsView({ data, entry, onSportPage, panel, lead, filtersEx
   // C4's rule for addresses: push from /standings, replace between sports, so Back returns to /standings.
   const openSport = useCallback((slug: string) => navigate(paths.standingsSport(slug), { replace: onSportPage }), [navigate, onSportPage]);
 
-  // An update failed but earlier results are still drawn: keep them and offer Retry in a toast.
+  // An update failed but earlier results are still drawn: keep them and say so in the announcer strip, with Retry
+  // (G6-C7, p14 B). The strip takes the line back when the update works or the page goes away.
   const failedWithRows = status === 'error' && rows.length > 0;
   const retryRef = useRef(retry);
   retryRef.current = retry;
+  const serverError = ts('states.serverError.standings');
+  const keptLast = ts('states.serverError.keptLast');
   useEffect(() => {
     if (!failedWithRows) return;
-    const key = enqueueSnackbar(copy.toast, {
-      variant: 'error',
-      preventDuplicate: true,
-      persist: true,
-      action: (id) => (
-        <Button size="small" color="inherit" onClick={() => { closeSnackbar(id); retryRef.current(); }}>{copy.toastRetry}</Button>
-      ),
-    });
-    return () => { closeSnackbar(key); };
-  }, [failedWithRows, copy.toast, copy.toastRetry, enqueueSnackbar, closeSnackbar]);
+    announceServerError({ source: 'standings', lead: serverError, rest: keptLast, retry: () => retryRef.current() });
+    return () => clearServerError('standings');
+  }, [failedWithRows, serverError, keptLast]);
 
   // Opening /standings/<slug> brings its row into view.
   const addressSlug = entry?.sport.slug ?? null;
