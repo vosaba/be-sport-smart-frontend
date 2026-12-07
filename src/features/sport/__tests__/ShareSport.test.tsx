@@ -5,6 +5,7 @@ import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import en from '../../../../public/locales/en/translate.json';
 import { toSportCatalogue } from '../../../api/core';
 import type { CatalogueEntry } from '../../../domain/sports/catalogue';
 import { useSportCatalogStore } from '../../../stores/SportCatalogStore';
@@ -16,7 +17,6 @@ import { SHARE_TEXT } from '../shareCopy';
 import { sportShareAddress } from '../shareSport';
 import { SportActions, type SportPanelMode } from '../SportActions';
 
-import en from '../../../../public/locales/en/translate.json';
 
 // G2-C6: "Share sport page" in the sport detail's `share` slot and its dialog. Mia's source is passed in to prove it is
 // never used: the address and the page are the sport's.

@@ -5,8 +5,8 @@ import { I18nextProvider } from 'react-i18next';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { toSportCatalogue } from '../../../api/core';
 import { athletesApi } from '../../../api/athletes';
+import { toSportCatalogue } from '../../../api/core';
 import type { SportUseDto } from '../../../api/types';
 import { DynamicNamespace } from '../../../constants/LocalizationConstants';
 import { useAthleteStore } from '../../../stores/AthleteStore';
