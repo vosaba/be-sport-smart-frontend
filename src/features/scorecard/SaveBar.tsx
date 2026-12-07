@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 
 import { VhIcon } from '../../components/vh';
 import { now } from '../../domain/clock';
+import { useOfflineBannerShown } from '../../stores/ConnectionStore';
 
 import { type SaveBarState, useSaveBarState } from './entrySlipStore';
 import { flushPendingStamps, type QueueKind, usePendingQueueState, usePendingStampCount } from './pendingStampsStore';
@@ -66,6 +67,7 @@ export function SaveBar({ name, athleteId, t, phone = false, state, onRetry, onS
   const derived = useSaveBar(athleteId);
   const bar = state === undefined ? derived : state;
   const nowMs = useNow(bar?.status === 'saved');
+  const bannerShown = useOfflineBannerShown();
 
   if (guest && bar?.status !== 'saving') {
     return (
@@ -79,7 +81,7 @@ export function SaveBar({ name, athleteId, t, phone = false, state, onRetry, onS
   }
 
   if (bar?.status === 'kept') {
-    const { lead, rest } = keptText(bar.kind, bar.count, t);
+    const { lead, rest } = keptText(bar.kind, bar.count, t, bannerShown);
     const retry = onRetry ?? (() => { void flushPendingStamps(); });
     return (
       <div className={`sc-savebar sc-savebar--off sc-savebar--${bar.kind}`} role="alert">

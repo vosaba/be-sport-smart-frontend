@@ -51,7 +51,7 @@ test('/growth for a guest asks who the card is for (G6-C3); /family sends a gues
   await page.goto('/growth')
   await expect(page.getByRole('dialog', { name: 'Who are you measuring?' }).or(page.getByTestId('growth-guest-who'))).toBeVisible()
   await page.goto('/family')
-  await expect(page).toHaveURL(/\/sign-in\?next=\/family$/)
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Ffamily$/)
   expect(errors).toEqual([])
 })
 
@@ -70,7 +70,8 @@ test('an unknown address shows the 404 page', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'This page didn\'t make the cut' })).toBeVisible()
   await expect(page).toHaveTitle('Page not found · Be Sport Smart')
   // A MUI button rendered as a link keeps its own text colour (navy on gold), not B3a's link blue (tokens.css).
-  const button = page.getByRole('link', { name: 'Back to the start' })
+  // G6-C7: a guest's way back is "Home" (and "Standings").
+  const button = page.getByRole('link', { name: 'Home', exact: true })
   await expect(button).toHaveCSS('color', 'rgb(20, 33, 61)')
   await expect(button).toHaveCSS('text-decoration-line', 'none')
   const SHOTS = process.env.NOTIFICATION_SHOTS

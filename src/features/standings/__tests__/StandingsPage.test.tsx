@@ -9,6 +9,7 @@ import { rankTierText } from '../../../components/vh/strings';
 import type { AthleteSource } from '../../../domain/athlete';
 import { resetClock, setClock } from '../../../domain/clock';
 import { AthleteSourceProvider } from '../../../stores/athleteSource';
+import { useConnectionStore } from '../../../stores/ConnectionStore';
 import { useMeasuresStore } from '../../../stores/MeasuresStore';
 import { useSportCatalogStore } from '../../../stores/SportCatalogStore';
 import { mockCommands } from '../../../test/apiMock';
@@ -392,14 +393,18 @@ describe('states', () => {
     expect(screen.queryByRole('table')).toBeNull();
   });
 
-  it('error with earlier results: rows kept, a toast with Retry calls refresh()', async () => {
-    const user = userEvent.setup();
+  it('error with earlier results: rows kept, the announcer strip says so with Retry, which calls refresh()', async () => {
     const refresh = vi.fn(() => Promise.resolve());
-    renderPage(miaSource({ status: 'error', refresh }));
+    const { unmount } = renderPage(miaSource({ status: 'error', refresh }));
     expect(sportRows()).toHaveLength(33);
-    expect(await screen.findByText('Couldn’t update the standings.')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Retry' }));
+    await waitFor(() => expect(useConnectionStore.getState().serverError).toMatchObject({
+      source: 'standings', lead: 'Couldn’t refresh the standings.', rest: 'These are the last ones we had.',
+    }));
+    useConnectionStore.getState().serverError?.retry?.();
     expect(refresh).toHaveBeenCalledTimes(1);
+    // The line goes when the page does.
+    unmount();
+    expect(useConnectionStore.getState().serverError).toBeNull();
   });
 
   it('error without results: the empty state with Try again', async () => {

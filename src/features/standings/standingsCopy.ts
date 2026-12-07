@@ -218,8 +218,6 @@ export function stateText(name: string | null, gender: Gender | null, t: Transla
     failedTitle: t('standings.state.failedTitle', { defaultValue: 'Couldn’t load the standings' }),
     failedText: t('standings.state.failedText', { defaultValue: 'Check the connection and try again.' }),
     retry: t('standings.state.retry', { defaultValue: 'Try again' }),
-    toast: t('standings.state.toast', { defaultValue: 'Couldn’t update the standings.' }),
-    toastRetry: t('standings.state.toastRetry', { defaultValue: 'Retry' }),
     // README decision 15: every result is the same, so nothing is ranked.
     notRankedTitle: name
       ? t('standings.state.notRanked', { defaultValue: 'Fill a few more boxes to see {{name}}’s standings.', name })

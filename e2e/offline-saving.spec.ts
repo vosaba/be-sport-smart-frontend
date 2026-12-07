@@ -190,7 +190,8 @@ test.describe('seed parent, real API', () => {
     await page.route('**/api/**', (route) => (offline ? route.abort('internetdisconnected') : route.fallback()))
     await context.setOffline(true)
     await stamp(page, /^Weight, 58 kg/, 'Entry slip: Leo, Weight', '59')
-    await expect(bar(page)).toContainText('Couldn’t save. You look offline. The last stamp is kept on this device and nothing is lost.')
+    // The announcer strip says "You’re offline" (G6-C7), so the bar only says what happened to the stamp.
+    await expect(bar(page)).toContainText('Couldn’t save. The last stamp is kept on this device and nothing is lost.')
     await expect(page.getByRole('button', { name: 'Weight, 59 kg, stamped, not saved yet' })).toBeVisible()
     offline = false
     await context.setOffline(false)
@@ -209,7 +210,7 @@ test.describe('seed parent, real API', () => {
     await page.route(SAVE, (route) => route.abort('internetdisconnected'))
     await stamp(page, /^Weight, /, 'Entry slip: Mia, Weight', '39')
     await stamp(page, /^Long jump, /, 'Entry slip: Mia, Long jump', '165')
-    await expect(bar(page)).toContainText('Couldn’t save. You look offline. The last 2 stamps are kept on this device and nothing is lost.')
+    await expect(bar(page)).toContainText('Couldn’t save. The last 2 stamps are kept on this device and nothing is lost.')
     await expect(bar(page)).toHaveAttribute('role', 'alert')
     const weight = page.getByRole('button', { name: 'Weight, 39 kg, stamped, not saved yet' })
     await expect(weight).toBeVisible()
@@ -263,24 +264,25 @@ test.describe('seed parent, real API', () => {
     await expect(bar(page).getByRole('button')).toHaveCount(0)
     await shot(bar(page), 'app-desk-1440-savebar-rateLimited')
 
+    // A 401 on the save while signed in is a session that ran out (G6-C7): the app signs out on this device, the kept
+    // stamp stays in the parent's key, and the announcer strip says so with Sign in (no dialog).
     answer.status = 401
     answer.headers = {}
     await page.reload()
-    await expect(bar(page)).toContainText('Couldn’t save. Please sign in again. The last stamp is kept on this device.')
-    await shot(bar(page), 'app-desk-1440-savebar-unauthorized')
+    const strip = page.locator('.vh-strip-live')
+    await expect(strip).toContainText('You’ve been signed out. Sign in to carry on; what you stamped is kept on this device.')
+    await shot(strip, 'app-desk-1440-strip-signed-out')
     await page.setViewportSize(PHONE)
-    // The phone layout draws the page again.
-    await expect(page.locator('.sc-phone .sc-savebar')).toContainText('Please sign in again.')
-    await bar(page).scrollIntoViewIfNeeded()
+    await expect(strip).toContainText('Signed out. Your stamps are kept.')
     expect(await sidewaysScroll(page)).toBeLessThanOrEqual(0)
-    await expectHitArea(bar(page).getByRole('button', { name: 'Sign in' }), 'sign in')
-    await shot(bar(page), 'app-phone-375-savebar-unauthorized')
+    await expectHitArea(strip.getByRole('button', { name: 'Sign in' }), 'sign in')
+    await shot(strip, 'app-phone-375-strip-signed-out')
 
     // "Sign in" opens the sign-in page; signed in again (through the API: nobody types the seed password), the app
     // starts and sends the kept stamp.
     await page.unroute(SAVE)
-    await bar(page).getByRole('button', { name: 'Sign in' }).click()
-    await expect(page).toHaveURL(/\/sign-in$/)
+    await strip.getByRole('button', { name: 'Sign in' }).click()
+    await expect(page).toHaveURL(/\/sign-in\?reason=expired&next=%2Fscorecard/)
     await signIn(page.context().request, 'PARENT')
     await page.goto('/scorecard')
     await expect(page.getByRole('button', { name: 'Weight, 31 kg, stamped' })).toBeVisible()

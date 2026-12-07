@@ -130,7 +130,7 @@ test.describe('desktop, 1440', () => {
     // G6-C3: a guest has the product tabs (no athlete tabs, no bell) and Sign in comes back to this page.
     await expect(page.getByRole('navigation', { name: 'Product' })).toBeVisible()
     await expect(page.getByRole('navigation', { name: 'Athletes and family' })).toHaveCount(0)
-    await expect(page.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in?next=/scorecard')
+    await expect(page.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in?next=%2Fscorecard')
     await shot(page, 'desk-1440-guest')
   })
 

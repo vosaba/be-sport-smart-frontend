@@ -160,7 +160,7 @@ describe('the card after it started', () => {
     renderAt('/scorecard');
     await user.click((await screen.findAllByRole('button', { name: 'Add another child' }))[0]);
     await waitFor(() => expect(screen.getByTestId('location')).toHaveAttribute('data-path', '/sign-up'));
-    expect(screen.getByTestId('location')).toHaveAttribute('data-search', '?next=/family&intent=add-athlete');
+    expect(screen.getByTestId('location')).toHaveAttribute('data-search', '?next=%2Ffamily&intent=add-athlete');
     expect(screen.getByTestId('location').getAttribute('data-search')).not.toContain('Mia');
   });
 
@@ -193,7 +193,7 @@ describe('the card after it started', () => {
 
   it('the guest\'s Sign in link comes back to the page the guest is on', async () => {
     renderAt('/standings');
-    expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in?next=/standings');
+    expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in?next=%2Fstandings');
   });
 });
 
@@ -221,7 +221,7 @@ describe('Growth for a guest', () => {
     expect(screen.queryByRole('button', { name: 'Add weight' })).toBeNull();
     await user.click(screen.getByRole('button', { name: 'Create free account' }));
     await waitFor(() => expect(screen.getByTestId('location')).toHaveAttribute('data-path', '/sign-up'));
-    expect(screen.getByTestId('location')).toHaveAttribute('data-search', '?next=/growth&intent=growth');
+    expect(screen.getByTestId('location')).toHaveAttribute('data-search', '?next=%2Fgrowth&intent=growth');
   });
 
   it('with no height yet the projected height is a sample too, never an empty headline', async () => {

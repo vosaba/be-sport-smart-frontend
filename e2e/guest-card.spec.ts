@@ -116,7 +116,7 @@ test.describe('desktop, 1440', () => {
     await expect(page.getByTestId('growth-guest-keep')).toBeVisible()
     await shot(page, 'desk-1440-growth')
     await page.getByTestId('growth-guest-keep').getByRole('button', { name: 'Create free account' }).click()
-    await expect(page).toHaveURL(/\/sign-up\?next=\/growth&intent=growth$/)
+    await expect(page).toHaveURL(/\/sign-up\?next=%2Fgrowth&intent=growth$/)
   })
 
   test('Skip: no profile, Event S waits; "Who are you measuring?" opens the sheet again; Sign in comes back here', async ({ page }) => {
@@ -124,9 +124,9 @@ test.describe('desktop, 1440', () => {
     await sheet(page).getByRole('button', { name: 'Skip' }).click()
     await expect(sheet(page)).toBeHidden()
     await expect(page.getByRole('button', { name: 'Who are you measuring?' })).toBeVisible()
-    await expect(page.getByRole('link', { name: 'Sign in' }).first()).toHaveAttribute('href', '/sign-in?next=/scorecard')
+    await expect(page.getByRole('link', { name: 'Sign in' }).first()).toHaveAttribute('href', '/sign-in?next=%2Fscorecard')
     await page.goto('/family')
-    await expect(page).toHaveURL(/\/sign-in\?next=\/family$/)
+    await expect(page).toHaveURL(/\/sign-in\?next=%2Ffamily$/)
   })
 })
 
@@ -151,7 +151,7 @@ test.describe('phone, 375', () => {
     await expect(page.getByRole('banner').first().getByText('Mia’s card')).toBeVisible()
     await expect(page.getByRole('banner').first().getByText('Guest')).toBeVisible()
     const tabs = page.getByRole('navigation', { name: 'Product' })
-    await expect(tabs.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in?next=/scorecard')
+    await expect(tabs.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/sign-in?next=%2Fscorecard')
     await expectHit(tabs.getByRole('link', { name: 'Sign in' }), 'Sign in tab')
     await expectHitArea(page.getByRole('button', { name: 'Clear card' }), 'Clear card')
     await expectHitArea(page.getByRole('button', { name: 'Edit', exact: true }), 'Edit')

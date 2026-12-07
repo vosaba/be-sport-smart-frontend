@@ -194,7 +194,7 @@ describe('routes and redirects', () => {
     cleanup();
     renderAt('/family', 'guest');
     await pathIs('/sign-in');
-    expect(location()).toHaveAttribute('data-search', '?next=/family');
+    expect(location()).toHaveAttribute('data-search', '?next=%2Ffamily');
   });
 
   it('/family shows Retry when GetAthletes failed', async () => {
