@@ -1,0 +1,106 @@
+/* Compare (G2-C5): the tick boxes, the bar, and the tale of the tape. From p05 A (_src/d_g2.py CSS: .cmpbar, .cp) and p07 B
+   (.tp, .tp-card, table.tape, .evr) in redesign/03-varsity-heritage-individual-layouts/. Class names carry a `cmp-` (picking)
+   or `tp-` (tale of the tape) prefix, since page CSS is global. Tokens from theme/vh/tokens.css. */
+
+.cmp-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ---------- the tick box in a sport row ---------- */
+.cmp-tick { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -4px -8px -12px; cursor: pointer; }
+.cmp-tick input { appearance: none; margin: 0; width: 22px; height: 22px; border: 2px solid var(--ink); border-radius: 5px; background: var(--surface); display: grid; place-items: center;
+  cursor: pointer; flex: none; }
+.cmp-tick input::after { content: ""; width: 11px; height: 6px; border-left: 3px solid var(--navy-900); border-bottom: 3px solid var(--navy-900); transform: translateY(-1px) rotate(-45deg); opacity: 0; }
+.cmp-tick input:checked { background: var(--gold-400); }
+.cmp-tick input:checked::after { opacity: 1; }
+.cmp-tick input:disabled { border-color: var(--line-strong); background: var(--surface-sunken); cursor: not-allowed; }
+.cmp-tick input:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.st-mrow__lead .cmp-tick { margin: -8px 0 -8px -6px; }
+
+/* The note at the end of the chip row (desktop). */
+.cmp-note { display: inline-flex; gap: 7px; align-items: center; margin-left: 6px; font-size: 14.5px; color: var(--ink-2); }
+.cmp-note .vh-ico { width: 18px; height: 18px; flex: none; }
+
+/* ---------- the bar ---------- */
+.cmp-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000; display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding: 10px 40px;
+  background: var(--navy-900); color: var(--cream-50); border-top: 3px solid var(--gold-400); }
+.cmp-bar > .vh-ico { color: var(--gold-400); width: 22px; height: 22px; flex: none; }
+.cmp-bar__lab { font-family: var(--font-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+.cmp-bar__sp { flex: 1 1 0; min-width: 0; }
+.cmp-chip { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 2px 0 5px; border-radius: 999px; background: var(--cream-50); color: var(--ink); font-weight: 600; font-size: 15px; }
+.cmp-chip .vh-pt { flex: none; }
+.cmp-chip button { position: relative; border: 0; background: none; width: 28px; height: 28px; display: grid; place-items: center; cursor: pointer; color: var(--ink-2); border-radius: 50%; padding: 0; }
+.cmp-chip button::before { content: ""; position: absolute; left: 50%; top: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%); }
+.cmp-chip button .vh-ico { width: 15px; height: 15px; }
+.cmp-chip button:focus-visible { outline: 3px solid var(--focus); outline-offset: 1px; }
+.cmp-empty { display: inline-flex; align-items: center; height: 38px; padding: 0 14px; border: 2px dashed rgba(255, 252, 245, .45); border-radius: 999px; color: #C5D1E6; font-weight: 500; font-size: 15px; }
+.cmp-limit { font-size: 14.5px; color: #FFE7A8; font-weight: 600; }
+.vh-root .cmp-bar .cmp-clear { position: relative; border: 0; background: none; color: #C5D1E6; font: 600 15px var(--font-body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 0 6px; min-height: 44px; }
+.vh-root .cmp-bar .cmp-clear:hover { color: var(--cream-50); }
+.vh-root .cmp-bar .cmp-clear:focus-visible { outline: 3px solid var(--gold-400); outline-offset: 1px; border-radius: 4px; }
+.cmp-bar .MuiButton-root.Mui-disabled { background: rgba(255, 252, 245, .12); color: #C5D1E6; border-color: rgba(255, 252, 245, .35); }
+.cmp-bar .MuiButton-root:focus-visible, .cmp-bar .MuiButton-root.Mui-focusVisible { outline: 3px solid var(--cream-50); outline-offset: 2px; }
+.cmp-spacer { display: block; width: 100%; }
+
+/* Phones: above the tab bar, two controls. */
+.cmp-bar--m { bottom: calc(59px + env(safe-area-inset-bottom, 0px)); padding: 8px 12px; gap: 6px 12px; border-top-width: 2px; }
+.cmp-bar--m .cmp-limit { flex-basis: 100%; font-size: 13.5px; }
+.cmp-bar--m .cmp-clear { flex: none; }
+.cmp-bar--m .MuiButton-root { flex: 1; padding: 0 8px; }
+
+/* ---------- "Compare with…" ---------- */
+.sd-acts .cmp-with { flex: 1 1 auto; }
+
+/* ---------- the tale of the tape ---------- */
+.tp { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; min-width: 0; }
+@media (min-width: 1100px) { .tp { grid-template-columns: 400px minmax(0, 1fr); gap: 28px; } }
+.tp--m { gap: 10px; }
+.tp-why { min-width: 0; }
+.vh-root a.tp-back { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; font-family: var(--font-label); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: 13.5px;
+  text-decoration: none; color: var(--ink); }
+.tp-back .vh-ico { width: 16px; height: 16px; }
+.vh-root .tp-h { font-family: var(--font-display); font-weight: 400; font-size: 34px; margin: 2px 0 2px; line-height: 1.15; }
+.vh-root .tp--m .tp-h { font-size: 21px; line-height: 1.12; margin: 0; }
+.tp-h:focus { outline: none; }
+.tp-h:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.tp-lead { margin: 0 0 14px; color: var(--ink-2); font-size: 16.5px; }
+.tp-sub { margin: 0 0 4px; color: var(--ink-2); font-size: 14.5px; }
+.tp-card { border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); padding: 14px 16px; margin-bottom: 14px; min-width: 0; box-shadow: 0 4px 0 rgba(20, 33, 61, .14); }
+.vh-root .tp-card h2 { font-family: var(--font-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 14.5px; margin: 0 0 8px; }
+.tp-card ul { margin: 0; padding-left: 18px; display: grid; gap: 7px; font-size: 15.5px; line-height: 1.4; }
+.tp-card p { margin: 0; font-size: 15px; color: var(--ink-2); }
+.tp-card--wait { display: flex; gap: 10px; align-items: center; }
+.tp--m .tp-card { margin-bottom: 0; }
+.tp-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.tp-acts--m { margin-top: 2px; }
+.tp-acts--m > * { flex: 1; }
+.tp-t { padding: 6px 18px 14px; margin-bottom: 0; overflow: hidden; }
+.tp--m .tp-t { border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); padding: 2px 8px 10px; box-shadow: 0 4px 0 rgba(20, 33, 61, .14); }
+
+table.tp-tape { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.tp-tape thead td { width: 34%; }
+.tp-tape thead th { padding: 12px 10px 10px; text-align: left; font-weight: 400; vertical-align: bottom; }
+.tp-tape thead th b { display: block; font-family: var(--font-display); font-weight: 400; font-size: 20px; margin-top: 4px; overflow-wrap: anywhere; line-height: 1.15; }
+.tp-tape thead th small { font-family: var(--font-num); font-size: 13px; color: var(--ink-2); }
+.tp-tape tbody th[scope=row] { text-align: left; padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.tp-tape tbody th[scope=row] b { display: block; font-size: 16px; font-weight: 600; }
+.tp-tape tbody th .sd-cell { justify-self: start; text-align: left; font-size: 13.5px; }
+.tp-tape tbody th .sd-val { justify-content: flex-start; font-size: 13.5px; }
+.tp-tape tbody th .vh-badge { height: 20px; font-size: 11.5px; }
+.tp-tape td.tp-bar { padding: 7px 10px; border-bottom: 1px solid var(--line); border-left: 1px dashed var(--line-strong); }
+.tp-tape td.tp-bar i { display: block; height: 16px; border-radius: 0 4px 4px 0; background: var(--navy-800); min-width: 0; }
+.tp-tape td.tp-bar--top i { background: var(--gold-400); box-shadow: inset 0 0 0 2px var(--navy-900); }
+.tp-tape td.tp-bar--none i { height: 2px; width: 14px !important; background: var(--line-strong); margin-top: 7px; }
+.tp-tape tr.tp-grp th { text-align: left; font-family: var(--font-label); font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; color: var(--red-600);
+  padding: 12px 0 5px; border-bottom: 2px solid var(--ink); }
+.tp-skel { display: block; height: 30px; margin: 6px 0; border-radius: 6px; background: var(--cream-300); }
+@media (prefers-reduced-motion: no-preference) { .tp-skel { animation: tp-pulse 1.4s ease-in-out infinite; } @keyframes tp-pulse { 50% { opacity: .55; } } }
+
+/* Phones: three narrow columns (p07 B phone 1). */
+table.tp-tape--m thead td { width: 37%; }
+.tp-tape--m thead th { padding: 6px 4px 8px 6px; }
+.tp-tape--m thead th b { font-size: 13.5px; font-family: var(--font-body); font-weight: 700; margin-top: 3px; }
+.tp-tape--m thead th small { display: block; font-size: 11.5px; }
+.tp-tape--m td.tp-bar { padding: 7px 6px; }
+.tp-tape--m tbody th[scope=row] { padding-right: 6px; }
+.tp-tape--m tbody th[scope=row] b { font-size: 15px; }
+.tp-tape--m td.tp-bar i { height: 13px; }
+.tp-tape--m tbody th .sd-cell, .tp-tape--m tbody th .sd-val { white-space: normal; }

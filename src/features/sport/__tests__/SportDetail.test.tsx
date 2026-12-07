@@ -492,8 +492,15 @@ describe('At Combine Day', () => {
 
 describe('the actions row (C5 and C6 fill its two slots)', () => {
   it('is hidden while both slots are empty', () => {
-    renderAt(leoVolleyball());
+    setWidth(1440);
+    const panel = (ctx: Parameters<typeof sportDetailPanel>[0]) => <SlotHarness ctx={ctx} slots={{ compare: null, share: null }} />;
+    render(tree(leoVolleyball(), ['/standings/volleyball'], undefined, panel as never));
     expect(screen.queryByTestId('sport-actions')).toBeNull();
+  });
+
+  it('holds C5’s "Compare with…" from the app’s own slot (C6 fills the share slot)', () => {
+    renderAt(leoVolleyball());
+    expect(within(screen.getByTestId('sport-actions')).getByRole('button', { name: 'Compare with…' })).toBeInTheDocument();
   });
 
   it('draws what a filled slot gives, with the sport and the mode', () => {

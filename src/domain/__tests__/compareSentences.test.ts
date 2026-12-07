@@ -19,7 +19,7 @@ function input(sports: TapeSport[], over: Partial<SentenceInput> = {}, values: R
     order: ORDER,
     nameOf,
     inSentence,
-    valueOf: (m) => values[m] ?? null,
+    valueText: (m) => values[m] ?? null,
     phase: 'requested' as CombineDayPhase,
     athleteName: 'Mia',
     ...over,

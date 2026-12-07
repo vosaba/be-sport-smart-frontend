@@ -86,7 +86,7 @@ export interface SentenceInput {
   /** "the shuttle run", "throw speed": for sentence 3 (static i18n `compare.measureInSentence.<measure>`). */
   inSentence: (measure: string) => string;
   /** The card's value as text ("148 cm"); null when the card holds none (empty, Not sure, Didn't test, timed event waiting). */
-  valueOf: (measure: string) => string | null;
+  valueText: (measure: string) => string | null;
   /** G5's phase for the timed events; `none` while G5 isn't built. */
   phase: CombineDayPhase;
   /** The athlete's name; null for a guest card without one. */
@@ -140,7 +140,7 @@ function leanItem(set: LeanSet, first: boolean, stampedBefore: boolean, input: S
     : (first ? 'leanOne' : 'leanOneInstead');
   const lean = say(key, t, { sports: lead, measures });
 
-  const values = set.measures.map((m) => ({ measure: m, value: input.valueOf(m) }));
+  const values = set.measures.map((m) => ({ measure: m, value: input.valueText(m) }));
   const open = values.filter((v) => v.value === null).map((v) => v.measure);
   let status = '';
   let stamped = false;
@@ -163,7 +163,7 @@ function leanItem(set: LeanSet, first: boolean, stampedBefore: boolean, input: S
 /** Sentence 3: the timed event one sport alone uses most, while the card has no value for it. */
 function combineItem(input: SentenceInput): SentenceItem | null {
   const t = input.t ?? defaultsOnly;
-  const candidates = input.tape.differ.filter((row) => input.atFacility(row.measure) && input.valueOf(row.measure) === null)
+  const candidates = input.tape.differ.filter((row) => input.atFacility(row.measure) && input.valueText(row.measure) === null)
     .map((row) => {
       const max = Math.max(...row.levels);
       const holders = row.levels.flatMap((l, i) => (l === max ? [i] : []));

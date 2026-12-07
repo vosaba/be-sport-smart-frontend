@@ -33,6 +33,8 @@ export const paths = {
   standingsSport: (slug: string) => `/standings/${encodeURIComponent(slug)}`,
   sport: (slug: string) => `/sports/${encodeURIComponent(slug)}`,
   shared: (code: string) => `/shared/${encodeURIComponent(code)}`,
+  /** The compare view (G2-C5): sport slugs only, never a child. */
+  compare: (slugs: readonly string[]) => `${routes.standings}?compare=${slugs.map((s) => encodeURIComponent(s)).join(',')}`,
   /** An athlete page for one athlete: `/scorecard?a=<id>`. */
   forAthlete: (path: string, athleteId: string) => `${path}?a=${encodeURIComponent(athleteId)}`,
 };

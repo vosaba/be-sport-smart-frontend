@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import type { AthleteSource } from '../../domain/athlete';
 import type { CatalogueEntry } from '../../domain/sports/catalogue';
+import { CompareWithButton } from '../compare/CompareWithButton';
 
 /** What a slot gets to draw its action. */
 export interface SportActionsContext {
@@ -23,7 +24,7 @@ type Slot = ((ctx: SportActionsContext) => ReactNode) | null;
 // │ The two slots. C5 sets COMPARE_SLOT ("Compare with…", CompareWithButton); C6 sets SHARE_SLOT ("Share sport   │
 // │ page" and its note, ShareSportButton). One line each.                                                         │
 // └──────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
-const COMPARE_SLOT: Slot = null;
+const COMPARE_SLOT: Slot = (ctx) => <CompareWithButton {...ctx} />;
 const SHARE_SLOT: Slot = null;
 
 export interface SportActionsProps extends SportActionsContext {

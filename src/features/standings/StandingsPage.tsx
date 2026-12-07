@@ -4,6 +4,7 @@ import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Navigate, Link as RouterLink, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 import { EmptyState } from '../../components/vh';
+import { MIN_PICKS, slugsInAddress, validPicks } from '../../domain/compare';
 import type { CatalogueEntry } from '../../domain/sports/catalogue';
 import type { Translate } from '../../domain/translate';
 import { useSportName } from '../../hooks/useSportName';
@@ -61,6 +62,19 @@ export interface StandingsSlots {
   filtersExtra?: ReactNode;
   /** C5: the compare bar after the list. */
   after?: ReactNode;
+  /**
+   * C5: the compare view ("Tale of the tape"), drawn in place of the header and the list when the address holds two or
+   * three valid sports (`/standings?compare=a,b,c`; invalid and repeated ones are ignored; fewer than two valid shows the
+   * list as usual).
+   */
+  tape?: (ctx: StandingsTapeContext) => ReactNode;
+}
+
+export interface StandingsTapeContext {
+  data: StandingsData;
+  /** Two or three sport slugs, in address order. */
+  slugs: string[];
+  phone: boolean;
 }
 
 /**
@@ -128,7 +142,7 @@ function useOpenGroups(groupKeys: string[], playedGroups: Set<string>, highlight
   return { showPositions, setShowPositions, isOpen, toggle, resetClosed };
 }
 
-export function StandingsView({ data, entry, onSportPage, panel, lead, filtersExtra, after }: StandingsViewProps) {
+export function StandingsView({ data, entry, onSportPage, panel, lead, filtersExtra, after, tape }: StandingsViewProps) {
   const { t: ts } = useStaticTranslation();
   const t: Translate = useCallback((key, options) => ts(key, options ?? {}) as string, [ts]);
   const { sportName, positionName, ordinal } = useSportName();
@@ -136,6 +150,7 @@ export function StandingsView({ data, entry, onSportPage, panel, lead, filtersEx
   const compact = useMediaQuery(COMPACT_TABLE_QUERY, { noSsr: true });
   const beside = useMediaQuery(PANEL_BESIDE_QUERY, { noSsr: true });
   const navigate = useNavigate();
+  const { search } = useLocation();
 
   const { athlete, rows, total, status, ranking, boxes, source, retry } = data;
   const name = athlete?.name ?? null;
@@ -243,6 +258,14 @@ export function StandingsView({ data, entry, onSportPage, panel, lead, filtersEx
         {after}
       </>
     );
+  }
+
+  // The compare view (C5): two or three valid sports in the address, on /standings only.
+  if (tape && !onSportPage && rows.length > 0 && data.catalogueLoaded) {
+    const slugs = validPicks(slugsInAddress(search), (slug) => { const e = data.bySlug(slug); return e !== null && !e.position; });
+    if (slugs.length >= MIN_PICKS) {
+      return <div className={phone ? 'st-pad st-pad--phone' : 'st-pad'}>{tape({ data, slugs, phone })}</div>;
+    }
   }
 
   // Phones: a sport in the address is a full page in place of the list (C4), with its own way back.

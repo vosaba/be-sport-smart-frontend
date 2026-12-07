@@ -20,6 +20,8 @@ const TEXT = {
   go: 'Compare',
   goN: 'Compare {{count}} sports',
   pickMore: 'Pick 1 more',
+  // Said to screen readers when a pick is added or removed.
+  picked: '{{count}} of {{max}} sports picked',
   // Proposed: the page map's "limit reached" state.
   limit: 'Up to {{max}} sports. Remove one to swap.',
   // "Compare with…" in a sport's actions row.

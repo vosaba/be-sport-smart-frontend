@@ -1895,6 +1895,7 @@
     "go": "Compare",
     "goN": "Compare {{count}} sports",
     "pickMore": "Pick 1 more",
+    "picked": "{{count}} of {{max}} sports picked",
     "limit": "Up to {{max}} sports. Remove one to swap.",
     "withButton": "Compare with…",
     "title": "Tale of the tape",

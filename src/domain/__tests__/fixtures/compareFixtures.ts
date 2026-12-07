@@ -1,8 +1,8 @@
 // Compare's fixtures: the design's made-up levels (redesign/03-varsity-heritage-individual-layouts/_src/d_g2.py USES)
 // with the real measure names, the design's measure order (d_card.py M), and Mia's design card (MIA_ST). Made-up
 // athlete; never the dev seed.
-import type { SportUse } from '../../sports/catalogue';
 import type { TapeSport } from '../../compare';
+import type { SportUse } from '../../sports/catalogue';
 
 export const M = {
   age: 'age', gender: 'gender', height: 'height', weight: 'weight', wing: 'wing_span', body: 'somatotype', face: 'jawline', blood: 'blood_type',
