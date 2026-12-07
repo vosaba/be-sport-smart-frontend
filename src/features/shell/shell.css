@@ -106,7 +106,7 @@
 .shell-mtop .shell-who .vh-av, .shell-mtop .shell-who__mark { width: 26px; height: 26px; font-size: 13px; }
 .shell-mtop .shell-end { gap: 2px; }
 .shell-mtop .shell-email { font-size: 14px; max-width: 16ch; }
-.shell-mtop .shell-end { min-width: 0; }
+.shell-mtop .shell-end { min-width: 0; flex: 0 1 auto; } /* G5-C9: staff have two admin icons; the email gives way (ellipsis) before it overlaps them */
 .shell-iconlink, .vh-root a.shell-iconlink { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); flex: none; border: 0; background: none; cursor: pointer; padding: 0; }
 .vh-root .shell-iconlink[aria-current="page"] { background: var(--navy-800); color: var(--cream-50); }
 

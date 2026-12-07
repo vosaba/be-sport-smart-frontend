@@ -1,6 +1,7 @@
 import { FC, ReactElement } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 
+import { CombineDayAdminPage } from "../features/combine-day/staff/CombineDayAdminPage";
 import { FamilyPage } from "../features/family/FamilyPage";
 import { GrowthPage } from "../features/growth/GrowthPage";
 import { signInPath } from "../features/guest/guestLinks";
@@ -70,7 +71,7 @@ const MainRoutes: FC = (): ReactElement => {
 
         {/* Staff pages. */}
         <Route path={routes.sportScoreData} element={<SportManagerPage/>} />
-        <Route path={routes.adminCombineDay} element={soon("CombineDayAdmin", "G5")} />
+        <Route path={routes.adminCombineDay} element={<CombineDayAdminPage />} />
 
         <Route path="*" element={<NotFoundPage />} />
       </Routes>

@@ -96,6 +96,54 @@ describe('codes with values from errorData', () => {
   });
 });
 
+describe('Combine Day staff codes (G5-C6, G5-C7)', () => {
+  it.each([
+    ['TicketNotBooked', { ticketId: 't1', status: 'Cancelled' }, 'Results can be entered for a booked ticket only.'],
+    ['CombineDayAthleteRemoved', { ticketId: 't1' }, 'That athlete was removed, so there is nobody to save results for.'],
+    ['CombineDayResultsChanged', { ticketId: 't1' }, 'Someone saved these results at the same moment. Reload to see them, then save again.'],
+    ['CombineDayDateInvalid', { field: 'scheduledOn', today: '2026-12-07' }, 'Pick a date from 7 Dec 2026 on.'],
+    ['CombineDayStartTimeInvalid', { field: 'startTime' }, 'Type the start time, like 10:30.'],
+    ['TimeZoneUnknown', { field: 'timeZoneId' }, 'Pick a known time zone.'],
+    ['CombineDayPlaceInvalid', { field: 'placeName', maxLength: '100' }, 'Type the place, up to 100 characters.'],
+    ['StaffNoteInvalid', { field: 'note', maxLength: '500' }, 'Keep the note to 500 characters.'],
+  ])('%s', (code, data, text) => {
+    expect(message(httpError(400, body(code, data)))).toBe(text);
+  });
+
+  it.each([
+    ['Count', {}, 'Enter between one and three results.'],
+    ['Duplicate', { index: '1', measure: 'kick' }, 'That measure appears twice.'],
+    ['NotFacility', { index: '0', measure: 'height' }, 'Combine Day doesn’t measure that.'],
+    ['Missing', { index: '0', measure: 'kick' }, 'Type a value or switch on Didn’t test.'],
+    ['ValueAndNotation', { index: '0', measure: 'kick' }, 'Type a value or switch on Didn’t test, not both.'],
+    ['Notation', { index: '0', measure: 'kick' }, 'Only Didn’t test can be saved without a value.'],
+    ['Value', { index: '0', measure: 'shuttle_run', min: '6', max: '30' }, 'Between 6 and 30 sec.'],
+    ['Value', { index: '1', measure: 'throw', min: '3', max: '45' }, 'Between 3 and 45 m/s.'],
+    ['Value', { index: '1', measure: 'throw', min: '', max: '' }, 'That value can’t be saved. Check it.'],
+  ])('CombineDayResultsInvalid, reason %s %j', (reason, data, text) => {
+    expect(message(httpError(400, body('CombineDayResultsInvalid', { field: 'results', reason, ...data })))).toBe(text);
+  });
+
+  it.each([
+    ['Format', {}, 'Pick the day measured.'],
+    ['BeforeVisit', { earliest: '2027-03-13' }, 'Pick the day of the visit, 13 Mar 2027, or later.'],
+    ['Future', { latest: '2027-03-14' }, 'Pick 14 Mar 2027 or earlier: results can’t be dated in the future.'],
+    ['Locked', { measuredOn: '2027-03-13' }, 'This ticket’s results are dated 13 Mar 2027. Corrections keep that day.'],
+    ['OtherTicket', { measuredOn: '2027-03-13' }, 'Another visit of this athlete has results on 13 Mar 2027. Pick another day.'],
+  ])('CombineDayMeasuredOnInvalid, reason %s', (reason, data, text) => {
+    expect(message(httpError(400, body('CombineDayMeasuredOnInvalid', { field: 'measuredOn', reason, ...data })))).toBe(text);
+  });
+
+  it('an unknown reason, or a reason without its day, is the plain line, never the raw value', () => {
+    expect(message(httpError(400, body('CombineDayResultsInvalid', { reason: 'Surprise' })))).toBe('Those results can’t be saved. Check them and try again.');
+    expect(message(httpError(400, body('CombineDayMeasuredOnInvalid', { reason: 'Future' })))).toBe('That day can’t be used.');
+  });
+
+  it('an unknown ticket is the 404 line', () => {
+    expect(message(httpError(404, { type: 'x', title: 'Not Found', status: 404 }))).toBe('That isn’t here any more. Reload the page.');
+  });
+});
+
 describe('the map', () => {
   const en = staticEn as unknown as { apiErrors: Record<string, string> };
 
@@ -106,6 +154,10 @@ describe('the map', () => {
       const timed = code === 'RateLimited' || code === 'TooManyTries';
       const keys = timed ? [`${entry.key}_seconds`, `${entry.key}_minutes`] : [entry.key];
       if (entry.plain) keys.push(entry.plain);
+      if (code === 'CombineDayResultsInvalid') {
+        keys.push(...['Count', 'Duplicate', 'NotFacility', 'Missing', 'ValueAndNotation', 'Notation', 'Value', 'ValueRange'].map((r) => `${entry.key}_${r}`));
+      }
+      if (code === 'CombineDayMeasuredOnInvalid') keys.push(...['Format', 'BeforeVisit', 'Future', 'Locked', 'OtherTicket'].map((r) => `${entry.key}_${r}`));
       for (const key of keys) if (typeof en.apiErrors[key] !== 'string') missing.push(`${code}: ${key}`);
     }
     expect(missing).toEqual([]);

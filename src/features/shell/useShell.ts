@@ -32,9 +32,6 @@ export const PHONE_SHEET_FROM = 5;
 /** Below this width the shell uses the phone top bar and bottom tabs (the Scorecard's phone layout too). */
 export const PHONE_QUERY = '(max-width: 599.95px)';
 
-/** Combine Day admin arrives with G5-C9; until then its links are not drawn (no links to a placeholder). */
-export const COMBINE_DAY_ADMIN_READY = false;
-
 export function pageKindOf(pathname: string): PageKind {
   const is = (patterns: readonly string[]) => patterns.some((path) => matchPath({ path, end: true }, pathname));
   if (is(athletePages)) return 'athlete';

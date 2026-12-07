@@ -135,12 +135,26 @@ describe('routes and redirects', () => {
   it.each([
     ['/combine-day', 'CombineDay'], ['/sports/volleyball', 'SportPage'],
     ['/shared/AbC123', 'SharedCard'],
-    ['/admin/combine-day', 'CombineDayAdmin'],
   ])('%s shows its development placeholder (%s)', async (path, page) => {
     api();
     renderAt(path, 'parent');
     await placeholder(page);
     expect(location()).toHaveAttribute('data-path', path);
+  });
+
+  it('/admin/combine-day is the staff page (G5-C9): a parent or guest without the Admin role goes home and nothing is fetched', async () => {
+    const spy = api({ 'core/evaluateComputations': evaluateComputationsHandler });
+    renderAt('/admin/combine-day', 'parent');
+    await pathIs('/scorecard');
+    expect(bodiesFor(spy, 'combineDay/staffGetCombineDayRequests')).toEqual([]);
+    expect(screen.queryByTestId('coming-soon')).toBeNull();
+  });
+
+  it('/admin/combine-day sends a guest home too', async () => {
+    const spy = api({ 'core/evaluateComputations': evaluateComputationsHandler });
+    renderAt('/admin/combine-day', 'guest');
+    await waitFor(() => expect(location()).not.toHaveAttribute('data-path', '/admin/combine-day'));
+    expect(bodiesFor(spy, 'combineDay/staffGetCombineDayRequests')).toEqual([]);
   });
 
   it('/unsubscribe is the unsubscribe page (G5-C4), for guests too', async () => {

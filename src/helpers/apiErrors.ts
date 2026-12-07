@@ -11,6 +11,7 @@ import { isAxiosError } from 'axios';
 import { isSaveError, toSaveError } from '../api/errors';
 import type { SaveError, SaveErrorKind } from '../domain/athlete';
 import { isIsoDate, shortDateYear } from '../domain/dates';
+import { measureUnit } from '../domain/measures';
 import type { Translate } from '../features/scorecard/translate';
 
 type Data = Record<string, unknown>;
@@ -96,6 +97,19 @@ export const API_ERROR_CODES: Readonly<Record<string, CodeMessage>> = {
   CombineDayTooLate: { key: 'combineDayTooLate' },
   TicketNotOpen: { key: 'ticketNotOpen' },
   CancelReasonInvalid: { key: 'cancelReasonInvalid' },
+  // Combine Day, staff side (G5-C6, G5-C7). A "reason" in errorData picks the line (the `unit` suffix); a value fills in
+  // from errorData only, so a measure's range reads "Between 6 and 30 sec".
+  TicketNotBooked: { key: 'ticketNotBooked' },
+  CombineDayAthleteRemoved: { key: 'combineDayAthleteRemoved' },
+  CombineDayResultsChanged: { key: 'combineDayResultsChanged' },
+  CombineDayResultsInvalid: { key: 'combineDayResultsInvalid', values: resultsInvalidValues, plain: 'combineDayResultsInvalid' },
+  CombineDayMeasuredOnInvalid: { key: 'combineDayMeasuredOnInvalid', values: measuredOnInvalidValues, plain: 'combineDayMeasuredOnInvalid' },
+  CombineDayDateInvalid: { key: 'combineDayDateInvalidToday', values: (d) => all({ today: date(d, 'today') }), plain: 'combineDayDateInvalid' },
+  CombineDayStartTimeInvalid: { key: 'combineDayStartTimeInvalid' },
+  TimeZoneUnknown: { key: 'timeZoneUnknown' },
+  CombineDayPlaceInvalid: { key: 'combineDayPlaceInvalidMax', values: (d) => all({ max: num(d, 'maxLength') }), plain: 'combineDayPlaceInvalid' },
+  StaffNoteInvalid: { key: 'staffNoteInvalidMax', values: (d) => all({ max: num(d, 'maxLength') }), plain: 'staffNoteInvalid' },
+  CombineDayFilterInvalid: { key: 'invalid' },
   // Notifications and email (G5).
   UnsubscribeLinkInvalid: { key: 'unsubscribeLinkInvalid' },
   TooManyNotificationIds: { key: 'invalid' },
@@ -108,6 +122,33 @@ export const API_ERROR_CODES: Readonly<Record<string, CodeMessage>> = {
   DeleteAccountIncomplete: { key: 'deleteAccountIncomplete' },
   ResetLinkInvalid: { key: 'resetLinkInvalid' },
 };
+
+const RESULTS_REASONS = new Set(['Count', 'Duplicate', 'NotFacility', 'Missing', 'ValueAndNotation', 'Notation', 'Value']);
+const MEASURED_ON_REASONS = new Set(['Format', 'BeforeVisit', 'Future', 'Locked', 'OtherTicket']);
+
+/** CombineDayResultsInvalid: one line per reason; Value says the range when the server sent it. */
+function resultsInvalidValues(data: Data): Record<string, string> | null {
+  const reason = str(data, 'reason');
+  if (!reason || !RESULTS_REASONS.has(reason)) return null;
+  if (reason !== 'Value') return { unit: reason };
+  const min = str(data, 'min');
+  const max = str(data, 'max');
+  return min !== undefined && max !== undefined
+    ? { unit: 'ValueRange', min, max, measureUnit: measureUnit(str(data, 'measure') ?? '') }
+    : { unit: reason };
+}
+
+/** CombineDayMeasuredOnInvalid: one line per reason, with the day it names. */
+function measuredOnInvalidValues(data: Data): Record<string, string> | null {
+  const reason = str(data, 'reason');
+  if (!reason || !MEASURED_ON_REASONS.has(reason)) return null;
+  if (reason === 'Format') return { unit: reason };
+  const named: Record<string, string | undefined> = {
+    BeforeVisit: date(data, 'earliest'), Future: date(data, 'latest'), Locked: date(data, 'measuredOn'), OtherTicket: date(data, 'measuredOn'),
+  };
+  const day = named[reason];
+  return day ? { unit: reason, day } : null;
+}
 
 /** 5xx codes the app words itself; every other 5xx is the short server message. */
 const SERVER_CODES_WORDED = new Set(['CatalogNotReady', 'DeleteAccountIncomplete']);

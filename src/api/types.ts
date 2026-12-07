@@ -59,3 +59,14 @@ export type ChannelPreferencesDto = S['ChannelPreferencesDto'];
 export type UpdateNotificationPreferencesRequest = S['UpdateNotificationPreferencesRequest'];
 export type UnsubscribeEmailRequest = S['UnsubscribeEmailRequest'];
 export type UnsubscribeEmailResponse = S['UnsubscribeEmailResponse'];
+
+// Combine Day, staff side (G5-C6, G5-C7).
+export type StaffCombineDayRequestDto = S['StaffCombineDayRequestDto'];
+export type StaffCombineDayTicketDto = S['StaffCombineDayTicketDto'];
+export type StaffCombineDayCounts = S['StaffCombineDayCounts'];
+export type StaffGetCombineDayRequestsRequest = S['StaffGetCombineDayRequestsRequest'];
+export type StaffGetCombineDayRequestsResponse = S['StaffGetCombineDayRequestsResponse'];
+export type StaffMarkCombineDayContactedRequest = S['StaffMarkCombineDayContactedRequest'];
+export type StaffConfirmCombineDayTicketsRequest = S['StaffConfirmCombineDayTicketsRequest'];
+export type StaffCancelCombineDayTicketsRequest = S['StaffCancelCombineDayTicketsRequest'];
+export type StaffSaveCombineDayResultsRequest = S['StaffSaveCombineDayResultsRequest'];

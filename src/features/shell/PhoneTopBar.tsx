@@ -69,10 +69,14 @@ function Chips({ shell }: { shell: ShellModel }) {
 function StaffLinks({ pathname }: { pathname: string }) {
   const { t } = useStaticTranslation();
   const on = pathname === routes.sportScoreData;
+  const combineDayOn = pathname === routes.adminCombineDay;
   return (
     <nav className="shell-chips" aria-label={t('shell.productNav')}>
       <RouterLink to={routes.sportScoreData} className="shell-iconlink" aria-label={t('shell.admin.sportScoreData')} aria-current={on ? 'page' : undefined}>
         <VhIcon name="assessment" size={22} />
+      </RouterLink>
+      <RouterLink to={routes.adminCombineDay} className="shell-iconlink" aria-label={t('shell.admin.combineDayAdmin')} aria-current={combineDayOn ? 'page' : undefined}>
+        <VhIcon name="ticket" size={22} />
       </RouterLink>
     </nav>
   );

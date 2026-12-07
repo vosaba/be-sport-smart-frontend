@@ -11,7 +11,7 @@ import { AdminMenu } from './AdminMenu';
 import { Bell, type BellNotifications } from './Bell';
 import { isActive, useProductNav } from './productNav';
 import { ShellLogo } from './ShellLogo';
-import { COMBINE_DAY_ADMIN_READY, type ShellModel } from './useShell';
+import type { ShellModel } from './useShell';
 import { useSignOut } from './useSignOut';
 
 function NavLink({ to, icon, label, on }: { to: string; icon: VhIconName; label: string; on: boolean }) {
@@ -86,9 +86,7 @@ export function AppBar({ shell, notifications }: AppBarProps) {
       {variant === 'staff' && (
         <nav className="shell-nav" aria-label={t('shell.productNav')}>
           <NavLink to={routes.sportScoreData} icon="assessment" label={t('shell.admin.sportScoreData')} on={pathname === routes.sportScoreData} />
-          {COMBINE_DAY_ADMIN_READY && (
-            <NavLink to={routes.adminCombineDay} icon="ticket" label={t('shell.admin.combineDayAdmin')} on={pathname === routes.adminCombineDay} />
-          )}
+          <NavLink to={routes.adminCombineDay} icon="ticket" label={t('shell.admin.combineDayAdmin')} on={pathname === routes.adminCombineDay} />
         </nav>
       )}
 

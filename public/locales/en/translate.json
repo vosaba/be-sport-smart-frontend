@@ -290,6 +290,32 @@
     "combineDayTooLate": "That visit has started already.",
     "ticketNotOpen": "That request isn’t open any more.",
     "cancelReasonInvalid": "Choose a reason.",
+    "ticketNotBooked": "Results can be entered for a booked ticket only.",
+    "combineDayAthleteRemoved": "That athlete was removed, so there is nobody to save results for.",
+    "combineDayResultsChanged": "Someone saved these results at the same moment. Reload to see them, then save again.",
+    "combineDayResultsInvalid": "Those results can’t be saved. Check them and try again.",
+    "combineDayResultsInvalid_Count": "Enter between one and three results.",
+    "combineDayResultsInvalid_Duplicate": "That measure appears twice.",
+    "combineDayResultsInvalid_NotFacility": "Combine Day doesn’t measure that.",
+    "combineDayResultsInvalid_Missing": "Type a value or switch on Didn’t test.",
+    "combineDayResultsInvalid_ValueAndNotation": "Type a value or switch on Didn’t test, not both.",
+    "combineDayResultsInvalid_Notation": "Only Didn’t test can be saved without a value.",
+    "combineDayResultsInvalid_Value": "That value can’t be saved. Check it.",
+    "combineDayResultsInvalid_ValueRange": "Between {{min}} and {{max}} {{measureUnit}}.",
+    "combineDayMeasuredOnInvalid": "That day can’t be used.",
+    "combineDayMeasuredOnInvalid_Format": "Pick the day measured.",
+    "combineDayMeasuredOnInvalid_BeforeVisit": "Pick the day of the visit, {{day}}, or later.",
+    "combineDayMeasuredOnInvalid_Future": "Pick {{day}} or earlier: results can’t be dated in the future.",
+    "combineDayMeasuredOnInvalid_Locked": "This ticket’s results are dated {{day}}. Corrections keep that day.",
+    "combineDayMeasuredOnInvalid_OtherTicket": "Another visit of this athlete has results on {{day}}. Pick another day.",
+    "combineDayDateInvalid": "Pick a date, today or later.",
+    "combineDayDateInvalidToday": "Pick a date from {{today}} on.",
+    "combineDayStartTimeInvalid": "Type the start time, like 10:30.",
+    "timeZoneUnknown": "Pick a known time zone.",
+    "combineDayPlaceInvalid": "Type the place.",
+    "combineDayPlaceInvalidMax": "Type the place, up to {{max}} characters.",
+    "staffNoteInvalid": "The note is too long.",
+    "staffNoteInvalidMax": "Keep the note to {{max}} characters.",
     "unsubscribeLinkInvalid": "This link has expired or isn’t valid any more.",
     "passwordIncorrect": "That password isn’t right.",
     "noPassword": "This account signs in with Google or GitHub, so it has no password.",
@@ -1557,6 +1583,201 @@
       "your": "your",
       "listAnd": "{{rest}} and {{last}}",
       "listSeparator": ", "
+    }
+  },
+  "combineDayStaff": {
+    "title": "Combine Day requests",
+    "intro": "Call the parent, agree a date and a place, book the tickets, enter the coach’s results. Times are in the place’s time zone.",
+    "adminOnly": "Admin only",
+    "tabsLabel": "Show",
+    "tabs": {
+      "open": "Open",
+      "upcoming": "Upcoming",
+      "awaiting": "Awaiting results",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "all": "All"
+    },
+    "dismiss": "Dismiss",
+    "loadFailed": "Couldn’t load the requests.",
+    "refreshFailed": "Couldn’t refresh the requests.",
+    "retry": "Try again",
+    "empty": {
+      "open": {
+        "title": "No open requests.",
+        "text": "New ones arrive here and by email (“New Combine Day request · ZIP 12345 · 2 athletes”)."
+      },
+      "upcoming": {
+        "title": "No bookings coming up.",
+        "text": "Booked tickets show here by day."
+      },
+      "awaiting": {
+        "title": "Nothing is waiting for results.",
+        "text": "A booked ticket shows here once its start time has passed."
+      },
+      "completed": {
+        "title": "No completed tickets yet.",
+        "text": "A ticket completes when all three results are in."
+      },
+      "cancelled": {
+        "title": "No cancelled requests.",
+        "text": "Cancelled tickets show here with their reason."
+      },
+      "all": {
+        "title": "No requests yet.",
+        "text": "Every parent’s request shows here."
+      }
+    },
+    "pagerLabel": "Pages",
+    "previous": "Previous",
+    "next": "Next",
+    "pageOf": "{{from}} to {{to}} of {{total}}",
+    "boy": "boy",
+    "girl": "girl",
+    "athleteRemoved": "Athlete removed",
+    "athleteRemovedNote": "An athlete was removed from the request.",
+    "noEmail": "No email address",
+    "notYet": "not yet",
+    "contactedOn": "contacted {{date}}",
+    "cardLine": "ZIP {{zip}} · {{days}}",
+    "parentReason": "Parent: “{{reason}}”",
+    "parentReasons": {
+      "dateDoesntWork": "The date doesn’t work",
+      "noLongerNeeded": "No longer needed",
+      "other": "Other"
+    },
+    "chip": {
+      "requested": "Requested",
+      "move": "Asked to move",
+      "moveWas": "Asked to move · was {{date}}",
+      "booked": "Booked",
+      "results": "{{entered}} of {{needed}} results",
+      "awaiting": "Awaiting results",
+      "completed": "Completed",
+      "completedOn": "Completed · {{date}}",
+      "cancelled": "Cancelled",
+      "cancelledBy": "Cancelled · {{who}}",
+      "cancelWho": {
+        "parent": "parent",
+        "notInArea": "not in area",
+        "couldNotReach": "couldn’t reach",
+        "athleteDeleted": "athlete deleted",
+        "accountClosed": "account closed",
+        "other": "staff"
+      }
+    },
+    "columns": {
+      "created": "Created",
+      "parent": "Parent",
+      "zip": "ZIP",
+      "days": "Days",
+      "athletes": "Athletes",
+      "contacted": "Contacted · note",
+      "actions": "Actions",
+      "start": "Start",
+      "place": "Place",
+      "athlete": "Athlete",
+      "was": "Was"
+    },
+    "captions": {
+      "open": "Open requests, oldest first",
+      "upcoming": "Booked tickets by day",
+      "awaiting": "Tickets whose start time has passed, without all results",
+      "completed": "Completed requests",
+      "cancelled": "Cancelled requests",
+      "all": "All requests"
+    },
+    "actions": {
+      "markContacted": "Mark contacted",
+      "contactedShort": "Contacted",
+      "book": "Book",
+      "move": "Move",
+      "cancel": "Cancel",
+      "enterResults": "Enter results",
+      "editResults": "Edit results"
+    },
+    "dialog": {
+      "cancel": "Cancel",
+      "close": "Close",
+      "closeLabel": "Close",
+      "optional": "optional"
+    },
+    "confirm": {
+      "titleBook": "Book the tickets",
+      "titleMove": "Move the date",
+      "submitBook": "Book and tell the parent",
+      "submitMove": "Move and tell the parent",
+      "athletes": "Athletes",
+      "athletesHint": "Every open ticket is ticked. Untick to book them on different dates.",
+      "date": "Date",
+      "startTime": "Start time",
+      "timeZone": "Time zone",
+      "zoneDefault": "{{zone}} (default)",
+      "placeName": "Place name",
+      "placeAddress": "Address",
+      "noteBook": "The parent gets “Your Combine Day is confirmed” with a ticket per athlete.",
+      "noteMoveLead": "This is a move.",
+      "noteMove": "The parent gets “Your Combine Day has a new date” and a new reminder the day before.",
+      "doneBook_one": "Booked {{count}} ticket. The parent was told.",
+      "doneBook_other": "Booked {{count}} tickets. The parent was told.",
+      "doneMove_one": "Moved {{count}} ticket. The parent was told.",
+      "doneMove_other": "Moved {{count}} tickets. The parent was told.",
+      "fixFields": "Fix the fields in red. Nothing was saved."
+    },
+    "contacted": {
+      "title": "Mark contacted",
+      "submit": "Mark contacted",
+      "note": "Note",
+      "hint": "Staff only. Parents never see it. Up to {{max}} characters.",
+      "done": "Marked contacted.",
+      "noEmail": "No email address"
+    },
+    "cancel": {
+      "title": "Cancel tickets",
+      "athletes": "Athletes",
+      "reason": "Reason",
+      "submit": "Cancel and tell the parent",
+      "reasons": {
+        "NotInArea": "Not in the area yet",
+        "CouldNotReach": "Couldn’t reach the parent",
+        "Other": "Other"
+      },
+      "lines": {
+        "NotInArea": "We can’t run Combine Day in your area yet. We’ll write when we can.",
+        "CouldNotReach": "We tried to reach you to agree a date and couldn’t. Request again any time.",
+        "Other": "We had to cancel this one. Request again any time; sorry for the trouble."
+      },
+      "parentReads": "The parent reads: “{{line}}”",
+      "done_one": "Cancelled {{count}} ticket. The parent was told.",
+      "done_other": "Cancelled {{count}} tickets. The parent was told."
+    },
+    "results": {
+      "title": "Enter results",
+      "titleEdit": "Edit results",
+      "submit": "Save results",
+      "measuredOn": "Measured on",
+      "measuredOnHint": "Defaults to the ticket’s date. Not in the future.",
+      "inputLabel": "{{name}} in {{unit}}",
+      "dnt": "Didn’t test",
+      "dntLabel": "{{name}}: didn’t test",
+      "notANumber": "Type a number, like 11.8.",
+      "nothingToSave": "Enter at least one result, or switch on Didn’t test. Nothing was saved.",
+      "fixValues": "Fix the value in red. Nothing was saved.",
+      "noteAllLead": "All {{needed}} have a value or Didn’t test.",
+      "noteAll": "Saving completes the ticket and tells the parent “results are in”, once.",
+      "noteSavedLead": "{{entered}} of {{needed}} saved.",
+      "notePartial": "The ticket stays Booked and the parent hears nothing yet.",
+      "noteCorrection": "This ticket is complete. Saving corrects the results quietly: the parent isn’t told again.",
+      "fine": "The parent hears “results are in” once all three have a value or Didn’t test. A later correction saves quietly.",
+      "loadingLimits": "Loading the limits…",
+      "limitsFailed": "Couldn’t load the limits for the three measures.",
+      "doneSaved": "Results saved: {{entered}} of {{needed}}.",
+      "doneComplete": "Results saved. {{name}}’s ticket is complete and the parent was told.",
+      "limitsBetween": "{{min}} to {{max}} {{unit}}",
+      "limitsMax": "up to {{max}} {{unit}}",
+      "limitsMin": "{{min}} {{unit}} or more",
+      "rangeMax": "Up to {{max}} {{unit}}.",
+      "rangeMin": "At least {{min}} {{unit}}."
     }
   }
 }

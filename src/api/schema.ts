@@ -120,6 +120,104 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/athletes/revokeAthleteShareLink": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["RevokeAthleteShareLinkRequest"];
+                    "application/json": components["schemas"]["RevokeAthleteShareLinkRequest"];
+                    "text/json": components["schemas"]["RevokeAthleteShareLinkRequest"];
+                    "application/*+json": components["schemas"]["RevokeAthleteShareLinkRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/athletes/getSharedAthlete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["GetSharedAthleteRequest"];
+                    "application/json": components["schemas"]["GetSharedAthleteRequest"];
+                    "text/json": components["schemas"]["GetSharedAthleteRequest"];
+                    "application/*+json": components["schemas"]["GetSharedAthleteRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["SharedAthleteResponse"];
+                        "application/json": components["schemas"]["SharedAthleteResponse"];
+                        "text/json": components["schemas"]["SharedAthleteResponse"];
+                    };
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/athletes/getAthleteValues": {
         parameters: {
             query?: never;
@@ -154,6 +252,64 @@ export interface paths {
                         "text/plain": components["schemas"]["AthleteValuesResponse"];
                         "application/json": components["schemas"]["AthleteValuesResponse"];
                         "text/json": components["schemas"]["AthleteValuesResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/athletes/getAthleteShareLink": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["GetAthleteShareLinkRequest"];
+                    "application/json": components["schemas"]["GetAthleteShareLinkRequest"];
+                    "text/json": components["schemas"]["GetAthleteShareLinkRequest"];
+                    "application/*+json": components["schemas"]["GetAthleteShareLinkRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["AthleteShareLinkStatusDto"];
+                        "application/json": components["schemas"]["AthleteShareLinkStatusDto"];
+                        "text/json": components["schemas"]["AthleteShareLinkStatusDto"];
                     };
                 };
                 /** @description Unauthorized */
@@ -348,6 +504,64 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/athletes/createAthleteShareLink": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["CreateAthleteShareLinkRequest"];
+                    "application/json": components["schemas"]["CreateAthleteShareLinkRequest"];
+                    "text/json": components["schemas"]["CreateAthleteShareLinkRequest"];
+                    "application/*+json": components["schemas"]["CreateAthleteShareLinkRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CreatedAthleteShareLinkDto"];
+                        "application/json": components["schemas"]["CreatedAthleteShareLinkDto"];
+                        "text/json": components["schemas"]["CreatedAthleteShareLinkDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/athletes/createAthlete": {
         parameters: {
             query?: never;
@@ -382,6 +596,586 @@ export interface paths {
                         "text/plain": components["schemas"]["AthleteDto"];
                         "application/json": components["schemas"]["AthleteDto"];
                         "text/json": components["schemas"]["AthleteDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/combineDay/staffSaveCombineDayResults": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["StaffSaveCombineDayResultsRequest"];
+                    "application/json": components["schemas"]["StaffSaveCombineDayResultsRequest"];
+                    "text/json": components["schemas"]["StaffSaveCombineDayResultsRequest"];
+                    "application/*+json": components["schemas"]["StaffSaveCombineDayResultsRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["StaffCombineDayRequestDto"];
+                        "application/json": components["schemas"]["StaffCombineDayRequestDto"];
+                        "text/json": components["schemas"]["StaffCombineDayRequestDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/combineDay/staffMarkCombineDayContacted": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["StaffMarkCombineDayContactedRequest"];
+                    "application/json": components["schemas"]["StaffMarkCombineDayContactedRequest"];
+                    "text/json": components["schemas"]["StaffMarkCombineDayContactedRequest"];
+                    "application/*+json": components["schemas"]["StaffMarkCombineDayContactedRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["StaffCombineDayRequestDto"];
+                        "application/json": components["schemas"]["StaffCombineDayRequestDto"];
+                        "text/json": components["schemas"]["StaffCombineDayRequestDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/combineDay/staffGetCombineDayRequests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["StaffGetCombineDayRequestsRequest"];
+                    "application/json": components["schemas"]["StaffGetCombineDayRequestsRequest"];
+                    "text/json": components["schemas"]["StaffGetCombineDayRequestsRequest"];
+                    "application/*+json": components["schemas"]["StaffGetCombineDayRequestsRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["StaffGetCombineDayRequestsResponse"];
+                        "application/json": components["schemas"]["StaffGetCombineDayRequestsResponse"];
+                        "text/json": components["schemas"]["StaffGetCombineDayRequestsResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/combineDay/staffGetCombineDayRequest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["StaffGetCombineDayRequestRequest"];
+                    "application/json": components["schemas"]["StaffGetCombineDayRequestRequest"];
+                    "text/json": components["schemas"]["StaffGetCombineDayRequestRequest"];
+                    "application/*+json": components["schemas"]["StaffGetCombineDayRequestRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["StaffCombineDayRequestDto"];
+                        "application/json": components["schemas"]["StaffCombineDayRequestDto"];
+                        "text/json": components["schemas"]["StaffCombineDayRequestDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/combineDay/staffConfirmCombineDayTickets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["StaffConfirmCombineDayTicketsRequest"];
+                    "application/json": components["schemas"]["StaffConfirmCombineDayTicketsRequest"];
+                    "text/json": components["schemas"]["StaffConfirmCombineDayTicketsRequest"];
+                    "application/*+json": components["schemas"]["StaffConfirmCombineDayTicketsRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["StaffCombineDayRequestDto"];
+                        "application/json": components["schemas"]["StaffCombineDayRequestDto"];
+                        "text/json": components["schemas"]["StaffCombineDayRequestDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/combineDay/staffCancelCombineDayTickets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["StaffCancelCombineDayTicketsRequest"];
+                    "application/json": components["schemas"]["StaffCancelCombineDayTicketsRequest"];
+                    "text/json": components["schemas"]["StaffCancelCombineDayTicketsRequest"];
+                    "application/*+json": components["schemas"]["StaffCancelCombineDayTicketsRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["StaffCombineDayRequestDto"];
+                        "application/json": components["schemas"]["StaffCombineDayRequestDto"];
+                        "text/json": components["schemas"]["StaffCombineDayRequestDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/combineDay/getCombineDayRequests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["GetCombineDayRequestsRequest"];
+                    "application/json": components["schemas"]["GetCombineDayRequestsRequest"];
+                    "text/json": components["schemas"]["GetCombineDayRequestsRequest"];
+                    "application/*+json": components["schemas"]["GetCombineDayRequestsRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["GetCombineDayRequestsResponse"];
+                        "application/json": components["schemas"]["GetCombineDayRequestsResponse"];
+                        "text/json": components["schemas"]["GetCombineDayRequestsResponse"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/combineDay/createCombineDayRequest": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["CreateCombineDayRequestRequest"];
+                    "application/json": components["schemas"]["CreateCombineDayRequestRequest"];
+                    "text/json": components["schemas"]["CreateCombineDayRequestRequest"];
+                    "application/*+json": components["schemas"]["CreateCombineDayRequestRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CombineDayRequestDto"];
+                        "application/json": components["schemas"]["CombineDayRequestDto"];
+                        "text/json": components["schemas"]["CombineDayRequestDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/combineDay/cancelCombineDayTickets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["CancelCombineDayTicketsRequest"];
+                    "application/json": components["schemas"]["CancelCombineDayTicketsRequest"];
+                    "text/json": components["schemas"]["CancelCombineDayTicketsRequest"];
+                    "application/*+json": components["schemas"]["CancelCombineDayTicketsRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CombineDayRequestDto"];
+                        "application/json": components["schemas"]["CombineDayRequestDto"];
+                        "text/json": components["schemas"]["CombineDayRequestDto"];
+                    };
+                };
+                /** @description Unauthorized */
+                401: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description Forbidden */
+                403: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/combineDay/askCombineDayReschedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json-patch+json": components["schemas"]["AskCombineDayRescheduleRequest"];
+                    "application/json": components["schemas"]["AskCombineDayRescheduleRequest"];
+                    "text/json": components["schemas"]["AskCombineDayRescheduleRequest"];
+                    "application/*+json": components["schemas"]["AskCombineDayRescheduleRequest"];
+                };
+            };
+            responses: {
+                /** @description OK */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "text/plain": components["schemas"]["CombineDayRequestDto"];
+                        "application/json": components["schemas"]["CombineDayRequestDto"];
+                        "text/json": components["schemas"]["CombineDayRequestDto"];
                     };
                 };
                 /** @description Unauthorized */
@@ -2961,6 +3755,12 @@ export interface components {
             hasPassword?: boolean;
             isAdmin?: boolean;
         };
+        AskCombineDayRescheduleRequest: {
+            /** Format: uuid */
+            requestId?: string;
+            ticketIds?: string[] | null;
+            preferredDays?: string[] | null;
+        };
         AthleteDto: {
             /** Format: uuid */
             id: string;
@@ -2996,6 +3796,11 @@ export interface components {
             sport?: string | null;
             position?: string | null;
         };
+        AthleteShareLinkStatusDto: {
+            active: boolean;
+            /** Format: date-time */
+            createdAt: string | null;
+        };
         AthleteSummaryDto: {
             athlete: components["schemas"]["AthleteDto"] | null;
             latest: components["schemas"]["AthleteLatestSummaryDto"] | null;
@@ -3025,6 +3830,12 @@ export interface components {
             /** Format: int32 */
             points?: number;
         };
+        CancelCombineDayTicketsRequest: {
+            /** Format: uuid */
+            requestId?: string;
+            ticketIds?: string[] | null;
+            reason?: string | null;
+        };
         ChangePasswordRequest: {
             currentPassword?: string | null;
             newPassword?: string | null;
@@ -3040,6 +3851,58 @@ export interface components {
         ClearUserMeasureValuesRequest: {
             names?: string[] | null;
             clearAll?: boolean;
+        };
+        CombineDayRequestDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date */
+            requestedOn: string;
+            status: string | null;
+            zip: string | null;
+            preferredDays: string[] | null;
+            phone: string | null;
+            contacted: boolean;
+            tickets: components["schemas"]["CombineDayTicketDto"][] | null;
+        };
+        CombineDayResultValueDto: {
+            measure: string | null;
+            value: string | null;
+            notation: string | null;
+            /** Format: date */
+            measuredOn: string;
+        };
+        CombineDayTicketDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            athleteId: string | null;
+            status: string | null;
+            /** Format: date */
+            scheduledOn: string | null;
+            startTime: string | null;
+            timeZoneId: string | null;
+            /** Format: date-time */
+            startsAtUtc: string | null;
+            placeName: string | null;
+            placeAddress: string | null;
+            /** Format: date-time */
+            resultsEnteredAt: string | null;
+            results: components["schemas"]["CombineDayTicketResultsDto"] | null;
+            /** Format: date-time */
+            cancelledAt: string | null;
+            cancelReason: string | null;
+            parentReason: string | null;
+        };
+        CombineDayTicketResultsDto: {
+            /** Format: date */
+            measuredOn: string | null;
+            /** Format: int32 */
+            entered: number;
+            /** Format: int32 */
+            needed: number;
+            values: components["schemas"]["CombineDayResultValueDto"][] | null;
         };
         /** @enum {string} */
         ComputationAvailability: "NoRestriction" | "User" | "Internal";
@@ -3072,6 +3935,17 @@ export interface components {
             colour?: string | null;
             plays?: components["schemas"]["AthletePlayDto"][] | null;
             consentVersion?: string | null;
+        };
+        CreateAthleteShareLinkRequest: {
+            /** Format: uuid */
+            athleteId?: string;
+            replace?: boolean;
+        };
+        CreateCombineDayRequestRequest: {
+            athleteIds?: string[] | null;
+            zip?: string | null;
+            preferredDays?: string[] | null;
+            phone?: string | null;
         };
         CreateComputation: {
             type: components["schemas"]["ComputationType"];
@@ -3136,6 +4010,11 @@ export interface components {
             role?: string | null;
             password: string;
         };
+        CreatedAthleteShareLinkDto: {
+            code: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
         DeleteAccountRequest: {
             password?: string | null;
             confirmEmail?: string | null;
@@ -3185,6 +4064,10 @@ export interface components {
                 [key: string]: string;
             };
         };
+        GetAthleteShareLinkRequest: {
+            /** Format: uuid */
+            athleteId?: string;
+        };
         GetAthleteValuesRequest: {
             /** Format: uuid */
             athleteId?: string;
@@ -3204,6 +4087,10 @@ export interface components {
         };
         GetAvailableMeasuresRequest: {
             includeFacility?: boolean;
+        };
+        GetCombineDayRequestsRequest: Record<string, never>;
+        GetCombineDayRequestsResponse: {
+            requests: components["schemas"]["CombineDayRequestDto"][] | null;
         };
         GetComputationRequest: {
             /** Format: uuid */
@@ -3231,6 +4118,9 @@ export interface components {
             /** Format: int32 */
             unreadCount: number;
             items: components["schemas"]["NotificationDto"][] | null;
+        };
+        GetSharedAthleteRequest: {
+            code?: string | null;
         };
         GetSportCatalogRequest: Record<string, never>;
         GetSportTemplateRequest: {
@@ -3334,6 +4224,10 @@ export interface components {
             token: string;
             newPassword: string;
         };
+        RevokeAthleteShareLinkRequest: {
+            /** Format: uuid */
+            athleteId?: string;
+        };
         SaveAthleteValueDto: {
             measure?: string | null;
             value?: string | null;
@@ -3350,6 +4244,32 @@ export interface components {
             values: {
                 [key: string]: string;
             };
+        };
+        SharedAthleteProfileDto: {
+            name: string | null;
+            /** Format: int32 */
+            age: number;
+            gender: string | null;
+            colour: string | null;
+            plays: components["schemas"]["AthletePlayDto"][] | null;
+        };
+        SharedAthleteResponse: {
+            athlete: components["schemas"]["SharedAthleteProfileDto"] | null;
+            measures: components["schemas"]["AvailableMeasureDto"][] | null;
+            values: components["schemas"]["SharedValueDto"][] | null;
+            sports: components["schemas"]["ComputationResultDto"][] | null;
+            /** Format: int32 */
+            sharpness: number;
+            profileWarnings: string[] | null;
+        };
+        SharedValueDto: {
+            measure: string | null;
+            value?: string | null;
+            notation?: string | null;
+            source?: components["schemas"]["LatestValueSource"] | null;
+            /** Format: date */
+            measuredOn?: string | null;
+            hidden?: boolean | null;
         };
         SignInRequest: {
             /** Format: email */
@@ -3415,6 +4335,142 @@ export interface components {
             measure: string | null;
             /** Format: int32 */
             level: number;
+        };
+        StaffCancelCombineDayTicketsRequest: {
+            /** Format: uuid */
+            requestId?: string;
+            ticketIds?: string[] | null;
+            reason?: string | null;
+        };
+        StaffCombineDayAthleteDto: {
+            /** Format: uuid */
+            id: string;
+            name: string | null;
+            /** Format: int32 */
+            age: number;
+            gender: string | null;
+            colour: string | null;
+        };
+        StaffCombineDayCounts: {
+            /** Format: int32 */
+            open: number;
+            /** Format: int32 */
+            upcoming: number;
+            /** Format: int32 */
+            awaitingResults: number;
+            /** Format: int32 */
+            completed: number;
+            /** Format: int32 */
+            cancelled: number;
+            /** Format: int32 */
+            all: number;
+        };
+        StaffCombineDayRequestDto: {
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date */
+            requestedOn: string;
+            /** Format: date-time */
+            updatedAt: string;
+            status: string | null;
+            /** Format: uuid */
+            parentUserId: string;
+            parentEmail: string | null;
+            phone: string | null;
+            zip: string | null;
+            preferredDays: string[] | null;
+            /** Format: date-time */
+            contactedAt: string | null;
+            staffNote: string | null;
+            tickets: components["schemas"]["StaffCombineDayTicketDto"][] | null;
+        };
+        StaffCombineDayResultRequest: {
+            measure?: string | null;
+            value?: string | null;
+            notation?: string | null;
+        };
+        StaffCombineDayTicketDto: {
+            /** Format: uuid */
+            id: string;
+            athlete: components["schemas"]["StaffCombineDayAthleteDto"] | null;
+            status: string | null;
+            /** Format: date */
+            scheduledOn: string | null;
+            startTime: string | null;
+            timeZoneId: string | null;
+            /** Format: date-time */
+            startsAtUtc: string | null;
+            hasStarted: boolean;
+            placeName: string | null;
+            placeAddress: string | null;
+            /** Format: date-time */
+            confirmedAt: string | null;
+            /** Format: date-time */
+            movedAt: string | null;
+            /** Format: date-time */
+            reminderSentAt: string | null;
+            /** Format: date-time */
+            resultsEnteredAt: string | null;
+            results: components["schemas"]["CombineDayTicketResultsDto"] | null;
+            /** Format: date-time */
+            cancelledAt: string | null;
+            cancelReason: string | null;
+            parentReason: string | null;
+            /** Format: date-time */
+            createdAt: string;
+        };
+        StaffCombineDayTicketRow: {
+            /** Format: uuid */
+            requestId?: string;
+            /** Format: uuid */
+            ticketId?: string;
+        };
+        StaffConfirmCombineDayTicketsRequest: {
+            /** Format: uuid */
+            requestId?: string;
+            ticketIds?: string[] | null;
+            scheduledOn?: string | null;
+            startTime?: string | null;
+            timeZoneId?: string | null;
+            placeName?: string | null;
+            placeAddress?: string | null;
+        };
+        StaffGetCombineDayRequestRequest: {
+            /** Format: uuid */
+            requestId?: string;
+        };
+        StaffGetCombineDayRequestsRequest: {
+            filter?: string | null;
+            /** Format: int32 */
+            skip?: number | null;
+            /** Format: int32 */
+            take?: number | null;
+        };
+        StaffGetCombineDayRequestsResponse: {
+            filter: string | null;
+            /** Format: int32 */
+            skip: number;
+            /** Format: int32 */
+            take: number;
+            /** Format: int32 */
+            total: number;
+            counts: components["schemas"]["StaffCombineDayCounts"] | null;
+            defaultTimeZoneId: string | null;
+            requests: components["schemas"]["StaffCombineDayRequestDto"][] | null;
+            ticketRows: components["schemas"]["StaffCombineDayTicketRow"][] | null;
+        };
+        StaffMarkCombineDayContactedRequest: {
+            /** Format: uuid */
+            requestId?: string;
+            note?: string | null;
+        };
+        StaffSaveCombineDayResultsRequest: {
+            /** Format: uuid */
+            ticketId?: string;
+            measuredOn?: string | null;
+            results?: components["schemas"]["StaffCombineDayResultRequest"][] | null;
         };
         /** @enum {string} */
         SupportedOAuthProviders: "Github" | "Google";

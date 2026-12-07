@@ -209,8 +209,9 @@ describe('staff and admin', () => {
     renderAt('/sport-score-data', 'staff');
     expect(await screen.findByRole('button', { name: 'Sign out' })).toBeInTheDocument();
     const nav = screen.getByRole('navigation', { name: 'Product' });
-    expect(within(nav).getAllByRole('link')).toHaveLength(1);
+    expect(within(nav).getAllByRole('link')).toHaveLength(2);
     expect(within(nav).getByRole('link', { name: 'Sport score data' })).toHaveAttribute('aria-current', 'page');
+    expect(within(nav).getByRole('link', { name: 'Combine Day admin' })).toHaveAttribute('href', '/admin/combine-day');
     expect(screen.queryByRole('link', { name: 'Scorecard' })).toBeNull();
   });
 
@@ -223,6 +224,7 @@ describe('staff and admin', () => {
     fireEvent.click(admin);
     const menu = await screen.findByRole('menu', { name: 'Admin' });
     expect(within(menu).getByRole('menuitem', { name: 'Sport score data' })).toHaveAttribute('href', '/sport-score-data');
+    expect(within(menu).getByRole('menuitem', { name: 'Combine Day admin' })).toHaveAttribute('href', '/admin/combine-day');
   });
 
   it('a parent without the Admin role has no Admin menu', async () => {

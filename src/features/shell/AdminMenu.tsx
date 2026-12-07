@@ -8,8 +8,6 @@ import { VhIcon } from '../../components/vh';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { routes } from '../../routes';
 
-import { COMBINE_DAY_ADMIN_READY } from './useShell';
-
 /** The admin links of a parent who is also Admin (01-base B3b.6): "Sport score data", "Combine Day admin" (G5-C9). */
 export function AdminMenu({ compact = false }: { compact?: boolean }) {
   const { t } = useStaticTranslation();
@@ -40,11 +38,9 @@ export function AdminMenu({ compact = false }: { compact?: boolean }) {
         <MenuItem component={RouterLink} to={routes.sportScoreData} onClick={close} className="shell-mi">
           <span className="shell-mi__i"><VhIcon name="assessment" /></span><b>{t('shell.admin.sportScoreData')}</b>
         </MenuItem>
-        {COMBINE_DAY_ADMIN_READY && (
-          <MenuItem component={RouterLink} to={routes.adminCombineDay} onClick={close} className="shell-mi">
-            <span className="shell-mi__i"><VhIcon name="ticket" /></span><b>{t('shell.admin.combineDayAdmin')}</b>
-          </MenuItem>
-        )}
+        <MenuItem component={RouterLink} to={routes.adminCombineDay} onClick={close} className="shell-mi">
+          <span className="shell-mi__i"><VhIcon name="ticket" /></span><b>{t('shell.admin.combineDayAdmin')}</b>
+        </MenuItem>
       </Menu>
     </>
   );
