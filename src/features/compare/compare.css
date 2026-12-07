@@ -73,7 +73,7 @@
 .tp-acts--m { margin-top: 2px; }
 .tp-acts--m > * { flex: 1; }
 .tp-t { padding: 6px 18px 14px; margin-bottom: 0; overflow: hidden; }
-.tp--m .tp-t { border: 2px solid var(--ink); border-radius: 12px; background: var(--surface); padding: 2px 8px 10px; box-shadow: 0 4px 0 rgba(20, 33, 61, .14); }
+.tp--m .tp-t { padding: 0; }
 
 table.tp-tape { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .tp-tape thead td { width: 34%; }
@@ -95,11 +95,11 @@ table.tp-tape { width: 100%; border-collapse: collapse; table-layout: fixed; }
 @media (prefers-reduced-motion: no-preference) { .tp-skel { animation: tp-pulse 1.4s ease-in-out infinite; } @keyframes tp-pulse { 50% { opacity: .55; } } }
 
 /* Phones: three narrow columns (p07 B phone 1). */
-table.tp-tape--m thead td { width: 37%; }
-.tp-tape--m thead th { padding: 6px 4px 8px 6px; }
-.tp-tape--m thead th b { font-size: 13.5px; font-family: var(--font-body); font-weight: 700; margin-top: 3px; }
-.tp-tape--m thead th small { display: block; font-size: 11.5px; }
-.tp-tape--m td.tp-bar { padding: 7px 6px; }
+table.tp-tape--m thead td { width: 31%; }
+.tp-tape--m thead th { padding: 6px 3px 8px 5px; }
+.tp-tape--m thead th b { font-size: 12.5px; font-family: var(--font-body); font-weight: 700; margin-top: 3px; overflow-wrap: normal; word-break: normal; }
+.tp-tape--m thead th small { display: block; font-size: 11px; }
+.tp-tape--m td.tp-bar { padding: 7px 4px 7px 5px; }
 .tp-tape--m tbody th[scope=row] { padding-right: 6px; }
 .tp-tape--m tbody th[scope=row] b { font-size: 15px; }
 .tp-tape--m td.tp-bar i { height: 13px; }
