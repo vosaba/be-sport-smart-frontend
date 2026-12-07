@@ -1,8 +1,8 @@
 // The shared link's answer (GetSharedAthlete) for tests: Leo of the design (p11 B), made up, never the dev seed.
 import type { Measure } from '../api/core';
 import type { AvailableMeasureDto, SharedAthleteResponse, SharedValueDto } from '../api/types';
-import { MEASURE } from '../features/scorecard/events';
 import { DESIGN_MEASURES, LEO_LATEST } from '../features/scorecard/__fixtures__/designStates';
+import { MEASURE } from '../features/scorecard/events';
 import { LEO_SCORES } from '../features/standings/__tests__/fixtures';
 
 import { ENTRY_NAMES } from './catalogueFixture';

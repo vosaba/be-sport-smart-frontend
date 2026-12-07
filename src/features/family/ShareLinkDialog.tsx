@@ -3,9 +3,9 @@ import Dialog from '@mui/material/Dialog';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react';
 
-import { apiErrorMessage } from '../../helpers/apiErrors';
 import { AthleteAvatar, athleteColourStyle, BottomSheet, ToastCard, VhIcon } from '../../components/vh';
 import type { AthleteView } from '../../domain/athlete';
+import { apiErrorMessage } from '../../helpers/apiErrors';
 import { useStaticTranslation } from '../../hooks/UseTranslation';
 import { paths } from '../../routes';
 import { useShareLink, useShareLinkStore } from '../../stores/ShareLinkStore';

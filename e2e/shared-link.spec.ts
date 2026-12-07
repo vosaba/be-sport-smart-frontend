@@ -24,9 +24,10 @@ async function leoId(request: APIRequestContext): Promise<string> {
   return body.athletes.find((a) => a.athlete.name === 'Leo')!.athlete.id
 }
 
-async function fresh(browser: Browser, viewport = DESK) {
+async function openFresh(browser: Browser, viewport = DESK) {
   const context = await browser.newContext({ viewport })
-  await useLocalApi(context)
+  const local = useLocalApi // not a React hook, whatever the name says
+  await local(context)
   const requests: string[] = []
   context.on('request', (r) => requests.push(new URL(r.url()).pathname))
   return { context, page: await context.newPage(), requests }
@@ -66,7 +67,7 @@ test.describe('shared link, seed parent Dana', () => {
       await expect(page.getByRole('button', { name: 'Manage Leo’s read-only link' })).toBeVisible()
 
       // A fresh signed-out browser context opens the link.
-      const guest = await fresh(browser)
+      const guest = await openFresh(browser)
       await guest.page.goto(`/shared/${code}`)
       await expect(guest.page.getByRole('heading', { level: 1, name: 'Leo’s card' })).toBeVisible()
       await expect(guest.page.getByText('Read only').first()).toBeVisible()
@@ -110,7 +111,7 @@ test.describe('shared link, seed parent Dana', () => {
       await expect(page.getByRole('button', { name: 'Share a read-only link for Leo' })).toBeVisible()
 
       // The same link now shows the off state, and still never signs anyone out or asks for a session.
-      const after = await fresh(browser)
+      const after = await openFresh(browser)
       await after.page.goto(`/shared/${code}`)
       await expect(after.page.getByRole('heading', { name: 'This link is off.' })).toBeVisible()
       await expect(after.page.getByText('Ask your parent for a new one.')).toBeVisible()

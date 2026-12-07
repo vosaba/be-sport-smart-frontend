@@ -4,8 +4,8 @@
 // dropped when the parent signs out or another account signs in. Every action rejects with a SaveError.
 import { create } from 'zustand';
 
-import { type ShareLinkStatus, shareLinksApi } from '../api/shareLinks';
 import { toSaveError } from '../api/errors';
+import { type ShareLinkStatus, shareLinksApi } from '../api/shareLinks';
 import type { SaveError } from '../domain/athlete';
 
 import { useAthleteStore } from './AthleteStore';

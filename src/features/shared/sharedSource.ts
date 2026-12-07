@@ -3,12 +3,12 @@
 // like any other source. It never calls an athlete command that needs a sign-in; `save()` always rejects 'readOnly'.
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
+import { isSaveError, toSaveError } from '../../api/errors';
 import { type SharedCard, shareLinksApi, SHARED_ATHLETE_ID } from '../../api/shareLinks';
 import {
   type AthleteResults, type AthleteSource, DEFAULT_REMEASURE_AFTER_DAYS, EMPTY_METRICS, type SaveError, type SourceStatus,
 } from '../../domain/athlete';
 import { withRanking } from '../../domain/sports/ranking';
-import { isSaveError, toSaveError } from '../../api/errors';
 import { readOnlySave } from '../../stores/athleteSource/readOnly';
 import { useMeasuresStore } from '../../stores/MeasuresStore';
 import { useSportCatalog } from '../../stores/SportCatalogStore';

@@ -22,8 +22,8 @@ import { AthleteCardCompact } from './AthleteCardCompact';
 import { openAdd } from './athletes/athleteEditorStore';
 import { FirstAthletePage } from './athletes/FirstAthletePage';
 import { familySubtitle, showAddTile } from './familyCopy';
-import { canShare } from './shareCopy';
 import { AthleteCardActions, FamilyAccountSlot, FamilyCombineDaySlot, type FamilyLayout, SharedSportHints } from './familySlots';
+import { canShare } from './shareCopy';
 import { useAthleteCard } from './useAthleteCard';
 
 import './family.css';

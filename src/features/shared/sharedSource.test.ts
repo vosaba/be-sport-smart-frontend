@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { toSharedCard } from '../../api/shareLinks';
-import { fixtureCatalogue } from '../standings/__tests__/fixtures';
 import { sharedResponse } from '../../test/sharedFixtures';
+import { fixtureCatalogue } from '../standings/__tests__/fixtures';
 
 import { buildSharedSource } from './sharedSource';
 
